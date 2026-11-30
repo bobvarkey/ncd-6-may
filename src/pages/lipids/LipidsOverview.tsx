@@ -1,5 +1,7 @@
 import { Card } from "@/components/ui/card";
 import ImageLink from "@/components/ImageLink";
+import ZoomableImage from "@/components/ZoomableImage";
+import lpaTherapiesChart from "@/assets/lipid-lowering-therapies-lpa.webp";
 import {
   Heart,
   TrendingUp,
@@ -508,6 +510,15 @@ export default function LipidsOverview() {
           Lp(a) confers a genetic risk — it represents a specific, highly
           inherited subset of particles that are particularly dangerous.
         </p>
+
+        <div className="mt-4 overflow-hidden rounded-lg border border-border bg-white">
+          <ZoomableImage
+            src={lpaTherapiesChart}
+            alt="Lipid-Lowering Therapies Effects on Lipoprotein(a)"
+            className="block h-auto w-full"
+            wrapperClassName="block w-full"
+          />
+        </div>
       </Card>
 
       {/* Familial Hypercholesterolemia (FH) Diagnosis Section */}
