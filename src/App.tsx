@@ -121,6 +121,7 @@ const HypertensionOverview = lazyWithModuleRetry(() => import("@/pages/hypertens
 const HypertensionTab = lazyWithModuleRetry(() => import("@/pages/hypertension/HypertensionTab"));
 const HypertensionTreatment = lazyWithModuleRetry(() => import("@/pages/hypertension/HypertensionTreatment"));
 const HypertensionClinicalCards = lazyWithModuleRetry(() => import("@/pages/hypertension/HypertensionClinicalCards"));
+const HypertensiveEmergencyPage = lazyWithModuleRetry(() => import("@/pages/hypertension/HypertensiveEmergencyPage"));
 const SecondaryHtnPage = lazyWithModuleRetry(() => import("@/pages/hypertension/SecondaryHtnPage"));
 const GlossaryPage = lazyWithModuleRetry(() => import("@/pages/GlossaryPage"));
 const MRASelectionAlgorithm = lazyWithModuleRetry(() => import("@/pages/hypertension/MRASelectionAlgorithm"));
@@ -389,6 +390,7 @@ const App = () => {
           <Route path="/hypertension/tab" element={withNav(<HypertensionTab />, "Hypertension")} />
           <Route path="/hypertension/treatment" element={withNav(<HypertensionTreatment />, "Hypertension Treatment")} />
           <Route path="/hypertension/clinical-cards" element={withNav(<HypertensionClinicalCards />, "Clinical Cards")} />
+          <Route path="/hypertension/emergency" element={withNav(<HypertensiveEmergencyPage />, "Hypertensive Emergency")} />
           <Route path="/hypertension/secondary-htn" element={withNav(<SecondaryHtnPage />, "Secondary HTN")} />
           <Route path="/hypertension/mra-selection" element={withNav(<MRASelectionAlgorithm />, "MRA Selection")} />
           <Route path="/lipids/assessment" element={withNav(<LipidsAssessment />, "Lipids Assessment")} />

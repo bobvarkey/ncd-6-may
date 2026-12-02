@@ -1,0 +1,1032 @@
+{
+  "title": "Adult hypertensive emergency and severe hypertension algorithm",
+  "version": "1.0.0",
+  "date": "2026-12-02",
+  "input_document": "Pasted text(20261202-032602).txt",
+  "intended_use": "Clinician reference and decision-support data. Clinical review and local protocol validation are required before deployment. The document does not generate medication orders.",
+  "algorithm": {
+    "entry_node": "initial_assessment",
+    "transition_semantics": "Evaluate ordered transitions using clinician-confirmed inputs. Use otherwise for unmatched transitions, next for unconditional progression, and terminal for a handoff or exit.",
+    "inputs": {
+      "sbp_mmHg": "Measured systolic BP in mmHg",
+      "dbp_mmHg": "Measured diastolic BP in mmHg",
+      "obstetric_sustained_severe_hypertension": "Clinician-confirmed sustained severe hypertension during pregnancy or postpartum",
+      "acute_target_organ_injury": [
+        "suspected_or_confirmed",
+        "uncertain",
+        "absent"
+      ],
+      "iv_treatment_available": "True when access, drug and monitored delivery are available",
+      "syndrome": [
+        "aortic_dissection",
+        "acute_pulmonary_edema",
+        "acute_coronary_syndrome",
+        "intracerebral_hemorrhage",
+        "acute_ischemic_stroke",
+        "other_compelling_condition",
+        "no_compelling_condition"
+      ],
+      "response": [
+        "overshoot_or_hypoperfusion",
+        "stable_and_ready_for_oral_transition",
+        "ongoing_or_inadequate_response"
+      ]
+    },
+    "nodes": {
+      "initial_assessment": {
+        "actions": [
+          "Repeat and confirm BP with an appropriate cuff when feasible. Evaluate immediately for acute target-organ injury.",
+          "Check neurological status, chest or back pain, respiratory distress, urine output or renal injury, and pregnancy or postpartum status as relevant.",
+          "Select the suspected syndrome using clinical assessment. If syndromes overlap, involve the treating specialists and reconcile BP targets."
+        ],
+        "transitions": [
+          {
+            "when": {
+              "field": "obstetric_sustained_severe_hypertension",
+              "equals": true
+            },
+            "to": "obstetric"
+          },
+          {
+            "when": {
+              "field": "acute_target_organ_injury",
+              "equals": "suspected_or_confirmed"
+            },
+            "to": "monitoring_and_iv_access"
+          },
+          {
+            "when": {
+              "field": "acute_target_organ_injury",
+              "equals": "uncertain"
+            },
+            "to": "urgent_reassessment"
+          },
+          {
+            "when": {
+              "field": "acute_target_organ_injury",
+              "equals": "absent"
+            },
+            "to": "severe_bp_without_injury"
+          }
+        ],
+        "otherwise": "urgent_reassessment"
+      },
+      "urgent_reassessment": {
+        "actions": [
+          "Obtain urgent clinician reassessment and investigate possible acute organ injury. Avoid assigning the maintenance pathway while acute injury remains possible."
+        ],
+        "next": "initial_assessment"
+      },
+      "obstetric": {
+        "threshold_mmHg": {
+          "any": [
+            {
+              "field": "sbp_mmHg",
+              "operator": ">=",
+              "value": 160
+            },
+            {
+              "field": "dbp_mmHg",
+              "operator": ">=",
+              "value": 110
+            }
+          ]
+        },
+        "actions": [
+          "Activate the obstetric severe hypertension protocol promptly. Assess for preeclampsia and eclampsia and use magnesium sulfate for seizure prophylaxis or treatment when indicated.",
+          "If IV access is unavailable, immediate-release oral nifedipine is a first-line option. Establish IV access and arrange escalation as needed.",
+          "If IV access is available, choose an appropriate first-line option based on contraindications and the local obstetric protocol."
+        ],
+        "options": [
+          "nifedipine_ir.obstetric",
+          "labetalol.obstetric",
+          "hydralazine.obstetric"
+        ],
+        "avoid_drugs": [
+          "nitroprusside"
+        ],
+        "next": "reassess_response",
+        "source_ids": [
+          "acog_algorithm",
+          "acog_opinion",
+          "aha_tables"
+        ]
+      },
+      "monitoring_and_iv_access": {
+        "actions": [
+          "Provide monitored emergency care. Establish IV access and confirm infusion availability and the capacity for titration."
+        ],
+        "transitions": [
+          {
+            "when": {
+              "field": "iv_treatment_available",
+              "equals": true
+            },
+            "to": "select_syndrome"
+          }
+        ],
+        "otherwise": "urgent_transfer",
+        "source_ids": [
+          "aha_2025"
+        ]
+      },
+      "urgent_transfer": {
+        "actions": [
+          "Arrange urgent transfer to a facility with continuous monitoring and IV treatment. Continue stabilization and communication with the receiving team."
+        ],
+        "terminal": true
+      },
+      "select_syndrome": {
+        "transitions": [
+          {
+            "when": {
+              "field": "syndrome",
+              "equals": "aortic_dissection"
+            },
+            "to": "aortic_dissection"
+          },
+          {
+            "when": {
+              "field": "syndrome",
+              "equals": "acute_pulmonary_edema"
+            },
+            "to": "acute_pulmonary_edema"
+          },
+          {
+            "when": {
+              "field": "syndrome",
+              "equals": "acute_coronary_syndrome"
+            },
+            "to": "acute_coronary_syndrome"
+          },
+          {
+            "when": {
+              "field": "syndrome",
+              "equals": "intracerebral_hemorrhage"
+            },
+            "to": "stroke_protocol"
+          },
+          {
+            "when": {
+              "field": "syndrome",
+              "equals": "acute_ischemic_stroke"
+            },
+            "to": "stroke_protocol"
+          },
+          {
+            "when": {
+              "field": "syndrome",
+              "equals": "other_compelling_condition"
+            },
+            "to": "syndrome_specific_protocol"
+          },
+          {
+            "when": {
+              "field": "syndrome",
+              "equals": "no_compelling_condition"
+            },
+            "to": "default_bp_target"
+          }
+        ],
+        "otherwise": "syndrome_specific_protocol"
+      },
+      "aortic_dissection": {
+        "actions": [
+          "Activate the acute aortic syndrome pathway. Begin IV beta blockade with esmolol or labetalol if appropriate before adding a vasodilator. Obtain urgent aortic specialist input."
+        ],
+        "sbp_target": {
+          "operator": "<=",
+          "value": 120,
+          "unit": "mmHg",
+          "within_min": 20
+        },
+        "options": [
+          "labetalol.aha_infusion"
+        ],
+        "additional_protocol_agents": [
+          "Esmolol"
+        ],
+        "next": "reassess_response",
+        "source_ids": [
+          "aha_tables",
+          "aha_2025"
+        ]
+      },
+      "acute_pulmonary_edema": {
+        "actions": [
+          "Use a suitable titratable IV vasodilator for BP control. Add IV furosemide for congestion when appropriate."
+        ],
+        "options": [
+          "nitroglycerin.aha_infusion",
+          "nitroprusside.aha_infusion"
+        ],
+        "adjunct_options": [
+          "furosemide.esc_initial",
+          "furosemide.us_label_pulmonary_edema",
+          "furosemide.continuous"
+        ],
+        "additional_protocol_agents": [
+          "Clevidipine"
+        ],
+        "avoid_drugs": [
+          "labetalol"
+        ],
+        "next": "reassess_response",
+        "source_ids": [
+          "aha_tables",
+          "esc_hf"
+        ]
+      },
+      "acute_coronary_syndrome": {
+        "actions": [
+          "Follow the acute coronary syndrome pathway. Screen for recent PDE5 inhibitor use and contraindications to beta blockade."
+        ],
+        "options": [
+          "nitroglycerin.aha_infusion",
+          "labetalol.aha_infusion"
+        ],
+        "additional_protocol_agents": [
+          "Esmolol",
+          "Nicardipine"
+        ],
+        "next": "reassess_response",
+        "source_ids": [
+          "aha_tables"
+        ]
+      },
+      "stroke_protocol": {
+        "actions": [
+          "Activate the local stroke pathway. Determine the diagnosis and reperfusion eligibility before applying a BP target. Use the stroke-specific BP targets and dosing protocol."
+        ],
+        "terminal": true,
+        "source_ids": [
+          "aha_2025"
+        ]
+      },
+      "syndrome_specific_protocol": {
+        "actions": [
+          "Obtain specialist input. Select the BP target and IV agent for the suspected organ injury. Reassess the suspected syndrome if it is uncertain."
+        ],
+        "terminal": true,
+        "source_ids": [
+          "aha_2025",
+          "aha_tables"
+        ]
+      },
+      "default_bp_target": {
+        "applies_to": "Nonpregnant, nonstroke adults with hypertensive emergency and no compelling condition requiring a different target.",
+        "targets": [
+          {
+            "time_window_h": [
+              0,
+              1
+            ],
+            "max_sbp_reduction_from_baseline_percent": 25
+          },
+          {
+            "time_window_h": [
+              2,
+              6
+            ],
+            "if": "stable",
+            "sbp_below_mmHg": 160,
+            "dbp_below_mmHg": 100
+          },
+          {
+            "time_window_h": [
+              24,
+              48
+            ],
+            "if": "stable and organ perfusion is maintained",
+            "sbp_range_mmHg": [
+              130,
+              140
+            ]
+          }
+        ],
+        "actions": [
+          "Choose a short-acting titratable IV drug based on the organ involved and contraindications. Use a single coherent regimen and verify the pump units."
+        ],
+        "next": "reassess_response",
+        "source_ids": [
+          "aha_2025"
+        ]
+      },
+      "reassess_response": {
+        "actions": [
+          "Reassess BP, symptoms, organ perfusion and adverse effects at the interval specified by the selected protocol.",
+          "Track cumulative doses and reassess if the target is missed despite protocol titration."
+        ],
+        "transitions": [
+          {
+            "when": {
+              "field": "response",
+              "equals": "overshoot_or_hypoperfusion"
+            },
+            "to": "overshoot"
+          },
+          {
+            "when": {
+              "field": "response",
+              "equals": "stable_and_ready_for_oral_transition"
+            },
+            "to": "oral_transition"
+          }
+        ],
+        "otherwise": "continue_protocol_or_escalate"
+      },
+      "continue_protocol_or_escalate": {
+        "actions": [
+          "If still within the dose and time limits, continue protocol-directed titration. Escalate to the treating specialist for persistent severe BP, dose-limit failure, or deterioration."
+        ],
+        "next": "reassess_response"
+      },
+      "overshoot": {
+        "actions": [
+          "Hold or reduce the BP-lowering infusion and urgently reassess circulation, organ perfusion and the cause. Choose fluids or vasopressors only when appropriate to the patient's hemodynamics and volume status."
+        ],
+        "terminal": true,
+        "source_ids": [
+          "aha_2025",
+          "peixoto"
+        ]
+      },
+      "oral_transition": {
+        "actions": [
+          "After stabilization, select scheduled oral treatment according to comorbidities, renal function and the ability to take oral medications. Time overlap and IV withdrawal according to onset and response."
+        ],
+        "reference_options": [
+          "labetalol.maintenance",
+          "hydralazine.maintenance",
+          "nifedipine_er.maintenance",
+          "clonidine.maintenance",
+          "prazopress_xl.maintenance",
+          "moxonidine.maintenance",
+          "dihydralazine.reference_only"
+        ],
+        "terminal": true
+      },
+      "severe_bp_without_injury": {
+        "actions": [
+          "If no acute organ injury is present, resume or adjust scheduled oral therapy as appropriate and arrange follow-up. Lower BP gradually and avoid routine rescue dosing aimed at rapidly normalizing the reading."
+        ],
+        "terminal": true,
+        "source_ids": [
+          "aha_2025"
+        ]
+      }
+    }
+  },
+  "medications": {
+    "labetalol": {
+      "name": "Labetalol",
+      "contraindications": [
+        "Asthma or active bronchospasm",
+        "Severe bradycardia",
+        "Second- or third-degree AV block",
+        "Cardiogenic shock",
+        "Acute decompensated heart failure or cardiogenic pulmonary edema"
+      ],
+      "cautions": [
+        "Monitor heart rate and BP",
+        "Use the syndrome-specific regimen for acute stroke or pregnancy"
+      ],
+      "regimens": {
+        "aha_bolus": {
+          "route": "IV_slow_injection",
+          "purpose": "emergency",
+          "source_ids": [
+            "aha_tables"
+          ],
+          "dose": {
+            "min": 0.3,
+            "max": 1,
+            "unit": "mg/kg"
+          },
+          "dose_cap": {
+            "value": 20,
+            "unit": "mg"
+          },
+          "reassess_min": 10,
+          "cumulative_cap_24h": {
+            "value": 300,
+            "unit": "mg"
+          }
+        },
+        "aha_infusion": {
+          "route": "IV_continuous_infusion",
+          "purpose": "emergency",
+          "source_ids": [
+            "aha_tables"
+          ],
+          "initial_rate": {
+            "min": 0.4,
+            "max": 1,
+            "unit": "mg/kg/h"
+          },
+          "max_rate": {
+            "value": 3,
+            "unit": "mg/kg/h"
+          },
+          "cumulative_cap_24h": {
+            "value": 300,
+            "unit": "mg"
+          }
+        },
+        "us_label_bolus": {
+          "route": "IV_slow_injection",
+          "purpose": "emergency",
+          "source_ids": [
+            "labetalol_iv"
+          ],
+          "initial_dose": {
+            "value": 20,
+            "unit": "mg"
+          },
+          "initial_duration_min": 2,
+          "repeat_dose_options_mg": [
+            40,
+            80
+          ],
+          "repeat_interval_min": 10,
+          "cumulative_cap": {
+            "value": 300,
+            "unit": "mg"
+          }
+        },
+        "us_label_infusion": {
+          "route": "IV_continuous_infusion",
+          "purpose": "emergency",
+          "source_ids": [
+            "labetalol_iv"
+          ],
+          "label_rate": {
+            "value": 2,
+            "unit": "mg/min"
+          },
+          "titration": "Adjust to BP response and stop when control is achieved. Count all administered IV labetalol."
+        },
+        "obstetric": {
+          "route": "IV_slow_injection",
+          "purpose": "acute_obstetric_hypertension",
+          "source_ids": [
+            "acog_algorithm"
+          ],
+          "dose_sequence_mg": [
+            20,
+            40,
+            80
+          ],
+          "administration_min": 2,
+          "reassess_min": 10,
+          "repeat_if": "BP remains in the severe range",
+          "failure": "Escalate per the obstetric protocol if BP remains severe after the last dose."
+        },
+        "maintenance": {
+          "route": "PO",
+          "purpose": "maintenance",
+          "source_ids": [
+            "labetalol_oral"
+          ],
+          "initial_dose": {
+            "value": 100,
+            "unit": "mg"
+          },
+          "frequency": "twice daily",
+          "usual_maintenance_per_dose": {
+            "min": 200,
+            "max": 400,
+            "unit": "mg"
+          },
+          "severe_hypertension_label_upper_daily_dose": {
+            "value": 2400,
+            "unit": "mg/day"
+          }
+        }
+      }
+    },
+    "hydralazine": {
+      "name": "Hydralazine (Apresoline)",
+      "contraindications": [
+        "The U.S. oral label lists coronary artery disease and rheumatic mitral valve disease"
+      ],
+      "cautions": [
+        "Unpredictable and prolonged BP response limits routine emergency use",
+        "Reflex tachycardia, fluid retention and dose-related drug-induced lupus"
+      ],
+      "regimens": {
+        "aha_iv": {
+          "route": "IV_slow_infusion",
+          "purpose": "emergency_alternative",
+          "source_ids": [
+            "aha_tables"
+          ],
+          "initial_dose": {
+            "value": 10,
+            "unit": "mg"
+          },
+          "max_initial_dose": {
+            "value": 20,
+            "unit": "mg"
+          },
+          "repeat_interval_h": {
+            "min": 4,
+            "max": 6,
+            "unit": "h"
+          },
+          "cumulative_cap_24h": {
+            "value": 200,
+            "unit": "mg"
+          }
+        },
+        "obstetric": {
+          "route": "IV_slow_injection",
+          "purpose": "acute_obstetric_hypertension",
+          "source_ids": [
+            "acog_algorithm"
+          ],
+          "initial_dose": {
+            "min": 5,
+            "max": 10,
+            "unit": "mg"
+          },
+          "administration_min": 2,
+          "reassess_min": 20,
+          "repeat_dose": {
+            "value": 10,
+            "unit": "mg"
+          },
+          "repeat_if": "BP remains in the severe range",
+          "sequence_cap": {
+            "value": 20,
+            "unit": "mg"
+          },
+          "failure": "Escalate per the obstetric protocol if BP remains severe after reassessment."
+        },
+        "maintenance": {
+          "route": "PO",
+          "purpose": "maintenance",
+          "source_ids": [
+            "hydralazine_oral"
+          ],
+          "frequency": "four times daily",
+          "initial_dose": {
+            "value": 10,
+            "unit": "mg"
+          },
+          "initial_duration_days": {
+            "min": 2,
+            "max": 4,
+            "unit": "days"
+          },
+          "remainder_of_week_1_dose": {
+            "value": 25,
+            "unit": "mg"
+          },
+          "week_2_if_needed_dose": {
+            "value": 50,
+            "unit": "mg"
+          },
+          "maintenance": "Use lowest effective dose."
+        }
+      }
+    },
+    "nitroglycerin": {
+      "name": "Nitroglycerin",
+      "contraindications": [
+        "Recent PDE5 inhibitor use",
+        "Riociguat",
+        "Circulatory shock"
+      ],
+      "cautions": [
+        "Avoid IV use in volume depletion",
+        "Use nonadsorptive tubing",
+        "Sublingual label also lists severe anemia and increased intracranial pressure"
+      ],
+      "regimens": {
+        "aha_infusion": {
+          "route": "IV_continuous_infusion",
+          "purpose": "ACS_or_acute_pulmonary_edema",
+          "source_ids": [
+            "aha_tables",
+            "nitroglycerin_iv"
+          ],
+          "initial_rate": {
+            "value": 5,
+            "unit": "mcg/min"
+          },
+          "increment": {
+            "value": 5,
+            "unit": "mcg/min"
+          },
+          "titration_interval_min": {
+            "min": 3,
+            "max": 5,
+            "unit": "min"
+          },
+          "max_rate": {
+            "value": 200,
+            "unit": "mcg/min"
+          }
+        },
+        "angina": {
+          "route": "SL",
+          "purpose": "angina",
+          "source_ids": [
+            "nitroglycerin_sl"
+          ],
+          "dose": {
+            "value": 0.4,
+            "unit": "mg"
+          },
+          "repeat_interval_min": 5,
+          "max_doses_in_15_min": 3
+        }
+      }
+    },
+    "nitroprusside": {
+      "name": "Sodium nitroprusside",
+      "contraindications": [
+        "Concomitant PDE5 inhibitor or riociguat per premix label",
+        "Preeclampsia or eclampsia per AHA/ACC Table 27"
+      ],
+      "cautions": [
+        "Avoid in acute cerebrovascular disease when alternatives exist",
+        "Use continuous intra-arterial BP monitoring when feasible",
+        "Hepatic dysfunction increases cyanide risk and renal dysfunction increases thiocyanate risk",
+        "Toxicity can occur before any quoted exposure threshold"
+      ],
+      "regimens": {
+        "aha_infusion": {
+          "route": "IV_continuous_infusion",
+          "purpose": "selected_emergencies",
+          "source_ids": [
+            "aha_tables",
+            "nitroprusside_concentrate",
+            "nitroprusside_premix"
+          ],
+          "initial_rate": {
+            "min": 0.3,
+            "max": 0.5,
+            "unit": "mcg/kg/min"
+          },
+          "increment": {
+            "value": 0.5,
+            "unit": "mcg/kg/min"
+          },
+          "titration_interval_min": 5,
+          "max_rate": {
+            "value": 10,
+            "unit": "mcg/kg/min"
+          },
+          "concentrate_max_minutes_at_max_rate": 10,
+          "renal_mean_rate_limits": {
+            "egfr_lt_30": {
+              "operator": "lt",
+              "value": 3,
+              "unit": "mcg/kg/min"
+            },
+            "anuria": {
+              "value": 1,
+              "unit": "mcg/kg/min"
+            }
+          }
+        }
+      }
+    },
+    "furosemide": {
+      "name": "Furosemide (Lasix)",
+      "contraindications": [
+        "Anuria",
+        "Furosemide hypersensitivity"
+      ],
+      "cautions": [
+        "Treats congestion in acute cardiogenic pulmonary edema",
+        "Monitor diuresis, volume status, creatinine, sodium, potassium and magnesium",
+        "Reassess if hypovolemic or markedly electrolyte depleted"
+      ],
+      "regimens": {
+        "esc_initial": {
+          "route": "IV_slow_injection",
+          "purpose": "decongestion",
+          "source_ids": [
+            "esc_hf"
+          ],
+          "loop_naive": {
+            "min": 20,
+            "max": 40,
+            "unit": "mg"
+          },
+          "prior_loop": "Use 1 to 2 times the home total daily oral loop dose in IV furosemide equivalents.",
+          "reassess": "Check urine output and clinical response early. If inadequate, titrate per acute heart failure protocol."
+        },
+        "us_label_pulmonary_edema": {
+          "route": "IV_slow_injection",
+          "purpose": "decongestion",
+          "source_ids": [
+            "furosemide_iv"
+          ],
+          "initial_dose": {
+            "value": 40,
+            "unit": "mg"
+          },
+          "repeat_dose_if_inadequate": {
+            "value": 80,
+            "unit": "mg"
+          },
+          "reassess_min": 60,
+          "administration": "Use the local formulation's labeled IV administration rate."
+        },
+        "continuous": {
+          "route": "IV_continuous_infusion",
+          "purpose": "selected_patients_with_persistent_congestion",
+          "source_ids": [
+            "hf_infusion",
+            "esc_hf"
+          ],
+          "rate_range": {
+            "min": 5,
+            "max": 20,
+            "unit": "mg/h"
+          },
+          "titration": "Titrate to diuretic response using the local heart failure protocol."
+        }
+      }
+    },
+    "clonidine": {
+      "name": "Clonidine",
+      "contraindications": [
+        "IV label: severe bradyarrhythmia due to sick sinus syndrome or second- or third-degree AV block"
+      ],
+      "cautions": [
+        "Sedation can obscure neurological assessment",
+        "Avoid routine oral rescue loading",
+        "Taper after regular use to limit rebound hypertension"
+      ],
+      "regimens": {
+        "maintenance": {
+          "route": "PO",
+          "purpose": "maintenance",
+          "source_ids": [
+            "clonidine_oral"
+          ],
+          "initial_dose": {
+            "value": 0.1,
+            "unit": "mg"
+          },
+          "frequency": "twice daily",
+          "usual_daily_total": {
+            "min": 0.2,
+            "max": 0.6,
+            "unit": "mg/day"
+          }
+        },
+        "local_label_iv": {
+          "route": "IV_slow_injection",
+          "purpose": "local_label_reference_only",
+          "source_ids": [
+            "clonidine_iv"
+          ],
+          "dose": {
+            "min": 150,
+            "max": 300,
+            "unit": "mcg"
+          },
+          "duration_min": {
+            "min": 10,
+            "max": 15,
+            "unit": "min"
+          },
+          "cumulative_cap_24h": {
+            "value": 750,
+            "unit": "mcg"
+          },
+          "use": "Confirm the formulation, local authorization and protocol. This is a slow injection."
+        }
+      }
+    },
+    "nifedipine_ir": {
+      "name": "Nifedipine immediate-release",
+      "contraindications": [
+        "Nifedipine hypersensitivity"
+      ],
+      "cautions": [
+        "Swallow each dose",
+        "Avoid sublingual use and routine rapid BP lowering outside the obstetric pathway"
+      ],
+      "regimens": {
+        "obstetric": {
+          "route": "PO",
+          "purpose": "acute_obstetric_hypertension",
+          "source_ids": [
+            "acog_algorithm",
+            "acog_opinion",
+            "nifedipine_ir"
+          ],
+          "dose_sequence_mg": [
+            10,
+            20,
+            20
+          ],
+          "reassess_min": 20,
+          "repeat_if": "SBP remains at least 160 mmHg or DBP remains at least 110 mmHg",
+          "failure": "If severe 20 minutes after the third dose, escalate urgently to obstetric-directed IV therapy and specialist input."
+        }
+      }
+    },
+    "nifedipine_er": {
+      "name": "Nifedipine extended-release",
+      "contraindications": [
+        "Nifedipine hypersensitivity"
+      ],
+      "cautions": [
+        "Swallow whole",
+        "Follow product-specific maximum"
+      ],
+      "regimens": {
+        "maintenance": {
+          "route": "PO",
+          "purpose": "maintenance",
+          "source_ids": [
+            "nifedipine_er"
+          ],
+          "initial_dose": {
+            "min": 30,
+            "max": 60,
+            "unit": "mg"
+          },
+          "frequency": "once daily",
+          "product_specific_maximum_daily_range": {
+            "min": 90,
+            "max": 120,
+            "unit": "mg/day"
+          }
+        }
+      }
+    },
+    "prazosin_ir": {
+      "name": "Prazosin immediate-release",
+      "contraindications": [
+        "Prazosin or quinazoline hypersensitivity"
+      ],
+      "cautions": [
+        "First-dose syncope and orthostatic hypotension",
+        "Check standing BP"
+      ],
+      "regimens": {
+        "maintenance": {
+          "route": "PO",
+          "purpose": "maintenance",
+          "source_ids": [
+            "prazosin_ir"
+          ],
+          "initial_dose": {
+            "value": 1,
+            "unit": "mg"
+          },
+          "frequency": "two or three times daily",
+          "titration": "Increase slowly according to response."
+        }
+      }
+    },
+    "prazopress_xl": {
+      "name": "Prazopress XL (prazosin extended-release)",
+      "contraindications": [
+        "Prazosin or quinazoline hypersensitivity"
+      ],
+      "cautions": [
+        "First-dose syncope and orthostatic hypotension",
+        "Swallow whole",
+        "Strengths confirmed by Sun Pharma. Dosing reference is Indian Minipress XL labeling. Check the local Prazopress XL insert."
+      ],
+      "regimens": {
+        "maintenance": {
+          "route": "PO",
+          "purpose": "maintenance",
+          "source_ids": [
+            "prazopress_xl",
+            "prazosin_xl_dosing"
+          ],
+          "initial_dose": {
+            "value": 2.5,
+            "unit": "mg"
+          },
+          "next_dose_if_needed": {
+            "value": 5,
+            "unit": "mg"
+          },
+          "frequency": "once daily"
+        }
+      }
+    },
+    "moxonidine": {
+      "name": "Moxonidine",
+      "contraindications": [
+        "Indian Moxcent label: resting HR below 50/min, sick sinus syndrome, second- or third-degree AV block, severe heart failure, or GFR below 30 mL/min"
+      ],
+      "cautions": [
+        "Moderate renal impairment: maximum 0.2 mg per dose and 0.4 mg/day per Indian Moxcent label"
+      ],
+      "regimens": {
+        "maintenance": {
+          "route": "PO",
+          "purpose": "maintenance",
+          "source_ids": [
+            "moxonidine"
+          ],
+          "initial_dose": {
+            "value": 0.2,
+            "unit": "mg"
+          },
+          "frequency": "every morning",
+          "titration_steps": [
+            {
+              "after_weeks_at_current_dose": 3,
+              "daily_dose": {
+                "value": 0.4,
+                "unit": "mg/day"
+              },
+              "frequency": "once daily or divided twice daily"
+            },
+            {
+              "after_weeks_at_current_dose": 3,
+              "daily_dose": {
+                "value": 0.6,
+                "unit": "mg/day"
+              },
+              "frequency": "divided twice daily"
+            }
+          ],
+          "max_single_dose": {
+            "value": 0.4,
+            "unit": "mg"
+          }
+        }
+      }
+    },
+    "dihydralazine": {
+      "name": "Dihydralazine (Apresol 25 mg, India)",
+      "contraindications": [
+        "Consult the local insert. The cited Nepresol label lists lupus, aortic aneurysm, valvular stenosis and hypertrophic cardiomyopathy."
+      ],
+      "cautions": [
+        "Apresol contains dihydralazine. Follow its local product insert and verify that its tablet can be split before using a half-tablet."
+      ],
+      "regimens": {
+        "reference_only": {
+          "route": "PO",
+          "purpose": "maintenance_reference_only",
+          "source_ids": [
+            "apresol",
+            "dihydralazine_label"
+          ],
+          "reference_brand": "Nepresol",
+          "initial_dose": {
+            "value": 12.5,
+            "unit": "mg"
+          },
+          "next_dose_if_needed": {
+            "value": 25,
+            "unit": "mg"
+          },
+          "frequency": "twice daily"
+        }
+      }
+    }
+  },
+  "source_notes": [
+    "The attachment's two-minute repeat interval for AHA/ACC labetalol was corrected to the verified 10-minute interval. Two minutes is the administration duration for the first U.S. label bolus.",
+    "Select one documented regimen and follow its formulation, route, titration, and limits. Guideline, product-label and obstetric regimens are alternative references and their dose steps must not be combined.",
+    "Historical oral clonidine loading and a fixed 6–12-hour transition rule are not used as algorithm actions. Transition timing follows clinical stability and the agent's onset.",
+    "The attachment supplies figure captions. Stroke-specific targets and doses are deferred to a dedicated stroke protocol.",
+    "The referenced Nepresol oral dose is included for dihydralazine with local Apresol verification required."
+  ],
+  "references": {
+    "aha_2025": "https://doi.org/10.1016/j.jacc.2025.05.007",
+    "aha_tables": "https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001356#page=69",
+    "bihs": "https://doi.org/10.1038/s41371-022-00776-9",
+    "acog_opinion": "https://doi.org/10.1097/AOG.0000000000003075",
+    "acog_algorithm": "https://cpcqc.org/wp-content/uploads/2026/02/ACOG-Acute-Hypertension-in-Pregnancy-and-Postpartum.pdf#page=3",
+    "labetalol_iv": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5b059ef2-dec0-4cea-b8df-d87df3fea9e2",
+    "labetalol_oral": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=82fc2d64-0572-4a9b-94fc-f6eb8d930c54",
+    "hydralazine_oral": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89afc8ef-27c4-489a-81de-3f8f65f6bbb8",
+    "nitroglycerin_iv": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=457a026c-ebce-4701-9deb-2d7652759a99",
+    "nitroglycerin_sl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5265648f-3062-48a2-a4e3-fea1207807a8",
+    "nitroprusside_concentrate": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2122b9c1-0af4-493b-82cc-63eee02f987f",
+    "nitroprusside_premix": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72a9b7df-3a2f-4c16-93a9-b645bc0e8143",
+    "esc_hf": "https://doi.org/10.1093/eurheartj/ehab368",
+    "hf_infusion": "https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/panduan-amalan-klinikal/e-CPG_on_Heart_Failure_2023_5th_Ed.pdf#page=82",
+    "furosemide_iv": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/018902s036lbl.pdf",
+    "clonidine_oral": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cee049ea-a476-433c-971f-2466a6a3263b",
+    "clonidine_iv": "https://www.medicines.org.uk/emc/product/100410/smpc",
+    "nifedipine_ir": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fd5d3311-f46d-4376-a4c1-bd8fa0eac057",
+    "nifedipine_er": "https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001356#page=62",
+    "prazosin_ir": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=94021822-60cb-4da6-b809-f565e1d6452d",
+    "prazopress_xl": "https://sunpharma.com/wp-content/uploads/2021/04/INDIA-BUSINESS-product-List-1.pdf#page=10",
+    "prazosin_xl_dosing": "https://labeling.pfizer.com/ShowLabeling.aspx?id=14828",
+    "moxonidine": "https://www.torrentpharma.com/assets/MOXCENT_0_2_and_0_3_clean_44b09ad189.pdf",
+    "apresol": "https://www.exeltis.co.in/product/product-details/113",
+    "dihydralazine_label": "https://arzneimittel-cdn.amboss.com/Fachinformation/137074.pdf",
+    "peixoto": "https://doi.org/10.1056/NEJMcp1901117"
+  }
+}

@@ -14,6 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import HypertensiveEmergencyAlgorithm from "@/pages/hypertension/HypertensiveEmergencyAlgorithm";
 import DstInterpretationPanel from "@/components/hypertension/DstInterpretationPanel";
 import { METANEPHRINE_SAMPLING_CLAUSE } from "@/lib/secondary-htn-sampling";
 import {
@@ -615,6 +616,7 @@ export default function HypertensionClinicalCards() {
       {/* ───── CARD 3: HYPERTENSIVE EMERGENCIES ───── */}
       {activeCard === "emergencies" && (
         <ExportableTabPanel title="Hypertensive Emergencies" className="space-y-5">
+          <HypertensiveEmergencyAlgorithm />
           <p className="text-xs text-muted-foreground">
             Scenario-specific management algorithms for acute hypertensive crises with timelines, BP targets, preferred drugs, and agents to avoid.
           </p>
