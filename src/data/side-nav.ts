@@ -142,6 +142,7 @@ export const EXTRA_SIDE_SECTIONS: SideSection[] = [
       { path: "/hypertension/treatment", label: "Hypertension Treatment", emoji: "💊" },
       { path: "/hypertension/medication-guide", label: "Medication Guide", emoji: "💊" },
       { path: "/hypertension/clinical-cards", label: "Clinical Cards", emoji: "🗂️" },
+      { path: "/hypertension/emergency", label: "Hypertensive Emergency", emoji: "🚨" },
       { path: "/hypertension/mra-selection", label: "MRA Selection", emoji: "❤️" },
       { path: "/htn/treatment-algorithm", label: "Treatment Algorithm", emoji: "📐" },
       { path: "/htn/potency-table", label: "Potency Table", emoji: "📊" },
