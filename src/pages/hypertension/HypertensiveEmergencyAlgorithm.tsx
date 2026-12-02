@@ -148,7 +148,19 @@ const Structured = ({ value }: { value: unknown }) => (
   </pre>
 );
 
-export default function HypertensiveEmergencyAlgorithm({ hideHeading = false }: { hideHeading?: boolean } = {}) {
+type AlgorithmProps = {
+  hideHeading?: boolean;
+  hideDisclaimer?: boolean;
+  hideObstetricBpFields?: boolean;
+  restartLabel?: string;
+};
+
+export default function HypertensiveEmergencyAlgorithm({
+  hideHeading = false,
+  hideDisclaimer = false,
+  hideObstetricBpFields = false,
+  restartLabel = "Restart",
+}: AlgorithmProps = {}) {
   const [history, setHistory] = useState<string[]>([doc.algorithm.entry_node]);
   const [inputs, setInputs] = useState<Record<string, unknown>>({});
   const [sbp, setSbp] = useState("");
@@ -189,12 +201,16 @@ export default function HypertensiveEmergencyAlgorithm({ hideHeading = false }: 
         </div>
       )}
 
-      <Alert variant="destructive" data-testid="htn-emergency-disclaimer">
-        <AlertDescription>{doc.intended_use}</AlertDescription>
-      </Alert>
-      <p className="text-xs text-muted-foreground">
-        This tool shows medication reference text only and does not generate medication orders.
-      </p>
+      {!hideDisclaimer && (
+        <>
+          <Alert variant="destructive" data-testid="htn-emergency-disclaimer">
+            <AlertDescription>{doc.intended_use}</AlertDescription>
+          </Alert>
+          <p className="text-xs text-muted-foreground">
+            This tool shows medication reference text only and does not generate medication orders.
+          </p>
+        </>
+      )}
 
       <nav aria-label="Path" className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
         {history.map((id, i) => (
@@ -209,7 +225,7 @@ export default function HypertensiveEmergencyAlgorithm({ hideHeading = false }: 
         {history.length > 1 && (
           <Button type="button" variant="outline" size="sm" onClick={back}>Back</Button>
         )}
-        <Button type="button" variant="outline" size="sm" onClick={restart}>Restart</Button>
+        <Button type="button" variant="outline" size="sm" onClick={restart}>{restartLabel}</Button>
       </div>
 
       <Card className="border-border" data-testid="htn-current-node" data-node-id={nodeId}>
@@ -238,7 +254,7 @@ export default function HypertensiveEmergencyAlgorithm({ hideHeading = false }: 
             <div><p className="text-sm font-medium text-foreground">Targets</p><Structured value={node.targets} /></div>
           )}
 
-          {nodeId === "obstetric" && (
+          {nodeId === "obstetric" && !hideObstetricBpFields && (
             <div className="grid grid-cols-2 gap-2">
               <label className="text-xs text-muted-foreground">
                 {describe("sbp_mmHg")} (display only)

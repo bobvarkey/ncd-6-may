@@ -12,6 +12,8 @@ import {
   reachableNodeIds,
   resolveNext,
   resolveRegimen,
+  sourceThresholds,
+  evaluateSourceThresholds,
 } from "@/lib/htn-emergency-algorithm";
 
 describe("htn emergency algorithm data", () => {
@@ -113,5 +115,25 @@ describe("htn emergency algorithm data", () => {
     expect(text).toContain("Labetalol");
     expect(text).toContain("0.4 to 1 mg/kg/h");
     expect(text).not.toMatch(/\b(prescribe|order|Rx)\b/i);
+  });
+});
+
+describe("source thresholds", () => {
+  it("lists the obstetric threshold and aortic SBP target from the JSON", () => {
+    const texts = sourceThresholds().map((t) => `${t.nodeId}:${t.text}`);
+    expect(texts.some((t) => t.includes("obstetric") && t.includes("SBP >= 160") && t.includes("DBP >= 110"))).toBe(true);
+    expect(texts.some((t) => t.includes("aortic_dissection") && t.includes("SBP <=") && t.includes("120"))).toBe(true);
+  });
+
+  it("evaluates entered BP without affecting routing", () => {
+    const hits = evaluateSourceThresholds(170, 100);
+    const obstetric = hits.find((h) => h.threshold.nodeId === "obstetric");
+    expect(obstetric?.applies).toBe(true);
+    expect(resolveNext("initial_assessment", { obstetric_sustained_severe_hypertension: false, acute_target_organ_injury: "absent" })).toBe(
+      "severe_bp_without_injury",
+    );
+    expect(resolveNext("initial_assessment", { sbp_mmHg: 170, dbp_mmHg: 100, obstetric_sustained_severe_hypertension: false, acute_target_organ_injury: "absent" })).toBe(
+      "severe_bp_without_injury",
+    );
   });
 });
