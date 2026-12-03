@@ -50,6 +50,38 @@ function PlaqueUltrasoundBody() {
         </li>
       </ul>
 
+      <div className="rounded-lg border border-border bg-card/60 p-3">
+        <h4 className="text-sm font-semibold text-foreground">
+          Standard Ultrasound Criteria for Plaque in the Carotid or Femoral Artery
+        </h4>
+        <ul className="mt-2 list-disc space-y-1.5 pl-5">
+          <li>
+            <span className="font-medium">Normal baseline (&lt; 0.8 mm)</span>
+          </li>
+          <li>
+            <span className="font-medium">Mildly increased (0.8 mm – 1.4 mm)</span>: values
+            ≥ 1.0 mm or above the 75th percentile for a person's age and sex signal elevated
+            cardiovascular risk.
+          </li>
+        </ul>
+        <h5 className="mt-3 text-sm font-semibold text-foreground">Plaque definition</h5>
+        <ul className="mt-1.5 list-disc space-y-1.5 pl-5">
+          <li>
+            <span className="font-medium">Absolute thickness ≥ 1.5 mm</span> — even if the
+            thickening is smooth and diffuse.
+          </li>
+          <li>
+            <span className="font-medium">Focal lumen encroachment (≥ 0.5 mm)</span> —
+            considered a protuberant plaque, regardless of total wall thickness.
+          </li>
+          <li>
+            <span className="font-medium">Relative thickening (≥ 50%)</span> — a focal bulge
+            that is ≥ 50% thicker than the immediately adjacent normal IMT wall is also
+            classified as a plaque.
+          </li>
+        </ul>
+      </div>
+
       <div className="space-y-1.5">
         <h4 className="text-sm font-semibold text-foreground">Plaque Definition (Mannheim Consensus)</h4>
         <p>A plaque is a focal structure that:</p>
