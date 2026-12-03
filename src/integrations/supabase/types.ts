@@ -25,6 +25,7 @@ export type Database = {
           user_id: string
           valid_until: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -55,6 +56,7 @@ export type Database = {
           payment_id: string | null
           processed_at: string
         }
+        ComputedFields: never
         Insert: {
           event_id: string
           event_type: string
@@ -79,6 +81,7 @@ export type Database = {
           plan_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           order_id: string
@@ -102,6 +105,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -134,6 +138,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean
           cancelled_at?: string | null
@@ -177,6 +182,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -198,6 +204,7 @@ export type Database = {
           started_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ends_at: string
@@ -227,6 +234,7 @@ export type Database = {
           signature_present: boolean
           signature_valid: boolean
         }
+        ComputedFields: never
         Insert: {
           dedupe_key: string
           detail?: string | null
