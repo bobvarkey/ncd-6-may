@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 import * as CollapsiblePrimitive from "@radix-ui/react-collapsible";
+import PlaqueThresholdCalculator from "./PlaqueThresholdCalculator";
 
 export const CAROTID_FEMORAL_PLAQUE_ULTRASOUND_ID = "carotid-femoral-plaque-ultrasound";
 export const CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SCREENING_ID =
@@ -30,7 +31,7 @@ export const CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH = {
 const CLOSING_SENTENCE =
   "Extended to include femoral segments. Scores of 0 (none), 1 (mild), and ≥2–3 (moderate/higher burden) have been linked to cardiovascular events in studies such as Rotterdam. This is semi-quantitative and easy to report";
 
-function PlaqueUltrasoundBody() {
+function PlaqueUltrasoundBody({ storageId }: { storageId: string }) {
   return (
     <div className="mt-2 min-w-0 space-y-3 break-words text-sm leading-relaxed text-foreground">
       <ul className="list-disc space-y-1.5 pl-5">
@@ -81,6 +82,8 @@ function PlaqueUltrasoundBody() {
           </li>
         </ul>
       </div>
+
+      <PlaqueThresholdCalculator storageId={storageId} />
 
       <div className="space-y-1.5">
         <h4 className="text-sm font-semibold text-foreground">Plaque Definition (Mannheim Consensus)</h4>
@@ -157,13 +160,13 @@ export default function CarotidFemoralPlaqueUltrasound({
             <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform" aria-hidden="true" />
           </CollapsiblePrimitive.Trigger>
           <CollapsiblePrimitive.Content>
-            <PlaqueUltrasoundBody />
+            <PlaqueUltrasoundBody storageId={id} />
           </CollapsiblePrimitive.Content>
         </CollapsiblePrimitive.Root>
       ) : (
         <>
           {heading}
-          <PlaqueUltrasoundBody />
+          <PlaqueUltrasoundBody storageId={id} />
         </>
       )}
     </section>
