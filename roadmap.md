@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add Karnofsky Performance Status (KPS) under the frailty score: the supplied 100→20 states as selectable rows plus the Treatment & Trial Eligibility note (KPS ≥ 70 common trial threshold), rendered by the shared frailty scale surface so the calculator page and geriatrics frailty tab match; 3 new tests plus the full 579-test suite passed and a signed-in check confirmed the rows, selection, clear, and eligibility box.
+
 - [x] Add "Standard Ultrasound Criteria for Plaque in the Carotid or Femoral Artery" as a bordered box in the Carotid & femoral plaque ultrasound section (IMT bands <0.8 / 0.8–1.4 mm, ≥1.0 mm or >75th percentile risk flag, and the three plaque-definition cutoffs ≥1.5 mm, ≥0.5 mm encroachment, ≥50% relative thickening); 2 new tests plus the full 576-test suite passed and a signed-in check confirmed the box renders with its border.
 
 - [x] Add a Clinical Apps directory: home-page sunburst tab, standalone page, sidebar entry and quick-access tile, all fed by one alphabetical data file; 5 new tests plus the full 426-test suite passed and signed-in desktop/mobile checks confirmed the 11 links, tab keyboard navigation, and no mobile overlap.

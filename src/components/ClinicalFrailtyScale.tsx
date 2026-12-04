@@ -6,6 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { Info, RotateCcw, Activity, User } from "lucide-react";
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
 import { ModifiedRankinScale } from "@/components/ModifiedRankinScale";
+import { KarnofskyPerformanceStatus } from "@/components/KarnofskyPerformanceStatus";
 import ZoomableImage from "@/components/ZoomableImage";
 import frailtyQuestionnaireImg from "@/assets/frailty-questionnaire.jpg";
 import veryFitImg from "@/assets/cfs/01_very_fit.png.asset.json";
@@ -256,6 +257,8 @@ export function ClinicalFrailtyScale({
           </div>
         </CardContent>
       </Card>
+
+      <KarnofskyPerformanceStatus />
 
       <Card className="border-border/60">
         <CardHeader>

@@ -35,7 +35,10 @@ describe("Modified Rankin Scale", () => {
     expect(grade.getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByRole("button", { name: "mRS 4: Moderately severe disability" }).getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByText("Selected")).toBeTruthy();
-    expect(screen.queryByText(/threshold|recommend|consider|prognosis/i)).toBeNull();
+    // The mRS scale itself must add no interpretation; other scales in the same
+    // component (CFS, KPS) carry their own guidance.
+    const mrsCard = document.getElementById("modified-rankin-scale");
+    expect(mrsCard?.textContent).not.toMatch(/threshold|recommend|consider|prognosis/i);
 
     fireEvent.click(screen.getByRole("button", { name: "Clear mRS" }));
     expect(grade.getAttribute("aria-pressed")).toBe("false");
