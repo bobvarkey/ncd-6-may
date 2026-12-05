@@ -10,6 +10,7 @@ const EXPECTED_URLS = [
   "https://status-epilepticus.lovable.app/",
   "https://gait-and-falls.lovable.app/",
   "https://infection-abx.lovable.app/",
+  "https://www.mdcalc.com/",
   "https://multiple-sclerosis.lovable.app/",
   "https://sono-guide-app.lovable.app/",
   "https://myositis-myopathy.lovable.app/",

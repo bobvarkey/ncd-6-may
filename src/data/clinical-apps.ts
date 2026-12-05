@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  Activity, Brain, Droplets, Ear, ExternalLink, Footprints, HeartPulse, Pill,
+  Activity, Brain, Calculator, Droplets, Ear, ExternalLink, Footprints, HeartPulse, Pill,
   ScanLine, Stethoscope, Waves, Zap,
 } from "lucide-react";
 import type { EntryTone } from "@/lib/entry-tones";
@@ -70,6 +70,13 @@ export const CLINICAL_APPS: ClinicalApp[] = [
     description: "Infection management and antibiotic choice",
     icon: Pill,
     tone: "lime",
+  },
+  {
+    name: "MDCalc",
+    url: "https://www.mdcalc.com/",
+    description: "Clinical calculators, scores and decision-support tools",
+    icon: Calculator,
+    tone: "sky",
   },
   {
     name: "MS (Multiple Sclerosis)",
