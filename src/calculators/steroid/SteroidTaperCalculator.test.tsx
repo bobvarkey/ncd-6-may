@@ -53,6 +53,19 @@ describe("Steroid taper UI (progressive disclosure)", () => {
     expect(screen.getByText("Adrenal insufficiency unlikely")).toBeVisible();
   });
 
+  it("opens the ACTH stimulation pathway with crisis, assay and classification guidance", () => {
+    render(<SteroidTaperCalculator />);
+    fireEvent.click(screen.getByRole("button", { name: /ACTH stimulation test \(cosyntropin\)/i }));
+
+    expect(screen.getByText(/give empiric glucocorticoid immediately/i)).toBeVisible();
+    expect(screen.getByText(/cosyntropin 250 µg IV\/IM/i)).toBeVisible();
+    expect(screen.getByText(/cutoff 18 µg\/dL \(500 nmol\/L\)/i)).toBeVisible();
+    expect(screen.getByText(/~412 nmol\/L at 30 min/i)).toBeVisible();
+    expect(screen.getByText(/~485 nmol\/L at 60 min/i)).toBeVisible();
+    expect(screen.getByText(/PRIMARY adrenal insufficiency/i)).toBeVisible();
+    expect(screen.getByText(/SECONDARY\/TERTIARY AI/i)).toBeVisible();
+  });
+
   it("plans a 40 mg prednisolone taper with high-dose then slower steps", () => {
     render(<SteroidTaperCalculator />);
     fireEvent.click(screen.getByRole("button", { name: /plan a taper/i }));

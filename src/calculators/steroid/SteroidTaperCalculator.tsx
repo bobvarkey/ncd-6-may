@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
 import { copyToClipboard, downloadTextFile } from "@/lib/clinical-utils";
+import ActhStimulationTest from "./ActhStimulationTest";
 import {
   GLUCOCORTICOID_NAMES,
   TAPER_SPEED,
@@ -251,6 +252,8 @@ export default function SteroidTaperCalculator() {
           </ReadMore>
         </CardContent>
       </Card>
+
+      <ActhStimulationTest />
 
       <Collapsible>
         <Card>
