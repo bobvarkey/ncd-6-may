@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useNavigate } from "react-router-dom";
-import { Scale, Calculator, Info, ChevronDown, ChevronUp, Pill, Target, Activity, AlertCircle, BookOpen, RotateCcw, Home, InfoIcon, Heart, AlertTriangle, BrainCircuit, UtensilsCrossed, FlaskConical, Stethoscope, Syringe, ClipboardList, ExternalLink, Image as ImageIcon, Scan } from "lucide-react";
+import { Scale, Calculator, Info, ChevronDown, ChevronUp, Pill, Target, Activity, AlertCircle, BookOpen, RotateCcw, Home, InfoIcon, Heart, AlertTriangle, BrainCircuit, UtensilsCrossed, FlaskConical, Stethoscope, Syringe, ClipboardList, ExternalLink, Image as ImageIcon, Scan, Ruler } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -86,6 +86,7 @@ interface BmiResult {
 
 const TABS = [
   { key: "calculator", label: "Calculator", icon: <Calculator className="h-4 w-4" /> },
+  { key: "short-stature", label: "Short Stature", icon: <Ruler className="h-4 w-4" /> },
   { key: "icmr-indiab", label: "ICMR / INDIAB", icon: <Activity className="h-4 w-4" /> },
   { key: "indian-classification", label: "Indian Classification", icon: <Info className="h-4 w-4" /> },
   { key: "cds-engine", label: "CDS Engine", icon: <BrainCircuit className="h-4 w-4" /> },
@@ -497,16 +498,21 @@ export default function BmiCalculator() {
                       const cutoff = sx === "male" ? 162.5 : sx === "female" ? 150 : null;
                       const isShort = !!cm && cutoff !== null && cm < cutoff;
                       return (
-                        <div className="rounded-md border border-border bg-muted/40 p-2 text-xs space-y-1">
-                          <p className="font-semibold text-foreground">Short stature cutoffs — 18 years (adult)</p>
-                          <p className="text-muted-foreground">Male: under 162.5 cm (approx 5'4") · Female: under 150.0 cm (approx 4'11")</p>
+                        <div className="rounded-lg border-2 border-primary/60 bg-primary/10 p-3 space-y-2 shadow-sm">
+                          <p className="text-sm font-extrabold uppercase tracking-wide text-primary">Short stature cutoffs — 18 years (adult)</p>
+                          <p className="text-base font-bold leading-snug text-foreground">
+                            Male: under <span className="font-extrabold text-primary">162.5 cm</span> (approx 5'4") · Female: under{" "}
+                            <span className="font-extrabold text-primary">150.0 cm</span> (approx 4'11")
+                          </p>
                           {isShort && (
-                            <p className="font-semibold text-destructive">Short stature: {cm.toFixed(1)} cm is below the {cutoff} cm cutoff.</p>
+                            <p className="text-sm font-extrabold text-destructive">Short stature: {cm.toFixed(1)} cm is below the {cutoff} cm cutoff.</p>
                           )}
                           {sx === "female" && !!cm && cm < 145 && (
-                            <p className="font-semibold text-destructive">Below 145 cm — severe public health marker (obstetric risk).</p>
+                            <p className="text-sm font-extrabold text-destructive">Below 145 cm — severe public health marker (obstetric risk).</p>
                           )}
-                          <p className="text-muted-foreground">Note: For an adult woman in India, a final height below 140 cm or 145 cm is historically flagged as a severe public health marker (obstetric risk), while the strict clinical short stature cutoff is 150 cm.</p>
+                          <p className="text-xs font-semibold leading-relaxed text-foreground">
+                            Note: For an adult woman in India, a final height below 140 cm or 145 cm is historically flagged as a severe public health marker (obstetric risk), while the strict clinical short stature cutoff is 150 cm.
+                          </p>
                         </div>
                       );
                     })()}
@@ -1122,6 +1128,50 @@ export default function BmiCalculator() {
                 <IcmrIndiab />
               </div>
             )}
+          </ExportableTabPanel>
+        )}
+
+        {activeTab === "short-stature" && (
+          <ExportableTabPanel title="Short Stature">
+            <Card className="clinical-card border-primary/30">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-lg">
+                  <Ruler className="h-5 w-5 text-primary" />
+                  Short Stature Cutoffs — 18 years (adult)
+                </CardTitle>
+                <p className="text-xs text-muted-foreground">
+                  Final adult height thresholds used to flag short stature from 18 years onward
+                </p>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="rounded-lg border-2 border-primary/60 bg-primary/10 p-4 shadow-sm">
+                  <p className="text-sm font-extrabold uppercase tracking-wide text-primary">Cutoff at a glance</p>
+                  <p className="mt-2 text-lg font-extrabold leading-snug text-foreground">
+                    Male: under 162.5 cm <span className="text-base font-semibold text-muted-foreground">(approx 5'4")</span>
+                  </p>
+                  <p className="text-lg font-extrabold leading-snug text-foreground">
+                    Female: under 150.0 cm <span className="text-base font-semibold text-muted-foreground">(approx 4'11")</span>
+                  </p>
+                </div>
+
+                <div className="rounded-lg border-2 border-destructive/50 bg-destructive/5 p-4 space-y-2">
+                  <p className="flex items-center gap-2 text-sm font-extrabold text-destructive">
+                    <AlertTriangle className="h-4 w-4 shrink-0" />
+                    Severe public health marker — adult women in India
+                  </p>
+                  <p className="text-sm font-semibold leading-relaxed text-foreground">
+                    A final adult height below <span className="font-extrabold">140 cm or 145 cm</span> is historically flagged as a severe public health marker (obstetric risk).
+                  </p>
+                  <p className="text-sm leading-relaxed text-foreground">
+                    The strict clinical short stature cutoff remains <span className="font-extrabold">150 cm</span> for adult women — the 140–145 cm flag is an additional public-health marker, not a replacement for the 150 cm cutoff.
+                  </p>
+                </div>
+
+                <div className="rounded-md border border-border bg-muted/30 p-3 text-xs leading-relaxed text-muted-foreground">
+                  <span className="font-bold text-foreground">Note:</span> These are adult cutoffs (18 years and older) and apply to males and females separately. Children and adolescents are assessed against age- and sex-specific growth charts (height-for-age percentiles or Z-scores) rather than these fixed values.
+                </div>
+              </CardContent>
+            </Card>
           </ExportableTabPanel>
         )}
 
