@@ -9,6 +9,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { cn } from "@/lib/utils";
 import { copyToClipboard, downloadTextFile } from "@/lib/clinical-utils";
 import ActhStimulationTest from "./ActhStimulationTest";
+import GlucocorticoidInducedAiTesting from "./GlucocorticoidInducedAiTesting";
 import {
   GLUCOCORTICOID_NAMES,
   TAPER_SPEED,
@@ -254,6 +255,7 @@ export default function SteroidTaperCalculator() {
       </Card>
 
       <ActhStimulationTest />
+      <GlucocorticoidInducedAiTesting />
 
       <Collapsible>
         <Card>

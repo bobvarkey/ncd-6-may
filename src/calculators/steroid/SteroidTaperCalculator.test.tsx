@@ -66,6 +66,18 @@ describe("Steroid taper UI (progressive disclosure)", () => {
     expect(screen.getByText(/SECONDARY\/TERTIARY AI/i)).toBeVisible();
   });
 
+  it("opens glucocorticoid-induced AI testing with cortisol bands and stress rules", () => {
+    render(<SteroidTaperCalculator />);
+    fireEvent.click(screen.getByRole("button", { name: /Glucocorticoid-induced AI: testing and taper/i }));
+
+    expect(screen.getByText(/>300 nmol\/L or >10 µg\/dL/i)).toBeVisible();
+    expect(screen.getByText(/150–300 nmol\/L or 5–10 µg\/dL/i)).toBeVisible();
+    expect(screen.getByText(/<150 nmol\/L or <5 µg\/dL/i)).toBeVisible();
+    expect(screen.getByText(/Do not stop glucocorticoids for days before testing/i)).toBeVisible();
+    expect(screen.getByText(/No HPA recovery after 1 year/i)).toBeVisible();
+    expect(screen.getByText(/Do not use fludrocortisone/i)).toBeVisible();
+  });
+
   it("plans a 40 mg prednisolone taper with high-dose then slower steps", () => {
     render(<SteroidTaperCalculator />);
     fireEvent.click(screen.getByRole("button", { name: /plan a taper/i }));
