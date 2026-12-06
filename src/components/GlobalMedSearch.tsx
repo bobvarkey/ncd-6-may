@@ -13,6 +13,8 @@ import { GLOSSARY } from "@/data/glossary";
 import { POLYCYTHEMIA_SEARCH } from "@/pages/anemia/components/polycythemiaPathway";
 import { COAGULATION_PATTERNS_SEARCH } from "@/pages/anemia/components/coagulationPatternsData";
 import { CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH } from "@/components/lipids/CarotidFemoralPlaqueUltrasound";
+import { CORONARY_CALCIUM_SCORING_SEARCH } from "@/pages/lipids/coronaryCalciumScoring";
+import { RESISTANT_HTN_STEPWISE_SEARCH } from "@/pages/hypertension/resistantHtnStepwise";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 // Normalize HTN meds into the same shape used by the search (drug/drugClass/normalDose).
@@ -108,6 +110,7 @@ const CLINICAL_TOPICS = [
   { id: "htn-overview", label: "Hypertension Overview (Detailed)", path: "/hypertension/overview", keywords: ["hypertension overview", "bp overview"] },
   { id: "htn-tab", label: "Hypertension Tab View", path: "/hypertension/tab", keywords: ["hypertension tab", "htn sections"] },
   { id: "htn-treatment", label: "Hypertension Treatment", path: "/hypertension/treatment", keywords: ["hypertension treatment", "antihypertensive", "bp medication"] },
+  { id: RESISTANT_HTN_STEPWISE_SEARCH.id, label: RESISTANT_HTN_STEPWISE_SEARCH.label, path: RESISTANT_HTN_STEPWISE_SEARCH.path, keywords: [...RESISTANT_HTN_STEPWISE_SEARCH.keywords] },
   { id: "htn-medication-guide", label: "Hypertension Medication Guide", path: "/hypertension/medication-guide", keywords: ["htn medication", "antihypertensive guide", "bp drugs", "cilnidipine", "cilacar", "ccb", "calcium channel blocker", "eplerenone", "inspra", "spironolactone", "aldactone", "mra", "finerenone", "kerendia"] },
   { id: "htn-clinical-cards", label: "Hypertension Clinical Cards", path: "/hypertension/clinical-cards", keywords: ["htn clinical cards", "hypertension cards", "clinical pearls"] },
   { id: "htn-treatment-algorithm", label: "Antihypertensive Treatment Algorithm", path: "/htn/treatment-algorithm", keywords: ["antihypertensive algorithm", "htn algorithm", "step therapy"] },
@@ -130,6 +133,7 @@ const CLINICAL_TOPICS = [
   { id: "statins", label: "Statin Therapy", path: "/lipids", keywords: ["statins", "atorvastatin", "rosuvastatin", "simvastatin", "cholesterol"] },
   { id: "familial-hypercholesterolemia", label: "Familial Hypercholesterolemia", path: "/lipids", keywords: ["familial hypercholesterolemia", "fh", "ldl", "atherosclerosis"] },
   { id: CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH.id, label: CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH.label, path: CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH.path, keywords: [...CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH.keywords] },
+  { id: CORONARY_CALCIUM_SCORING_SEARCH.id, label: CORONARY_CALCIUM_SCORING_SEARCH.label, path: CORONARY_CALCIUM_SCORING_SEARCH.path, keywords: [...CORONARY_CALCIUM_SCORING_SEARCH.keywords] },
   { id: "ascvd-risk", label: "ASCVD Risk Calculator", path: "/ascvd-risk", keywords: ["ascvd", "cardiovascular risk", "heart risk", "pooled cohort"] },
   { id: "lipid-panel", label: "Lipid Panel Analysis", path: "/lipid-panel", keywords: ["lipid panel", "lipid profile", "cholesterol panel"] },
 

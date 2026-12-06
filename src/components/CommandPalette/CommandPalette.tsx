@@ -6,6 +6,8 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { POLYCYTHEMIA_SEARCH } from "@/pages/anemia/components/polycythemiaPathway";
 import { COAGULATION_PATTERNS_SEARCH } from "@/pages/anemia/components/coagulationPatternsData";
 import { CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH } from "@/components/lipids/CarotidFemoralPlaqueUltrasound";
+import { CORONARY_CALCIUM_SCORING_SEARCH } from "@/pages/lipids/coronaryCalciumScoring";
+import { RESISTANT_HTN_STEPWISE_SEARCH } from "@/pages/hypertension/resistantHtnStepwise";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 interface SearchItem {
@@ -25,6 +27,7 @@ export const SEARCH_ITEMS: SearchItem[] = [
   { id: "sliding-scale", label: "Sliding Scale Insulin", category: "calculator", path: "/sliding-scale", keywords: ["sliding scale", "insulin scale"] },
   { id: "renal-dosing", label: "Renal Dose Adjustment", category: "calculator", path: "/renal-dosing", keywords: ["creatinine", "renal", "kidney dose", "gfr dosing"] },
   { id: "htn", label: "Hypertension Treatment Algorithm", category: "calculator", path: "/hypertension", keywords: ["blood pressure", "bp", "hypertension"] },
+  { id: RESISTANT_HTN_STEPWISE_SEARCH.id, label: RESISTANT_HTN_STEPWISE_SEARCH.label, category: "page", path: RESISTANT_HTN_STEPWISE_SEARCH.path, keywords: [...RESISTANT_HTN_STEPWISE_SEARCH.keywords] },
   { id: "secondary-htn", label: "Secondary Hypertension Evaluation", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["secondary hypertension", "reninoma", "aldosteronism", "pheochromocytoma", "cushing", "sleep apnea", "renal artery stenosis", "secondary cause"] },
   { id: "reninoma", label: "Reninoma Workup (JG Cell Tumor)", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["reninoma", "juxtaglomerular", "renin", "renal vein sampling", "wolley", "high renin", "JG cell"] },
   { id: "gfr", label: "GFR Calculator (CKD-EPI)", category: "calculator", path: "/gfr-calculator", keywords: ["kidney", "creatinine", "gfr", "egfr"] },
@@ -38,6 +41,7 @@ export const SEARCH_ITEMS: SearchItem[] = [
   { id: "sleep-apnea", label: "Sleep Apnea Screening", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["sleep apnea", "osa", "polysomnography", "cpap", "snoring"] },
   { id: "ascvd", label: "ASCVD Risk Calculator", category: "calculator", path: "/ascvd-risk", keywords: ["cardiovascular", "heart risk", "heart score", "ascvd"] },
   { id: CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH.id, label: CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH.label, category: "page", path: CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH.path, keywords: [...CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH.keywords] },
+  { id: CORONARY_CALCIUM_SCORING_SEARCH.id, label: CORONARY_CALCIUM_SCORING_SEARCH.label, category: "page", path: CORONARY_CALCIUM_SCORING_SEARCH.path, keywords: [...CORONARY_CALCIUM_SCORING_SEARCH.keywords] },
   { id: "obesity-bmi", label: "BMI Calculator", category: "calculator", path: "/obesity/bmi-calculator", keywords: ["weight", "bmi", "body mass index"] },
   { id: "waist-height", label: "Waist-to-Height Ratio", category: "calculator", path: "/obesity/waist-height-ratio", keywords: ["waist", "waist height", "waist ratio"] },
   { id: "visceral-fat-us", label: "Visceral Fat Ultrasound", category: "calculator", path: "/obesity/visceral-fat-ultrasound", keywords: ["visceral fat", "vat", "subcutaneous fat", "ultrasound", "intra-abdominal fat"] },
