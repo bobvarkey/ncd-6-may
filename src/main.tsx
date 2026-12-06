@@ -7,7 +7,14 @@ import App from "./App.tsx";
 import { AuthProvider } from "./auth/AuthProvider";
 import "./index.css";
 import { ThemeProvider } from "./components/ThemeProvider";
-createRoot(document.getElementById("root")!).render(
+import { installResizeObserverWarningGuard } from "./lib/resize-observer-warning";
+
+const disposeResizeObserverGuard = installResizeObserverWarningGuard();
+if (import.meta.hot) import.meta.hot.dispose(disposeResizeObserverGuard);
+
+const root = document.getElementById("root");
+if (!root) throw new Error("Application root element is missing");
+createRoot(root).render(
   <HelmetProvider>
     <ThemeProvider>
       <AuthProvider>
