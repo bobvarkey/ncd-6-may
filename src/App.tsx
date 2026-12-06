@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, type ErrorInfo, type ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { useEffect, useState } from "react";
 import PaywallModal from "@/components/PaywallModal";
 import { OPEN_PAYWALL_EVENT } from "@/payments";
@@ -64,42 +64,6 @@ const RouteLoading = ({ fullScreen = false }: { fullScreen?: boolean }) => (
     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
   </div>
 );
-
-class RouteErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
-  state = { hasError: false };
-
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-
-  componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error("Route rendering failed", error, info);
-  }
-
-  render() {
-    if (this.state.hasError) {
-      return (
-        <main className="min-h-screen bg-background text-foreground flex items-center justify-center p-6">
-          <section className="max-w-md space-y-4 text-center">
-            <h1 className="text-2xl font-heading font-semibold">Unable to load this page</h1>
-            <p className="text-sm text-muted-foreground">
-              The app could not load the latest page module. Refresh to get the newest version.
-            </p>
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className="inline-flex items-center justify-center rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-            >
-              Refresh
-            </button>
-          </section>
-        </main>
-      );
-    }
-
-    return this.props.children;
-  }
-}
 
 // Lazy-loaded page components
 const Home = lazyWithModuleRetry(() => import("@/pages/Home"));
@@ -317,7 +281,6 @@ const App = () => {
         <CommandPalette />
         <GlobalMedSearch />
         <BreadcrumbJsonLd />
-        <RouteErrorBoundary>
         <Suspense fallback={<RouteLoading fullScreen />}>
         <Routes>
           {/* Landing — redirect to main app */}
@@ -514,7 +477,6 @@ const App = () => {
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
-        </RouteErrorBoundary>
         </OfflineProvider>
         <PaywallModal
           open={showPaywall}
