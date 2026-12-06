@@ -8,6 +8,7 @@ import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import { ExportableTabPanel } from "@/components/ResultExport";
 import ZoomableImage from "@/components/ZoomableImage";
 import mraPocketCard from "@/assets/mra-pocket-card.jpg.asset.json";
+import BetaBlockerHfrefComparison from "./BetaBlockerHfrefComparison";
 
 /** Extract frequency tag from a dose range string like "8–16 mg OD" -> "OD" */
 function extractCardFreq(dose: string): string {
@@ -501,6 +502,8 @@ export default function HypertensionMedicationGuide() {
           </div>
         </CardContent>
       </Card>
+
+      <BetaBlockerHfrefComparison />
 
       {/* Navigation Tabs */}
       <div className={headerTabListClass}>
