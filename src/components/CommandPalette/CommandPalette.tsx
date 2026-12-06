@@ -8,6 +8,7 @@ import { COAGULATION_PATTERNS_SEARCH } from "@/pages/anemia/components/coagulati
 import { CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH } from "@/components/lipids/CarotidFemoralPlaqueUltrasound";
 import { CORONARY_CALCIUM_SCORING_SEARCH } from "@/pages/lipids/coronaryCalciumScoring";
 import { RESISTANT_HTN_STEPWISE_SEARCH } from "@/pages/hypertension/resistantHtnStepwise";
+import { RESISTANT_HTN_ADD_ON_SEARCH } from "@/pages/hypertension/resistantHtnAddOn";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 interface SearchItem {
@@ -28,6 +29,7 @@ export const SEARCH_ITEMS: SearchItem[] = [
   { id: "renal-dosing", label: "Renal Dose Adjustment", category: "calculator", path: "/renal-dosing", keywords: ["creatinine", "renal", "kidney dose", "gfr dosing"] },
   { id: "htn", label: "Hypertension Treatment Algorithm", category: "calculator", path: "/hypertension", keywords: ["blood pressure", "bp", "hypertension"] },
   { id: RESISTANT_HTN_STEPWISE_SEARCH.id, label: RESISTANT_HTN_STEPWISE_SEARCH.label, category: "page", path: RESISTANT_HTN_STEPWISE_SEARCH.path, keywords: [...RESISTANT_HTN_STEPWISE_SEARCH.keywords] },
+  { id: RESISTANT_HTN_ADD_ON_SEARCH.id, label: RESISTANT_HTN_ADD_ON_SEARCH.label, category: "page", path: RESISTANT_HTN_ADD_ON_SEARCH.path, keywords: [...RESISTANT_HTN_ADD_ON_SEARCH.keywords] },
   { id: "secondary-htn", label: "Secondary Hypertension Evaluation", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["secondary hypertension", "reninoma", "aldosteronism", "pheochromocytoma", "cushing", "sleep apnea", "renal artery stenosis", "secondary cause"] },
   { id: "reninoma", label: "Reninoma Workup (JG Cell Tumor)", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["reninoma", "juxtaglomerular", "renin", "renal vein sampling", "wolley", "high renin", "JG cell"] },
   { id: "gfr", label: "GFR Calculator (CKD-EPI)", category: "calculator", path: "/gfr-calculator", keywords: ["kidney", "creatinine", "gfr", "egfr"] },

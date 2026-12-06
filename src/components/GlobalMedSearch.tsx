@@ -15,6 +15,7 @@ import { COAGULATION_PATTERNS_SEARCH } from "@/pages/anemia/components/coagulati
 import { CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH } from "@/components/lipids/CarotidFemoralPlaqueUltrasound";
 import { CORONARY_CALCIUM_SCORING_SEARCH } from "@/pages/lipids/coronaryCalciumScoring";
 import { RESISTANT_HTN_STEPWISE_SEARCH } from "@/pages/hypertension/resistantHtnStepwise";
+import { RESISTANT_HTN_ADD_ON_SEARCH } from "@/pages/hypertension/resistantHtnAddOn";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 // Normalize HTN meds into the same shape used by the search (drug/drugClass/normalDose).
@@ -111,6 +112,7 @@ const CLINICAL_TOPICS = [
   { id: "htn-tab", label: "Hypertension Tab View", path: "/hypertension/tab", keywords: ["hypertension tab", "htn sections"] },
   { id: "htn-treatment", label: "Hypertension Treatment", path: "/hypertension/treatment", keywords: ["hypertension treatment", "antihypertensive", "bp medication"] },
   { id: RESISTANT_HTN_STEPWISE_SEARCH.id, label: RESISTANT_HTN_STEPWISE_SEARCH.label, path: RESISTANT_HTN_STEPWISE_SEARCH.path, keywords: [...RESISTANT_HTN_STEPWISE_SEARCH.keywords] },
+  { id: RESISTANT_HTN_ADD_ON_SEARCH.id, label: RESISTANT_HTN_ADD_ON_SEARCH.label, path: RESISTANT_HTN_ADD_ON_SEARCH.path, keywords: [...RESISTANT_HTN_ADD_ON_SEARCH.keywords] },
   { id: "htn-medication-guide", label: "Hypertension Medication Guide", path: "/hypertension/medication-guide", keywords: ["htn medication", "antihypertensive guide", "bp drugs", "cilnidipine", "cilacar", "ccb", "calcium channel blocker", "eplerenone", "inspra", "spironolactone", "aldactone", "mra", "finerenone", "kerendia"] },
   { id: "htn-clinical-cards", label: "Hypertension Clinical Cards", path: "/hypertension/clinical-cards", keywords: ["htn clinical cards", "hypertension cards", "clinical pearls"] },
   { id: "htn-treatment-algorithm", label: "Antihypertensive Treatment Algorithm", path: "/htn/treatment-algorithm", keywords: ["antihypertensive algorithm", "htn algorithm", "step therapy"] },

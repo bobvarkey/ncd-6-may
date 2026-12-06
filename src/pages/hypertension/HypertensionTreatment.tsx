@@ -14,11 +14,17 @@ import { METANEPHRINE_SAMPLING_CLAUSE } from "@/lib/secondary-htn-sampling";
 import ImageLink from "@/components/ImageLink";
 import ZoomableImage from "@/components/ZoomableImage";
 import resistantHtnStepwise from "@/assets/resistant-htn-stepwise.webp";
+import resistantHtnAddOn from "@/assets/resistant-htn-add-on-algorithm.webp";
 import {
   RESISTANT_HTN_STEPWISE_ALT,
   RESISTANT_HTN_STEPWISE_HEADING,
   RESISTANT_HTN_STEPWISE_ID,
 } from "./resistantHtnStepwise";
+import {
+  RESISTANT_HTN_ADD_ON_ALT,
+  RESISTANT_HTN_ADD_ON_HEADING,
+  RESISTANT_HTN_ADD_ON_ID,
+} from "./resistantHtnAddOn";
 import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import { AbbreviationHover } from "@/components/AbbreviationHover";
 const AbbrText = ({ text }: { text: string }) => <AbbreviationHover term={text}>{text}</AbbreviationHover>;
@@ -788,6 +794,15 @@ export default function HypertensionTreatment() {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  useEffect(() => {
+    const hash = window.location.hash.replace("#", "");
+    if (hash !== RESISTANT_HTN_STEPWISE_ID && hash !== RESISTANT_HTN_ADD_ON_ID) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(hash)?.scrollIntoView({ block: "start" });
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <div className="space-y-6">
       {/* Quick Navigation Tabs */}
@@ -828,6 +843,21 @@ export default function HypertensionTreatment() {
             <ZoomableImage
               src={resistantHtnStepwise}
               alt={RESISTANT_HTN_STEPWISE_ALT}
+              className="w-full rounded-lg border border-border object-contain"
+              wrapperClassName="mx-auto max-w-4xl"
+            />
+          </section>
+          <section
+            id={RESISTANT_HTN_ADD_ON_ID}
+            aria-labelledby={`${RESISTANT_HTN_ADD_ON_ID}-heading`}
+            className="scroll-mt-28 space-y-3"
+          >
+            <h2 id={`${RESISTANT_HTN_ADD_ON_ID}-heading`} className="text-base font-semibold text-foreground">
+              {RESISTANT_HTN_ADD_ON_HEADING}
+            </h2>
+            <ZoomableImage
+              src={resistantHtnAddOn}
+              alt={RESISTANT_HTN_ADD_ON_ALT}
               className="w-full rounded-lg border border-border object-contain"
               wrapperClassName="mx-auto max-w-4xl"
             />
