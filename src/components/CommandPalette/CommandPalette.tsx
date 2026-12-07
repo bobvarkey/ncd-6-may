@@ -9,6 +9,10 @@ import { CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH } from "@/components/lipids/Ca
 import { CORONARY_CALCIUM_SCORING_SEARCH } from "@/pages/lipids/coronaryCalciumScoring";
 import { RESISTANT_HTN_STEPWISE_SEARCH } from "@/pages/hypertension/resistantHtnStepwise";
 import { RESISTANT_HTN_ADD_ON_SEARCH } from "@/pages/hypertension/resistantHtnAddOn";
+import {
+  HYPONATREMIA_ADH_DEPENDENT_SEARCH,
+  HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH,
+} from "@/pages/hyponatremiaFigures";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 interface SearchItem {
@@ -30,6 +34,8 @@ export const SEARCH_ITEMS: SearchItem[] = [
   { id: "htn", label: "Hypertension Treatment Algorithm", category: "calculator", path: "/hypertension", keywords: ["blood pressure", "bp", "hypertension"] },
   { id: RESISTANT_HTN_STEPWISE_SEARCH.id, label: RESISTANT_HTN_STEPWISE_SEARCH.label, category: "page", path: RESISTANT_HTN_STEPWISE_SEARCH.path, keywords: [...RESISTANT_HTN_STEPWISE_SEARCH.keywords] },
   { id: RESISTANT_HTN_ADD_ON_SEARCH.id, label: RESISTANT_HTN_ADD_ON_SEARCH.label, category: "page", path: RESISTANT_HTN_ADD_ON_SEARCH.path, keywords: [...RESISTANT_HTN_ADD_ON_SEARCH.keywords] },
+  { id: HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.id, label: HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.label, category: "page", path: HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.path, keywords: [...HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.keywords] },
+  { id: HYPONATREMIA_ADH_DEPENDENT_SEARCH.id, label: HYPONATREMIA_ADH_DEPENDENT_SEARCH.label, category: "page", path: HYPONATREMIA_ADH_DEPENDENT_SEARCH.path, keywords: [...HYPONATREMIA_ADH_DEPENDENT_SEARCH.keywords] },
   { id: "secondary-htn", label: "Secondary Hypertension Evaluation", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["secondary hypertension", "reninoma", "aldosteronism", "pheochromocytoma", "cushing", "sleep apnea", "renal artery stenosis", "secondary cause"] },
   { id: "reninoma", label: "Reninoma Workup (JG Cell Tumor)", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["reninoma", "juxtaglomerular", "renin", "renal vein sampling", "wolley", "high renin", "JG cell"] },
   { id: "gfr", label: "GFR Calculator (CKD-EPI)", category: "calculator", path: "/gfr-calculator", keywords: ["kidney", "creatinine", "gfr", "egfr"] },

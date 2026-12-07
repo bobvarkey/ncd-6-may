@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,6 +12,18 @@ import {
 } from "lucide-react";
 import { downloadTextFile } from "@/lib/clinical-utils";
 import { toast } from "sonner";
+import ZoomableImage from "@/components/ZoomableImage";
+import osmolalityVolumeFigure from "@/assets/hyponatremia-osmolality-volume-algorithm.webp";
+import adhDependentFigure from "@/assets/hyponatremia-adh-dependent.webp";
+import {
+  HYPONATREMIA_ADH_DEPENDENT_ALT,
+  HYPONATREMIA_ADH_DEPENDENT_CAPTION,
+  HYPONATREMIA_ADH_DEPENDENT_HEADING,
+  HYPONATREMIA_ADH_DEPENDENT_ID,
+  HYPONATREMIA_OSMOLALITY_VOLUME_ALT,
+  HYPONATREMIA_OSMOLALITY_VOLUME_HEADING,
+  HYPONATREMIA_OSMOLALITY_VOLUME_ID,
+} from "@/pages/hyponatremiaFigures";
 
 // ══════════════════════════════════════════════
 // Differential Diagnosis: Hyponatremia & Polyuria Syndromes
@@ -606,6 +618,15 @@ export default function Hyponatremia() {
     toast.info("Reset complete");
   };
 
+  useEffect(() => {
+    const hash = window.location.hash.replace("#", "");
+    if (hash !== HYPONATREMIA_OSMOLALITY_VOLUME_ID && hash !== HYPONATREMIA_ADH_DEPENDENT_ID) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(hash)?.scrollIntoView({ block: "start" });
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <div className="max-w-5xl mx-auto space-y-6 p-4 md:p-6">
       {/* Header */}
@@ -948,6 +969,49 @@ export default function Hyponatremia() {
             </div>
           </CardContent>
         )}
+      </Card>
+
+      {/* ── Reference figures ── */}
+      <Card className="border-sky-500/20">
+        <CardHeader className="pb-3">
+          <div className="flex items-center gap-2">
+            <FileText className="h-5 w-5 text-sky-400" />
+            <CardTitle className="text-base">Reference figures</CardTitle>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-8">
+          <section
+            id={HYPONATREMIA_OSMOLALITY_VOLUME_ID}
+            aria-labelledby={`${HYPONATREMIA_OSMOLALITY_VOLUME_ID}-heading`}
+            className="scroll-mt-28 space-y-3"
+          >
+            <h2 id={`${HYPONATREMIA_OSMOLALITY_VOLUME_ID}-heading`} className="text-base font-semibold text-foreground">
+              {HYPONATREMIA_OSMOLALITY_VOLUME_HEADING}
+            </h2>
+            <ZoomableImage
+              src={osmolalityVolumeFigure}
+              alt={HYPONATREMIA_OSMOLALITY_VOLUME_ALT}
+              className="w-full rounded-lg border border-border object-contain bg-white"
+              wrapperClassName="mx-auto max-w-4xl"
+            />
+          </section>
+          <section
+            id={HYPONATREMIA_ADH_DEPENDENT_ID}
+            aria-labelledby={`${HYPONATREMIA_ADH_DEPENDENT_ID}-heading`}
+            className="scroll-mt-28 space-y-3"
+          >
+            <h2 id={`${HYPONATREMIA_ADH_DEPENDENT_ID}-heading`} className="text-base font-semibold text-foreground">
+              {HYPONATREMIA_ADH_DEPENDENT_HEADING}
+            </h2>
+            <ZoomableImage
+              src={adhDependentFigure}
+              alt={HYPONATREMIA_ADH_DEPENDENT_ALT}
+              caption={HYPONATREMIA_ADH_DEPENDENT_CAPTION}
+              className="w-full rounded-lg border border-border object-contain bg-white"
+              wrapperClassName="mx-auto max-w-4xl"
+            />
+          </section>
+        </CardContent>
       </Card>
 
       {/* ── STEP 1: Confirm Hypotonic Hyponatremia ── */}
