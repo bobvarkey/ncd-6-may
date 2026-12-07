@@ -16,6 +16,10 @@ import { CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH } from "@/components/lipids/Ca
 import { CORONARY_CALCIUM_SCORING_SEARCH } from "@/pages/lipids/coronaryCalciumScoring";
 import { RESISTANT_HTN_STEPWISE_SEARCH } from "@/pages/hypertension/resistantHtnStepwise";
 import { RESISTANT_HTN_ADD_ON_SEARCH } from "@/pages/hypertension/resistantHtnAddOn";
+import {
+  HYPONATREMIA_ADH_DEPENDENT_SEARCH,
+  HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH,
+} from "@/pages/hyponatremiaFigures";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 // Normalize HTN meds into the same shape used by the search (drug/drugClass/normalDose).
@@ -217,6 +221,8 @@ const CLINICAL_TOPICS = [
   // ── Electrolytes ──
   { id: "electrolytes", label: "Electrolyte Disturbances", path: "/electrolytes", keywords: ["electrolyte", "electrolyte disturbance", "sodium", "potassium", "calcium"] },
   { id: "hyponatremia", label: "Hyponatremia", path: "/hyponatremia", keywords: ["hyponatremia", "low sodium", "sodium", "hypotonic", "siadh"] },
+  { id: HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.id, label: HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.label, path: HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.path, keywords: [...HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.keywords] },
+  { id: HYPONATREMIA_ADH_DEPENDENT_SEARCH.id, label: HYPONATREMIA_ADH_DEPENDENT_SEARCH.label, path: HYPONATREMIA_ADH_DEPENDENT_SEARCH.path, keywords: [...HYPONATREMIA_ADH_DEPENDENT_SEARCH.keywords] },
   { id: "hypernatremia", label: "Hypernatremia", path: "/hypernatremia", keywords: ["hypernatremia", "high sodium", "sodium", "hypertonic", "diabetes insipidus"] },
   { id: "hyperkalemia", label: "Hyperkalemia", path: "/hyperkalemia", keywords: ["hyperkalemia", "high potassium", "potassium", "ecg changes"] },
   { id: "hypokalemia", label: "Hypokalemia", path: "/hypokalemia", keywords: ["hypokalemia", "low potassium", "potassium"] },
