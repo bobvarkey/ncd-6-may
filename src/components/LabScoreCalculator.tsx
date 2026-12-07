@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   Scan, Scale, Sparkles, X, CheckCircle2, AlertTriangle, Calculator, Droplet,
-  Heart, Activity, FlaskConical, Dna, Stethoscope, Info, ArrowRight,
+  Heart, Activity, FlaskConical, Dna, Stethoscope, Info, ArrowRight, Target,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -178,7 +178,8 @@ export function computeScores(v: Record<string, number>): ScoreResult[] {
     const ldl = v.totalChol - v.hdl - v.trig / 5;
     if (ldl > 0) {
       const high = ldl > 100;
-      out.push({ name: "LDL (Friedewald)", value: ldl.toFixed(0) + " mg/dL", interpretation: high ? "Elevated (>100)" : "Target ≤100", icon: Droplet, tone: high ? "warn" : "normal" });
+      const note = v.trig >= 400 ? "Invalid when triglycerides ≥400 — use direct LDL" : "";
+      out.push({ name: "LDL (Friedewald)", value: ldl.toFixed(0) + " mg/dL", interpretation: (high ? "Elevated (>100)" : "Target ≤100") + note, icon: Droplet, tone: high ? "warn" : "normal" });
     }
   }
 
@@ -187,6 +188,65 @@ export function computeScores(v: Record<string, number>): ScoreResult[] {
     const ratio = v.trig / v.hdl;
     const high = ratio > 3.5;
     out.push({ name: "TG/HDL Ratio", value: ratio.toFixed(1), interpretation: high ? "Elevated (>3.5) — insulin resistance" : "Normal (≤3.5)", icon: Heart, tone: high ? "warn" : "normal" });
+  }
+
+  // ── Lipids: tiered recommendation from available labs (LAI 2023) ──
+  const usedLdl = has("ldl")
+    ? v.ldl
+    : has("totalChol") && has("hdl") && has("trig") && v.trig < 400
+      ? v.totalChol - v.hdl - v.trig / 5
+      : undefined;
+  const nonHdl = has("totalChol") && has("hdl") ? v.totalChol - v.hdl : undefined;
+  const dm = (has("hba1c") && v.hba1c >= 6.5) || (has("fbs") && v.fbs >= 126);
+  const ckd3aPlus = has("egfr") && v.egfr < 60;
+  const ckd3bPlus = has("egfr") && v.egfr < 45;
+  const htn = (has("sbp") && v.sbp >= 130) || (has("dbp") && v.dbp >= 80);
+  const age = has("age") ? v.age : undefined;
+  const tgHdl = has("trig") && has("hdl") && v.hdl > 0 ? v.trig / v.hdl : undefined;
+
+  // LAI 2023 bucket targets (LDL / non-HDL / ApoB mg/dL)
+  const REC_BUCKETS: Record<string, { label: string; ldl: number; nonHdl: number; apoB: number; intensity: string; drug: string }> = {
+    VHR: { label: "Very High Risk", ldl: 50, nonHdl: 80, apoB: 65, intensity: "High-intensity statin", drug: "Atorva 40-80 / Rosuva 20-40 ± Ezetimibe" },
+    HR: { label: "High Risk", ldl: 70, nonHdl: 100, apoB: 80, intensity: "High-intensity statin", drug: "Atorva 20-40 / Rosuva 10-20" },
+    MOD: { label: "Moderate Risk", ldl: 100, nonHdl: 130, apoB: 90, intensity: "Moderate-intensity statin", drug: "Atorva 10-20 / Rosuva 5-10" },
+    LOW: { label: "Low Risk", ldl: 100, nonHdl: 130, apoB: 90, intensity: "Lifestyle", drug: "No pharmacotherapy indicated" },
+  };
+
+  if (usedLdl !== undefined || nonHdl !== undefined || (has("trig") && has("hdl"))) {
+    let bucket: keyof typeof REC_BUCKETS = "LOW";
+    let reason = "No risk factors detected from labs";
+    if (ckd3bPlus || (usedLdl !== undefined && usedLdl >= 190) || (dm && (htn || ckd3aPlus || (usedLdl !== undefined && usedLdl >= 130)))) {
+      bucket = "VHR";
+      reason = ckd3bPlus
+        ? "CKD G3b-5 (eGFR <45)"
+        : (usedLdl !== undefined && usedLdl >= 190)
+          ? "LDL ≥190 (probable FH)"
+          : "Diabetes with comorbidity (HTN / CKD / LDL ≥130)";
+    } else if (dm || ckd3aPlus || (usedLdl !== undefined && usedLdl >= 160) || (age !== undefined && age >= 40 && htn && usedLdl !== undefined && usedLdl >= 130)) {
+      bucket = "HR";
+      reason = dm ? "Diabetes" : ckd3aPlus ? "CKD (eGFR 45-59)" : usedLdl !== undefined && usedLdl >= 160 ? "LDL ≥160" : "HTN + LDL ≥130 at age ≥40";
+    } else if ((usedLdl !== undefined && usedLdl >= 130) || (has("trig") && v.trig >= 200) || (age !== undefined && age >= 40 && tgHdl !== undefined && tgHdl >= 3.5)) {
+      bucket = "MOD";
+      reason = (usedLdl !== undefined && usedLdl >= 130) ? "LDL ≥130" : has("trig") && v.trig >= 200 ? "Triglycerides ≥200" : "Age ≥40 with TG/HDL ≥3.5";
+    }
+
+    const g = REC_BUCKETS[bucket];
+    let atGoal: boolean | null = null;
+    if (usedLdl !== undefined) atGoal = usedLdl < g.ldl;
+    else if (nonHdl !== undefined) atGoal = nonHdl < g.nonHdl;
+
+    let status: string;
+    if (atGoal === true) status = `Within target (LDL ${usedLdl !== undefined ? usedLdl.toFixed(0) : (nonHdl !== undefined ? nonHdl.toFixed(0) : "?")} mg/dL). Maintain.`;
+    else if (atGoal === false) status = (usedLdl !== undefined ? `LDL ${usedLdl.toFixed(0)} mg/dL` : `non-HDL ${nonHdl !== undefined ? nonHdl.toFixed(0) : ""} mg/dL`) + ` is above the ${g.ldl} mg/dL goal — start or intensify lipid-lowering.`;
+    else status = "Tiered from available labs — confirm ASCVD / FH / imaging to finalize risk.";
+
+    out.push({
+      name: "Lipid Therapy Recommendation",
+      value: `${g.label} — LDL goal < ${g.ldl}`,
+      interpretation: `${g.intensity}. ${g.drug}. Goals: LDL <${g.ldl}, non-HDL <${g.nonHdl}, ApoB <${g.apoB} mg/dL. Basis: ${reason}. ${status} (LAI 2023)`,
+      icon: Target,
+      tone: atGoal === true ? "normal" : atGoal === false ? "warn" : "info",
+    });
   }
 
   // ── eAG from HbA1c ──
@@ -569,7 +629,8 @@ export default function LabScoreCalculator() {
 HbA1c 7.2%
 Fasting Glucose 142 mg/dL
 LDL 128, HDL 42, Triglycerides 156
-Total Cholesterol 210
+Total Cholesterol 210, Age 58, SBP 148, DBP 92
+HbA1c 7.1%, Age 52, LDL 145
 Creatinine 1.1, BUN 24, Potassium 5.2
 Sodium 138, Chloride 100, Bicarbonate 24
 Hemoglobin 11.2, MCV 72, RBC 5.1
@@ -646,6 +707,7 @@ Platelets 180, AST 80, ALT 55, Age 58`}
                 <li>Anion gap (Na − Cl − HCO₃)</li>
                 <li>Corrected calcium (Ca + albumin)</li>
                 <li>Non-HDL & LDL (Friedewald)</li>
+                <li>Lipid therapy: LAI-tiered LDL goal, statin intensity & at-goal status (from risk factors in labs)</li>
                 <li>TG/HDL ratio, MAP, pulse pressure</li>
                 <li>eAG from HbA1c</li>
                 <li>Anemia morphology, Mentzer index</li>

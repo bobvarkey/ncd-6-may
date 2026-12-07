@@ -79,3 +79,57 @@ describe("computeScores — liver panel", () => {
     expect(alt?.interpretation).toContain("Normal");
   });
 });
+
+describe("computeScores — lipid therapy recommendation", () => {
+  function rec(v: Record<string, number>) {
+    return score(v, "Lipid Therapy Recommendation");
+  }
+
+  it("tiers LDL ≥190 to very high risk with <50 goal and warns above goal", () => {
+    const r = rec({ ldl: 210 });
+    expect(r?.value).toBe("Very High Risk — LDL goal < 50");
+    expect(r?.interpretation).toContain("Atorva 40-80");
+    expect(r?.interpretation).toContain("non-HDL <80");
+    expect(r?.tone).toBe("warn"); // LDL 210 > 50 → above goal
+  });
+
+  it("raises diabetes to high risk (LDL <70) even with near-normal LDL", () => {
+    const r = rec({ hba1c: 7.1, ldl: 110 });
+    expect(r?.value).toBe("High Risk — LDL goal < 70");
+    expect(r?.interpretation).toContain("Basis: Diabetes");
+  });
+
+  it("tiers CKD eGFR <45 to very high risk", () => {
+    const r = rec({ egfr: 30, ldl: 130 });
+    expect(r?.value).toBe("Very High Risk — LDL goal < 50");
+    expect(r?.interpretation).toContain("Basis: CKD G3b-5");
+  });
+
+  it("tiers LDL ≥160 to high risk", () => {
+    expect(rec({ ldl: 170 })?.value).toBe("High Risk — LDL goal < 70");
+  });
+
+  it("tiers LDL 130-159 to moderate risk with <100 goal", () => {
+    const r = rec({ ldl: 140 });
+    expect(r?.value).toBe("Moderate Risk — LDL goal < 100");
+    expect(r?.interpretation).toContain("Moderate-intensity statin");
+    expect(r?.tone).toBe("warn"); // above goal
+  });
+
+  it("marks low risk as lifestyle with a normal (at-goal) tone", () => {
+    const r = rec({ ldl: 95 });
+    expect(r?.value).toBe("Low Risk — LDL goal < 100");
+    expect(r?.interpretation).toContain("Lifestyle");
+    expect(r?.tone).toBe("normal");
+  });
+
+  it("uses Friedewald LDL when direct LDL absent", () => {
+    // TC 210, HDL 42, TG 156 → LDL ≈ 137 → Moderate Risk
+    const r = rec({ totalChol: 210, hdl: 42, trig: 156 });
+    expect(r?.value).toBe("Moderate Risk — LDL goal < 100");
+  });
+
+  it("does not emit a recommendation without any lipid input", () => {
+    expect(rec({ sodium: 138 })).toBeUndefined();
+  });
+});
