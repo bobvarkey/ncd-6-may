@@ -2,6 +2,8 @@ import { Card } from "@/components/ui/card";
 import { Heart, TrendingUp, AlertTriangle, Dna, Activity, ShieldCheck, ListChecks, Stethoscope, Footprints, ScanLine, ChevronDown, Sparkles, BookOpen } from "lucide-react";
 import { SectionCard } from "@/components/ui/section-card";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+import ZoomableImage from "@/components/ZoomableImage";
+import eli5CityGuideImg from "@/assets/fats-cholesterol-eli5-city-guide.png";
 
 // Inline citation marker — renders a clickable superscript with a tooltip
 function Cite({ n, source }: { n: number; source: string }) {
@@ -89,6 +91,22 @@ const ACS_PROTOCOL = [
 export default function EducationSection() {
   return (
     <div className="space-y-6">
+
+      {/* ELI5 City Guide — Patient Explainer */}
+      <Card className="border-border bg-card p-5">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-amber-500/20 to-rose-500/20 backdrop-blur-md border border-amber-500/30">
+            <Heart className="h-5 w-5 text-amber-500" />
+          </div>
+          <h3 className="font-display text-lg font-bold text-foreground">Fats &amp; Cholesterol — City Guide (ELI5)</h3>
+        </div>
+        <ZoomableImage
+          src={eli5CityGuideImg}
+          alt="Fats and cholesterol explained like a city guide — how LDL, HDL and triglycerides move through the body"
+          caption="Patient-friendly explainer: how fats and cholesterol travel through your body. Click to zoom."
+          className="w-full h-auto rounded-lg"
+        />
+      </Card>
 
       {/* 2026 AHA/ACC At-a-Glance */}
       <Card className="border-indigo-500/30 bg-indigo-500/5 p-5">
