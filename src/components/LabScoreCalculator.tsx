@@ -73,6 +73,8 @@ const FIELDS: FieldDef[] = [
   { key: "ast", label: "AST", unit: "U/L", keywords: ["ast", "aspartate aminotransferase", "sgot"], regex: /(?:ast|aspartate aminotransferase|sgot)[:\s]*([\d.]+)/i },
   { key: "albumin", label: "Albumin", unit: "g/dL", keywords: ["albumin", "alb"], regex: /(?:albumin|alb)[:\s]*([\d.]+)/i },
   { key: "bilirubin", label: "Total Bilirubin", unit: "mg/dL", keywords: ["bilirubin", "total bilirubin", "bili"], regex: /(?:bilirubin|total bilirubin|bili)[:\s]*([\d.]+)/i },
+  { key: "alp", label: "Alkaline Phosphatase", unit: "U/L", keywords: ["alkaline phosphatase", "alk phos", "alp"], regex: /(?:alkaline phosphatase|alk phos|\balp\b)[:\s]*([\d.]+)/i },
+  { key: "ggt", label: "GGT", unit: "U/L", keywords: ["ggt", "gamma glutamyl transferase", "gamma gt"], regex: /(?:ggt|gamma glutamyl transferase|gamma\s?gt)[:\s]*([\d.]+)/i },
   { key: "inr", label: "INR", unit: "", keywords: ["inr", "international normalized ratio"], regex: /inr[:\s]*([\d.]+)/i },
   { key: "lactate", label: "Lactate", unit: "mmol/L", keywords: ["lactate", "lactic acid"], regex: /(?:lactate|lactic acid)[:\s]*([\d.]+)/i },
   { key: "calcium", label: "Calcium", unit: "mg/dL", keywords: ["calcium", "ca"], regex: /(?:calcium|serum calcium)[:\s]*([\d.]+)/i },
@@ -114,7 +116,7 @@ function toneFor(ok: boolean, warn: boolean): ScoreResult["tone"] {
   return "danger";
 }
 
-function computeScores(v: Record<string, number>): ScoreResult[] {
+export function computeScores(v: Record<string, number>): ScoreResult[] {
   const out: ScoreResult[] = [];
   const has = (k: string) => v[k] !== undefined && !isNaN(v[k]);
 
@@ -245,11 +247,75 @@ function computeScores(v: Record<string, number>): ScoreResult[] {
   // ── Ferritin / iron status ──
   if (has("ferritin")) {
     const f = v.ferritin;
-    let interp = "Normal";
+    let interp = "Normal (30–300 ng/mL)";
     let warn = false;
-    if (f < 30) { interp = "Iron deficiency"; warn = true; }
-    else if (f > 300) { interp = "Iron overload"; warn = true; }
+    if (f < 30) { interp = "Iron deficiency (ferritin <30)"; warn = true; }
+    else if (f < 100) { interp = "Low-normal — consider functional deficiency (check TSAT/CRP)"; warn = true; }
+    else if (f > 1000) { interp = "Markedly elevated (>1000) — iron overload / hemochromatosis workup"; warn = true; }
+    else if (f > 300) { interp = "Elevated (>300) — iron overload or inflammation"; warn = true; }
     out.push({ name: "Ferritin", value: f.toFixed(0) + " ng/mL", interpretation: interp, icon: FlaskConical, tone: warn ? "warn" : "normal" });
+  }
+
+  // ── TSAT — direct, or derived from serum iron + TIBC ──
+  const tsatVal = has("tsat")
+    ? v.tsat
+    : has("serumIron") && has("tibc") && v.tibc > 0
+      ? (v.serumIron / v.tibc) * 100
+      : undefined;
+
+  if (tsatVal !== undefined) {
+    let interp = "Normal (20–50%)";
+    let warn = false;
+    if (tsatVal < 20) { interp = "Low (<20%) — iron deficiency"; warn = true; }
+    else if (tsatVal > 50) { interp = "Elevated (>50%) — possible iron overload"; warn = true; }
+    out.push({
+      name: "TSAT (Transferrin Saturation)",
+      value: tsatVal.toFixed(0) + " %",
+      interpretation: interp + (has("tsat") ? "" : "  (auto from Fe ÷ TIBC)"),
+      icon: FlaskConical,
+      tone: warn ? "warn" : "normal",
+    });
+  }
+
+  // ── Integrated iron status: deficiency vs overload ──
+  if (has("ferritin") || tsatVal !== undefined) {
+    const f = has("ferritin") ? v.ferritin : undefined;
+    let value = "Reassuring";
+    let interp = "No iron deficiency or overload pattern from available values";
+    let warn = false;
+    let danger = false;
+    if (f !== undefined && f < 30) {
+      value = "Iron deficiency";
+      interp = `Absolute iron deficiency — ferritin ${f} ng/mL (<30). Confirm with TSAT; treat IDA`;
+      warn = true;
+    } else if (tsatVal !== undefined && tsatVal < 20) {
+      value = "Low TSAT";
+      if (f !== undefined && f < 100) {
+        interp = "Functional iron deficiency / anemia of chronic disease — ferritin <100 with TSAT <20%";
+      } else {
+        interp = "Low TSAT (<20%) — iron deficiency likely";
+      }
+      warn = true;
+    } else if (tsatVal !== undefined && tsatVal > 50 && f !== undefined && f > 300) {
+      value = "Overload pattern";
+      interp = "TSAT >50% + ferritin >300 — screen for hereditary hemochromatosis (HFE gene)";
+      danger = true;
+    } else if (tsatVal !== undefined && tsatVal > 50) {
+      value = "High TSAT";
+      interp = "Elevated TSAT (>50%) — possible iron overload; correlate with ferritin";
+      warn = true;
+    } else if (f !== undefined && f > 300) {
+      value = "High ferritin";
+      interp = "Elevated ferritin — iron overload or inflammation (CRP)";
+      warn = true;
+    }
+    out.push({
+      name: "Iron Status",
+      value,
+      interpretation: interp,
+      icon: Dna,
+      tone: danger ? "danger" : warn ? "warn" : "normal",
+    });
   }
 
   // ── TSH interpretation ──
@@ -290,6 +356,88 @@ function computeScores(v: Record<string, number>): ScoreResult[] {
     if (ratio > 2) { interp = "AST/ALT >2 — suggests alcoholic liver disease"; warn = true; }
     else if (ratio > 1) { interp = "AST/ALT >1 — consider cirrhosis / alcohol"; warn = true; }
     out.push({ name: "AST/ALT Ratio", value: ratio.toFixed(1), interpretation: interp, icon: Dna, tone: warn ? "warn" : "normal" });
+  }
+
+  // ── ALT ──
+  if (has("alt")) {
+    const a = v.alt;
+    let interp = "Normal (≤40 U/L)";
+    let warn = false;
+    if (a > 200) { interp = ">5× ULN — significant hepatocellular injury"; warn = true; }
+    else if (a > 40) { interp = "Elevated (>40) — hepatocellular injury"; warn = true; }
+    out.push({ name: "ALT", value: a.toFixed(0) + " U/L", interpretation: interp, icon: Dna, tone: warn ? "warn" : "normal" });
+  }
+
+  // ── AST ──
+  if (has("ast")) {
+    const a = v.ast;
+    let interp = "Normal (≤40 U/L)";
+    let warn = false;
+    if (a > 200) { interp = ">5× ULN — significant hepatocellular injury"; warn = true; }
+    else if (a > 40) { interp = "Elevated (>40) — hepatocellular / muscle injury"; warn = true; }
+    out.push({ name: "AST", value: a.toFixed(0) + " U/L", interpretation: interp, icon: Dna, tone: warn ? "warn" : "normal" });
+  }
+
+  // ── Total bilirubin ──
+  if (has("bilirubin")) {
+    const b = v.bilirubin;
+    let interp = "Normal (0.1–1.2 mg/dL)";
+    let warn = false;
+    if (b > 2.5) { interp = "Jaundice (>2.5) — evaluate conjugated vs unconjugated"; warn = true; }
+    else if (b > 1.2) { interp = "Elevated (>1.2) — mild hyperbilirubinemia"; warn = true; }
+    out.push({ name: "Total Bilirubin", value: b.toFixed(1) + " mg/dL", interpretation: interp, icon: Dna, tone: warn ? "warn" : "normal" });
+  }
+
+  // ── Albumin ──
+  if (has("albumin")) {
+    const al = v.albumin;
+    let interp = "Normal (3.5–5.0 g/dL)";
+    let warn = false;
+    if (al < 3.5) { interp = "Low (<3.5) — ↓ hepatic synthesis / malnutrition / inflammation"; warn = true; }
+    out.push({ name: "Albumin", value: al.toFixed(1) + " g/dL", interpretation: interp, icon: Dna, tone: warn ? "warn" : "normal" });
+  }
+
+  // ── Alkaline phosphatase + cholestasis pattern ──
+  if (has("alp")) {
+    const al = v.alp;
+    let interp = "Normal (40–120 U/L)";
+    let warn = false;
+    if (al > 120) {
+      warn = true;
+      if (has("ggt") && v.ggt > 60) interp = "Elevated with GGT — cholestatic (hepatic) pattern";
+      else if (has("ggt")) interp = "Elevated ALP with normal GGT — likely bone source / pregnancy";
+      else interp = "Elevated (>120) — liver vs bone source";
+    }
+    out.push({ name: "ALP (Alkaline Phosphatase)", value: al.toFixed(0) + " U/L", interpretation: interp, icon: Dna, tone: warn ? "warn" : "normal" });
+  }
+
+  // ── GGT ──
+  if (has("ggt")) {
+    const g = v.ggt;
+    let interp = "Normal (≤60 U/L)";
+    let warn = false;
+    if (g > 60) { interp = "Elevated (>60) — cholestasis / alcohol / enzyme induction"; warn = true; }
+    out.push({ name: "GGT", value: g.toFixed(0) + " U/L", interpretation: interp, icon: Dna, tone: warn ? "warn" : "normal" });
+  }
+
+  // ── APRI (fibrosis surrogate: AST / platelet) ──
+  if (has("ast") && has("platelet") && v.platelet > 0) {
+    const apri = (v.ast / 40) / v.platelet * 100;
+    let interp = "<0.5 — no significant fibrosis";
+    let warn = false;
+    if (apri > 1.0) { interp = ">1.0 — cirrhosis likely"; warn = true; }
+    else if (apri >= 0.5) { interp = "0.5–1.0 — intermediate fibrosis risk"; warn = true; }
+    out.push({ name: "APRI", value: apri.toFixed(2), interpretation: interp, icon: Dna, tone: warn ? "warn" : "normal" });
+  }
+
+  // ── FIB-4 (age × AST / platelet × √ALT) ──
+  if (has("age") && has("ast") && has("alt") && has("platelet") && v.platelet > 0 && v.alt > 0) {
+    const fib4 = (v.age * v.ast) / (v.platelet * Math.sqrt(v.alt));
+    let interp = "<1.45 — low fibrosis risk";
+    let warn = false;
+    if (fib4 > 3.25) { interp = ">3.25 — advanced fibrosis (F3–F4)"; warn = true; }
+    else if (fib4 >= 1.45) { interp = "1.45–3.25 — indeterminate, further evaluation"; warn = true; }
+    out.push({ name: "FIB-4", value: fib4.toFixed(2), interpretation: interp, icon: Dna, tone: warn ? "warn" : "normal" });
   }
 
   // ── BUN/Creatinine ratio ──
@@ -427,7 +575,10 @@ Sodium 138, Chloride 100, Bicarbonate 24
 Hemoglobin 11.2, MCV 72, RBC 5.1
 Weight 72 kg, Height 165 cm, Age 58
 TSH 3.1, Ferritin 45, CRP 8, ESR 30
-ALT 40, AST 60, Albumin 3.8, Calcium 9.2`}
+ALT 40, AST 60, Albumin 3.8, Calcium 9.2
+Serum Iron 40, TIBC 320, Ferritin 12
+ALT 55, AST 80, ALP 150, GGT 95, Bilirubin 1.4, Albumin 3.2
+Platelets 180, AST 80, ALT 55, Age 58`}
             className="w-full min-h-[140px] rounded-lg border border-input bg-background p-3 text-sm font-mono resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
           <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -499,7 +650,9 @@ ALT 40, AST 60, Albumin 3.8, Calcium 9.2`}
                 <li>eAG from HbA1c</li>
                 <li>Anemia morphology, Mentzer index</li>
                 <li>AST/ALT & BUN/Creatinine ratios</li>
-                <li>Electrolyte, iron, thyroid, inflammation flags</li>
+                <li>Liver panel: ALT, AST, bilirubin, albumin, APRI, FIB-4, cholestasis (ALP + GGT)</li>
+                <li>Iron panel: TSAT (auto from Fe + TIBC), iron deficiency vs overload pattern</li>
+                <li>Electrolyte, thyroid, inflammation flags</li>
               </ul>
             </div>
           </div>
