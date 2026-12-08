@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,7 @@ import ImageLink from "@/components/ImageLink";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
 import { ClinicalFrailtyScale } from "@/components/ClinicalFrailtyScale";
+import { CHRONIC_PHYSICAL_INACTIVITY_ID } from "@/components/ChronicPhysicalInactivityReference";
 
 // ── Risk Flag Checklist ──
 const RISK_FLAGS = [
@@ -604,6 +605,16 @@ export default function Geriatrics() {
     if (tab === "fractures") setActiveTab("fractures");
     if (tab === "frailty") setActiveTab("frailty");
   });
+
+  useEffect(() => {
+    const hash = window.location.hash.replace("#", "");
+    if (hash !== CHRONIC_PHYSICAL_INACTIVITY_ID) return;
+    setActiveTab("frailty");
+    const timer = window.setTimeout(() => {
+      document.getElementById(hash)?.scrollIntoView({ block: "start" });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <div className="space-y-6 p-4 md:p-6 max-w-4xl">
