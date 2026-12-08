@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -29,7 +29,8 @@ import {
 import ImageLink from "@/components/ImageLink";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
-import { ClinicalFrailtyScale } from "@/components/ClinicalFrailtyScale";
+import { FrailtySection } from "@/components/FrailtySection";
+import { CHRONIC_PHYSICAL_INACTIVITY_ID } from "@/components/ChronicPhysicalInactivityReference";
 
 // ── Risk Flag Checklist ──
 const RISK_FLAGS = [
@@ -605,6 +606,16 @@ export default function Geriatrics() {
     if (tab === "frailty") setActiveTab("frailty");
   });
 
+  useEffect(() => {
+    const hash = window.location.hash.replace("#", "");
+    if (hash !== CHRONIC_PHYSICAL_INACTIVITY_ID) return;
+    setActiveTab("frailty");
+    const timer = window.setTimeout(() => {
+      document.getElementById(hash)?.scrollIntoView({ block: "start" });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <div className="space-y-6 p-4 md:p-6 max-w-4xl">
       <div className="flex items-center gap-2 flex-wrap">
@@ -647,7 +658,7 @@ export default function Geriatrics() {
         </TabsContent>
 
         <TabsContent value="frailty" className="mt-6">
-          <ClinicalFrailtyScale />
+          <FrailtySection />
         </TabsContent>
 
         <TabsContent value="fractures" className="mt-6">
