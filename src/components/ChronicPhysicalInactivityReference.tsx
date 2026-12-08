@@ -1,7 +1,4 @@
-import { useEffect, useState } from "react";
-import { ChevronDown } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import doc from "@/data/chronic-physical-inactivity.json";
 
 export const CHRONIC_PHYSICAL_INACTIVITY_ID = "chronic-physical-inactivity";
@@ -122,18 +119,6 @@ function RecoveryCell({ recovery }: { recovery: TimeCourseEntry["recovery"] }) {
 }
 
 export function ChronicPhysicalInactivityReference() {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const hash = window.location.hash.replace("#", "");
-    if (hash !== CHRONIC_PHYSICAL_INACTIVITY_ID) return;
-    setOpen(true);
-    const timer = window.setTimeout(() => {
-      document.getElementById(CHRONIC_PHYSICAL_INACTIVITY_ID)?.scrollIntoView({ block: "start" });
-    }, 50);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   const definitions = doc.definitions;
   const inactivity = definitions.physical_inactivity;
   const sedentary = definitions.sedentary_behavior;
@@ -145,24 +130,15 @@ export function ChronicPhysicalInactivityReference() {
   const determinants = doc.determinants;
 
   return (
-    <Collapsible open={open} onOpenChange={setOpen}>
-      <Card
+    <Card
         id={CHRONIC_PHYSICAL_INACTIVITY_ID}
         data-testid="chronic-physical-inactivity"
         className="scroll-mt-28 border-border/60"
       >
-        <CollapsibleTrigger asChild>
-          <CardHeader className="cursor-pointer py-4 hover:bg-muted/40 transition-colors">
-            <div className="flex items-center justify-between gap-3">
-              <CardTitle className="text-lg break-words">{doc.title}</CardTitle>
-              <ChevronDown
-                className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`}
-              />
-            </div>
-          </CardHeader>
-        </CollapsibleTrigger>
-        <CollapsibleContent>
-          <CardContent className="space-y-6 pt-0 text-sm">
+        <CardHeader className="py-4">
+          <CardTitle className="text-lg break-words">{doc.title}</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6 pt-0 text-sm">
             <p className="text-xs text-muted-foreground">
               <strong className="text-foreground">source:</strong> {doc.source}
             </p>
@@ -382,8 +358,6 @@ export function ChronicPhysicalInactivityReference() {
               <p className="break-words">{determinants.clinical_implication}</p>
             </section>
           </CardContent>
-        </CollapsibleContent>
       </Card>
-    </Collapsible>
   );
 }

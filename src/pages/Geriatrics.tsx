@@ -29,7 +29,7 @@ import {
 import ImageLink from "@/components/ImageLink";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
-import { ClinicalFrailtyScale } from "@/components/ClinicalFrailtyScale";
+import { FrailtySection } from "@/components/FrailtySection";
 import { CHRONIC_PHYSICAL_INACTIVITY_ID } from "@/components/ChronicPhysicalInactivityReference";
 
 // ── Risk Flag Checklist ──
@@ -658,7 +658,7 @@ export default function Geriatrics() {
         </TabsContent>
 
         <TabsContent value="frailty" className="mt-6">
-          <ClinicalFrailtyScale />
+          <FrailtySection />
         </TabsContent>
 
         <TabsContent value="fractures" className="mt-6">

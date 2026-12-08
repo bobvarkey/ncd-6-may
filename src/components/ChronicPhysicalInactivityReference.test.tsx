@@ -1,50 +1,90 @@
-import { render, screen, fireEvent, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 import { MemoryRouter } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
+import { fireEvent } from "@testing-library/react";
 import { ClinicalFrailtyScale } from "./ClinicalFrailtyScale";
+import { FrailtySection } from "./FrailtySection";
 import { CHRONIC_PHYSICAL_INACTIVITY_ID } from "./ChronicPhysicalInactivityReference";
 import doc from "@/data/chronic-physical-inactivity.json";
 import Geriatrics from "@/pages/Geriatrics";
+import FrailtyCalculator from "@/pages/FrailtyCalculator";
+
+afterEach(() => {
+  window.history.replaceState({}, "", "/");
+});
+
+function expectExpandedReference() {
+  const block = document.getElementById(CHRONIC_PHYSICAL_INACTIVITY_ID) as HTMLElement | null;
+  expect(block).not.toBeNull();
+  const opened = block as HTMLElement;
+  // Expanded: no collapsible trigger, content visible straight away.
+  expect(opened.querySelector("[aria-expanded]")).toBeNull();
+  expect(within(opened).getByText(doc.title)).toBeVisible();
+  expect(within(opened).getByText(doc.definitions.physical_inactivity.description)).toBeVisible();
+  for (const n of ["150", "75", "<= 1.5", "< 5000 steps/day", "VO₂peak < 20 percentile", "31", "15–20", "39", "18", "7.4", "2.8", "21", "46"]) {
+    expect(opened.textContent).toContain(n);
+  }
+  expect(opened.textContent).toContain(doc.determinants.clinical_implication);
+  expect(opened.querySelector("table")).not.toBeNull();
+}
+
+function subtab(name: string) {
+  const bar = screen.getByTestId("frailty-subtabs");
+  return within(bar).getByRole("tab", { name });
+}
 
 describe("Chronic Physical Inactivity reference", () => {
-  it("renders under the shared frailty scale surface with the anchor and key numbers", () => {
+  it("is no longer rendered inside the Clinical Frailty Scale component", () => {
     render(<ClinicalFrailtyScale />);
-    const block = document.getElementById(CHRONIC_PHYSICAL_INACTIVITY_ID);
-    expect(block).not.toBeNull();
-    expect(within(block as HTMLElement).getByText(doc.title)).toBeInTheDocument();
-
-    const trigger = (block as HTMLElement).querySelector("[aria-expanded]");
-    expect(trigger).not.toBeNull();
-    fireEvent.click(trigger as Element);
-
-    const opened = document.getElementById(CHRONIC_PHYSICAL_INACTIVITY_ID) as HTMLElement;
-    expect(within(opened).getByText(doc.definitions.physical_inactivity.description)).toBeInTheDocument();
-    expect(opened.textContent).toContain("150");
-    expect(opened.textContent).toContain("75");
-    expect(opened.textContent).toContain("<= 1.5");
-    expect(opened.textContent).toContain("< 5000 steps/day");
-    expect(opened.textContent).toContain("VO₂peak < 20 percentile");
-    expect(opened.textContent).toContain("31");
-    expect(opened.textContent).toContain("15–20");
-    expect(opened.textContent).toContain("39");
-    expect(opened.textContent).toContain("18");
-    expect(opened.textContent).toContain("7.4");
-    expect(opened.textContent).toContain("2.8");
-    expect(opened.textContent).toContain("21");
-    expect(opened.textContent).toContain("46");
-    expect(opened.textContent).toContain(doc.determinants.clinical_implication);
-    expect(opened.querySelector("table")).not.toBeNull();
+    expect(document.getElementById(CHRONIC_PHYSICAL_INACTIVITY_ID)).toBeNull();
   });
 
-  it("opens the geriatrics frailty tab for the anchor", () => {
-    window.history.replaceState({}, "", "/geriatrics#chronic-physical-inactivity");
+  it("has its own frailty subtab, shown expanded with the anchor and key numbers", () => {
+    render(<FrailtySection />);
+    expect(subtab("Frailty Scales")).toHaveAttribute("data-state", "active");
+    expect(subtab("Chronic Physical Inactivity")).toHaveAttribute("data-state", "inactive");
+
+    fireEventClick(subtab("Chronic Physical Inactivity"));
+    expect(subtab("Chronic Physical Inactivity")).toHaveAttribute("data-state", "active");
+    expectExpandedReference();
+  });
+
+  it.each([
+    "/geriatrics?tab=frailty#chronic-physical-inactivity",
+    "/geriatrics#chronic-physical-inactivity",
+  ])("opens the geriatrics Frailty Scale tab and the inactivity subtab for %s", (url) => {
+    window.history.replaceState({}, "", url);
     render(
-      <MemoryRouter initialEntries={["/geriatrics#chronic-physical-inactivity"]}>
+      <MemoryRouter initialEntries={[url]}>
         <Geriatrics />
       </MemoryRouter>,
     );
-    const frailtyTab = screen.getByRole("tab", { name: /Frailty Scale/i });
-    expect(frailtyTab).toHaveAttribute("data-state", "active");
-    expect(document.getElementById(CHRONIC_PHYSICAL_INACTIVITY_ID)).not.toBeNull();
+    const outer = screen
+      .getAllByRole("tab", { name: /^Frailty Scale$/i })
+      .filter((t) => !screen.getByTestId("frailty-subtabs").contains(t));
+    expect(outer).toHaveLength(1);
+    expect(outer[0]).toHaveAttribute("data-state", "active");
+    expect(subtab("Chronic Physical Inactivity")).toHaveAttribute("data-state", "active");
+    expectExpandedReference();
+  });
+
+  it("opens the inactivity subtab on /frailty-calculator#chronic-physical-inactivity", () => {
+    const url = "/frailty-calculator#chronic-physical-inactivity";
+    window.history.replaceState({}, "", url);
+    render(
+      <HelmetProvider>
+        <MemoryRouter initialEntries={[url]}>
+          <FrailtyCalculator />
+        </MemoryRouter>
+      </HelmetProvider>,
+    );
+    expect(subtab("Chronic Physical Inactivity")).toHaveAttribute("data-state", "active");
+    expectExpandedReference();
   });
 });
+
+function fireEventClick(el: Element) {
+  // Radix Tabs activates a trigger on mousedown.
+  fireEvent.mouseDown(el, { button: 0 });
+}

@@ -7,7 +7,7 @@ import { Separator } from "@/components/ui/separator";
 import { Activity, Copy, Download, Info, RotateCcw } from "lucide-react";
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
 import { copyToClipboard } from "@/lib/clinical-utils";
-import { ClinicalFrailtyScale } from "@/components/ClinicalFrailtyScale";
+import { FrailtySection } from "@/components/FrailtySection";
 
 type AnswerValue = "yes" | "no" | null;
 
@@ -312,7 +312,7 @@ export default function FrailtyCalculator() {
         →Document the determining functional item alongside the number
       </TakeHomeMessage>
 
-      <ClinicalFrailtyScale />
+      <FrailtySection />
     </div>
   );
 }
