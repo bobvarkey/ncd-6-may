@@ -28,6 +28,7 @@ import MasldWorkup from "@/pages/liver/MasldWorkup";
 import HepaticEncephalopathyManagement from "@/pages/liver/HepaticEncephalopathyManagement";
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
 import { SmartLabelUpload, LIVER_FIELDS } from "@/components/SmartLabelUpload";
+import { ABNORMAL_LFT_BSG_ID, AbnormalLftBsgCard } from "@/components/AbnormalLftBsgCard";
 
 
 // --- Range dropdown helper ---
@@ -334,7 +335,7 @@ export default function LiverMiniApp() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const hash = window.location.hash.replace("#", "");
-    if (hash !== "auto-calc" && hash !== HEPATITIS_B_SEROLOGY_ID) return;
+    if (hash !== "auto-calc" && hash !== HEPATITIS_B_SEROLOGY_ID && hash !== ABNORMAL_LFT_BSG_ID) return;
     if (hash === "auto-calc") setShowAutoCalc(true);
     const t = window.setTimeout(() => {
       document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -374,6 +375,8 @@ export default function LiverMiniApp() {
           </CardDescription>
         </CardHeader>
       </Card>
+
+      <AbnormalLftBsgCard />
 
       <TakeHomeMessage title="Liver Triage Pearl" variant="key-point">
         FIB-4 is the most validated primary care triage tool. 
