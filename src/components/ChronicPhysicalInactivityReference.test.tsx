@@ -21,18 +21,71 @@ function expectExpandedReference() {
   // Expanded: no collapsible trigger, content visible straight away.
   expect(opened.querySelector("[aria-expanded]")).toBeNull();
   expect(within(opened).getByText(doc.title)).toBeVisible();
+  expect(within(opened).getByText(doc.source)).toBeVisible();
   expect(within(opened).getByText(doc.definitions.physical_inactivity.description)).toBeVisible();
-  for (const n of ["150", "75", "<= 1.5", "< 5000 steps/day", "VO₂peak < 20 percentile", "31", "15–20", "39", "18", "7.4", "2.8", "21", "46"]) {
+  expect(within(opened).getByText(doc.definitions.sedentary_behavior.description)).toBeVisible();
+  expect(within(opened).getByText(doc.proposed_clinical_assessment.scope)).toBeVisible();
+  expect(within(opened).getByText(doc.proposed_clinical_assessment.persistent_exposure.documentation)).toBeVisible();
+  for (const n of ["150", "75", "<= 1.5", "< 5000 steps/day", "VO₂peak < 20 percentile", "age- and sex-specific norms"]) {
     expect(opened.textContent).toContain(n);
   }
-  expect(opened.textContent).toContain(doc.determinants.clinical_implication);
-  expect(opened.querySelector("table")).not.toBeNull();
+  expectRemovedSectionsAbsent(opened);
+}
+
+function expectRemovedSectionsAbsent(block: HTMLElement) {
+  const text = (block.textContent ?? "").toLowerCase();
+  for (const label of [
+    "complementary findings",
+    "classification",
+    "reported prevalence",
+    "biological mechanisms",
+    "reported experimental time course",
+    "determinants",
+  ]) {
+    // "classification" also appears inside the kept scope sentence, so check headings only for it.
+    if (label === "classification") continue;
+    expect(text).not.toContain(label);
+  }
+  const headings = [...block.querySelectorAll("h3, h4, th")].map((h) => h.textContent?.trim().toLowerCase());
+  for (const label of [
+    "complementary findings",
+    "classification",
+    "reported prevalence",
+    "biological mechanisms",
+    "reported experimental time course",
+    "determinants",
+  ]) {
+    expect(headings).not.toContain(label);
+  }
+  for (const phrase of [
+    "reduced muscle strength",
+    "pre-disease state",
+    "avoid overmedicalization of population behaviors",
+    "Adults worldwide",
+    "skeletal muscle roles",
+    "Drastic reduction in muscle activity",
+    "Dry immersion",
+    "urban design that prioritizes car use",
+    "avoid stigmatizing patients",
+  ]) {
+    expect(block.textContent).not.toContain(phrase);
+  }
+  expect(block.querySelector("table")).toBeNull();
 }
 
 function subtab(name: string) {
   const bar = screen.getByTestId("frailty-subtabs");
   return within(bar).getByRole("tab", { name });
 }
+
+describe("Chronic Physical Inactivity data", () => {
+  it("keeps only the requested keys", () => {
+    expect(Object.keys(doc)).toEqual(["title", "source", "definitions", "proposed_clinical_assessment"]);
+    expect(Object.keys(doc.definitions)).toEqual(["physical_inactivity", "sedentary_behavior"]);
+    expect(Object.keys(doc.proposed_clinical_assessment)).toEqual(["scope", "persistent_exposure", "physical_fitness"]);
+    expect(Object.keys(doc.proposed_clinical_assessment.physical_fitness)).toEqual(["proposed_primary_marker"]);
+  });
+});
 
 describe("Chronic Physical Inactivity reference", () => {
   it("is no longer rendered inside the Clinical Frailty Scale component", () => {

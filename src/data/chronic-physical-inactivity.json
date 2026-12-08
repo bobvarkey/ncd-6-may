@@ -23,60 +23,7 @@
       "proposed_step_count_marker": {"operator": "<", "value": 5000, "unit": "steps/day", "role": "supporting marker of low ambulatory activity"}
     },
     "physical_fitness": {
-      "proposed_primary_marker": {"measure": "VO₂peak", "operator": "<", "value": 20, "unit": "percentile", "reference_population": "age- and sex-specific norms"},
-      "complementary_findings": ["reduced muscle strength", "metabolic dysfunction", "endothelial dysfunction", "altered tissue molecular markers"]
-    },
-    "classification": {
-      "status": "Debated proposals described in the source text",
-      "suggested_labels": ["pre-disease state", "disease-like phenotype", "high-risk clinical condition"],
-      "rationale": "Chronic motor disuse can alter normal function and produce measurable adverse changes before irreversible organ damage develops. The source draws parallels with obesity, hypertension, and dyslipidemia.",
-      "ethical_considerations": ["preserve individual autonomy", "avoid overmedicalization of population behaviors"]
+      "proposed_primary_marker": {"measure": "VO₂peak", "operator": "<", "value": 20, "unit": "percentile", "reference_population": "age- and sex-specific norms"}
     }
-  },
-  "reported_prevalence": [
-    {"population": "Adults worldwide", "measure": "Below minimum recommended activity levels", "approximate_percent": 31},
-    {"population": "Adults in countries such as the United States and Canada", "measure": "Consistently meet guidelines", "approximate_percent_range": {"minimum": 15, "maximum": 20}}
-  ],
-  "biological_mechanisms": {
-    "skeletal_muscle_roles": ["locomotion", "endocrine and metabolic signaling", "glucose transport", "oxidative metabolism", "mitochondrial biogenesis", "vascular function", "systemic metabolic flexibility"],
-    "effects_of_reduced_contractile_activity": ["disrupted GLUT4 translocation and glucose transport signaling", "reduced insulin sensitivity", "increased circulating triglycerides", "reduced cellular oxidative capacity"],
-    "features_shared_with_obesity": {
-      "low_grade_systemic_inflammation": ["NF-κB activation", "elevated TNF-α", "elevated IL-6"],
-      "other_features": ["oxidative stress", "endothelial dysfunction", "reduced adiponectin"]
-    },
-    "mitochondrial_dysfunction": {
-      "changes": ["reduced PGC-1α expression", "reduced mitochondrial biogenesis", "altered mitophagy"],
-      "consequences_described": ["reduced ATP production", "increased reactive oxygen species leakage", "accelerated cellular aging", "sarcopenia"]
-    }
-  },
-  "reported_experimental_time_course": [
-    {"duration": {"value": 24, "unit": "hours"}, "exposure": "Drastic reduction in muscle activity",
-     "findings": [
-       {"outcome": "insulin action", "direction": "decrease", "approximate_relative_change_percent": 39, "condition": "usual caloric intake maintained"},
-       {"outcome": "insulin action", "direction": "decrease", "approximate_relative_change_percent": 18, "condition": "energy intake reduced"}]},
-    {"duration": {"minimum": 24, "maximum": 48, "unit": "hours"}, "exposure": "Single-day step reduction", "steps_per_day": {"baseline": 11000, "reduced": 3600},
-     "findings": ["altered resting skeletal muscle gene expression", "altered transcriptomic response to subsequent exercise"]},
-    {"duration": {"minimum": 3, "maximum": 5, "unit": "days"}, "exposure": "Step reduction", "steps_per_day": {"operator": "<", "value": 5000}, "population": ["young adults", "older adults"],
-     "findings": ["impaired glycemic control", "impaired endothelial function in the brachial and popliteal arteries"]},
-    {"duration": {"value": 5, "unit": "days"}, "exposure": "Dry immersion, a severe experimental model of disuse",
-     "findings": [
-       {"outcome": "VO₂max", "direction": "decrease", "relative_change_percent": 7.4},
-       {"outcome": "quadriceps cross-sectional area", "direction": "decrease", "relative_change_percent": 2.8},
-       {"outcome": "liver fat", "direction": "increase", "relative_change_percent": 21},
-       {"outcome": "fasting insulin", "direction": "increase", "relative_change_percent": 46}]},
-    {"duration": {"value": 14, "unit": "days"}, "exposure": "Drastic step reduction", "steps_per_day": {"approximate_value": 1000},
-     "findings": ["loss of lower-limb lean mass", "anabolic resistance in myofibrillar protein synthesis", "increased intrahepatic fat", "worsened inflammatory markers", "altered endothelial function"],
-     "recovery": {"population": "older adults with prediabetes", "days_after_return_to_usual_activity": 14, "observation": "Several metabolic changes persisted."}}
-  ],
-  "determinants": {
-    "environmental": ["urban design that prioritizes car use", "prolonged seated screen-based work", "limited access to safe recreational spaces"],
-    "psychosocial": ["stigma and shame in sports or group settings among people with low fitness or functional capacity", "exercise avoidance", "bidirectional relationship with depressive and anxiety disorders"],
-    "genetic": {
-      "study_designs": ["twin studies", "genome-wide association studies"],
-      "reported_upper_estimate_percent_of_variation": 50,
-      "traits": ["physical activity levels", "sedentary behavior"],
-      "proposed_mechanisms": ["variation in central dopaminergic signaling", "an inherited predisposition influencing the drive to move, described as an activity-status hypothesis"]
-    },
-    "clinical_implication": "Account for environmental, psychosocial, and biological contributors when assessing inactivity and avoid stigmatizing patients."
   }
 }
