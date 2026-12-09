@@ -5,12 +5,15 @@ import { CLINICAL_APPS, clinicalAppHost } from "@/data/clinical-apps";
 const EXPECTED_URLS = [
   "https://ataxia-eval-app.lovable.app/",
   "https://dementia-exam.lovable.app/",
+  "https://easyanat.com/",
   "https://encephalitis.lovable.app/",
   "https://diabetes-treatment-complete.lovable.app/",
   "https://status-epilepticus.lovable.app/",
   "https://gait-and-falls.lovable.app/",
+  "https://gait-metrics.lovable.app/",
   "https://infection-abx.lovable.app/",
   "https://www.mdcalc.com/",
+  "https://huggingface.co/spaces/pedrottic/medgemma-2",
   "https://multiple-sclerosis.lovable.app/",
   "https://sono-guide-app.lovable.app/",
   "https://myositis-myopathy.lovable.app/",
@@ -47,7 +50,7 @@ describe("clinical apps directory", () => {
     for (const app of CLINICAL_APPS) {
       expect(app.name.trim().length).toBeGreaterThan(0);
       expect(app.description.trim().length).toBeGreaterThan(0);
-      expect(clinicalAppHost(app.url)).toBe(`${app.url.replace("https://", "").replace(/\/$/, "")}`);
+      expect(clinicalAppHost(app.url)).toBe(new URL(app.url).host);
     }
   });
 
@@ -59,6 +62,15 @@ describe("clinical apps directory", () => {
       description: "Vertigo and dizziness diagnosis: bedside exam checklist and testing reference",
     });
     expect(clinicalAppHost(vertigo?.url ?? "")).toBe("dizzy-diagnose.lovable.app");
+  });
+
+  it("lists MedGemma Online as the Hugging Face space, showing only its host", () => {
+    const medgemma = CLINICAL_APPS.find((app) => app.name === "MedGemma Online");
+    expect(medgemma).toMatchObject({
+      name: "MedGemma Online",
+      url: "https://huggingface.co/spaces/pedrottic/medgemma-2",
+    });
+    expect(clinicalAppHost(medgemma?.url ?? "")).toBe("huggingface.co");
   });
 
   it("shows each app once", () => {

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add EasyAnat, Gait Metrics and MedGemma Online to the Clinical Apps directory (24 apps, alphabetical); the supplied gait-and-falls link was already listed as Gait & Falls, the list test now covers the path-bearing Hugging Face URL, and 7 tests plus a signed-in check confirmed the home tab and the standalone page.
+
 - [x] Add structured ultrasound plaque measurements and individual threshold assessments; 13 focused tests passed, and signed-in checks verified live boundary results, invalid inputs, both reset controls, and phone layout without horizontal overflow.
 
 - [x] Add Karnofsky Performance Status (KPS) under the frailty score: the supplied 100→20 states as selectable rows plus the Treatment & Trial Eligibility note (KPS ≥ 70 common trial threshold), rendered by the shared frailty scale surface so the calculator page and geriatrics frailty tab match; 3 new tests plus the full 579-test suite passed and a signed-in check confirmed the rows, selection, clear, and eligibility box.

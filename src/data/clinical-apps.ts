@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  Activity, Brain, Calculator, Droplets, Ear, ExternalLink, Footprints, HeartPulse, Pill,
+  Activity, Bone, Bot, Brain, Calculator, Droplets, Ear, ExternalLink, Footprints, HeartPulse, Pill,
   ScanLine, Stethoscope, Waves, Zap,
 } from "lucide-react";
 import type { EntryTone } from "@/lib/entry-tones";
@@ -37,6 +37,13 @@ export const CLINICAL_APPS: ClinicalApp[] = [
     tone: "violet",
   },
   {
+    name: "EasyAnat",
+    url: "https://easyanat.com/",
+    description: "Interactive 3D anatomy reference",
+    icon: Bone,
+    tone: "emerald",
+  },
+  {
     name: "Encephalitis",
     url: "https://encephalitis.lovable.app/",
     description: "Encephalitis recognition and workup",
@@ -65,6 +72,13 @@ export const CLINICAL_APPS: ClinicalApp[] = [
     tone: "orange",
   },
   {
+    name: "Gait Metrics",
+    url: "https://gait-metrics.lovable.app/",
+    description: "Gait metrics and walking-speed measurement",
+    icon: Footprints,
+    tone: "orange",
+  },
+  {
     name: "Infections",
     url: "https://infection-abx.lovable.app/",
     description: "Infection management and antibiotic choice",
@@ -77,6 +91,13 @@ export const CLINICAL_APPS: ClinicalApp[] = [
     description: "Clinical calculators, scores and decision-support tools",
     icon: Calculator,
     tone: "sky",
+  },
+  {
+    name: "MedGemma Online",
+    url: "https://huggingface.co/spaces/pedrottic/medgemma-2",
+    description: "MedGemma 2 medical AI model, online demo",
+    icon: Bot,
+    tone: "violet",
   },
   {
     name: "MS (Multiple Sclerosis)",
