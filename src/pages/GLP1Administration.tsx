@@ -1,5 +1,7 @@
 import { FrequencyBadge } from "@/components/FrequencyBadge";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Glp1DailyChecklist } from "@/components/Glp1DailyChecklist";
+import { GLP1_DAILY_CHECKLIST_ID } from "@/data/glp1-daily-checklist";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";;
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -7,6 +9,12 @@ import { Syringe , Copy, Download} from "lucide-react";
 
 const GLP1Administration = () => {
   const [expandedMed, setExpandedMed] = useState<string | null>("tirzepatide");
+
+  useEffect(() => {
+    if (window.location.hash === `#${GLP1_DAILY_CHECKLIST_ID}`) {
+      document.getElementById(GLP1_DAILY_CHECKLIST_ID)?.scrollIntoView();
+    }
+  }, []);
 
   const glp1Medications = [
     {
@@ -211,6 +219,8 @@ const GLP1Administration = () => {
           />
         </CardContent>
       </Card>
+
+      <Glp1DailyChecklist />
 
       {/* Quick Overview */}
       <Card className="p-6 bg-card border-2 border-primary/30">
