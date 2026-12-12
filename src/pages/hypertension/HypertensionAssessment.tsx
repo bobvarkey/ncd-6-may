@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { AbbrText } from "@/components/AbbreviationHover";
 import { METANEPHRINE_SAMPLING_CLAUSE } from "@/lib/secondary-htn-sampling";
+import { PPGL_LABEL } from "@/lib/ppgl";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -265,13 +266,13 @@ const secondaryHtnChecklist: SecondaryHtnItem[] = [
     id: "adrenal_mass",
     category: "Radiology",
     feature: "Adrenal incidentaloma",
-    workup: "Hormonal workup for pheochromocytoma, aldosteronism, Cushing's",
+    workup: `Hormonal workup for ${PPGL_LABEL}, aldosteronism, Cushing's`,
   },
   {
     id: "episodic_htn",
     category: "Symptoms",
     feature: "Episodic hypertension with sweating, palpitations, headache",
-    workup: `Plasma free or urinary fractionated metanephrines — ${METANEPHRINE_SAMPLING_CLAUSE}`,
+    workup: `Screen for ${PPGL_LABEL}: plasma free or urinary fractionated metanephrines — ${METANEPHRINE_SAMPLING_CLAUSE}`,
   },
   {
     id: "cushing_features",

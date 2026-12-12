@@ -12,6 +12,8 @@ import ImageLink from "@/components/ImageLink";
 import DstInterpretationPanel from "@/components/hypertension/DstInterpretationPanel";
 import { copyToClipboard } from "@/lib/clinical-utils";
 import { METANEPHRINE_SAMPLING_CLAUSE, METANEPHRINE_SAMPLING_NOTE } from "@/lib/secondary-htn-sampling";
+import PpglDiagnosticAlgorithm from "@/components/hypertension/PpglDiagnosticAlgorithm";
+import { PPGL_LABEL } from "@/lib/ppgl";
 import { Copy, Check, CheckSquare, Square } from "lucide-react";
 
 interface EvaluationItem {
@@ -115,7 +117,7 @@ const evaluationItems: EvaluationItem[] = [
   },
   {
     id: 'pheochromocytoma',
-    condition: 'Pheochromocytoma',
+    condition: PPGL_LABEL,
     tests: [
       `Fractionated metanephrines (plasma free metanephrine + normetanephrine) — ${METANEPHRINE_SAMPLING_CLAUSE}`,
       '24h urinary fractionated metanephrines',
@@ -327,6 +329,9 @@ export default function SecondaryHtnMiniApp() {
 
             {/* Cushing's — 1 mg overnight DST interpretation */}
             <DstInterpretationPanel />
+
+            {/* PPGL — naming + diagnostic algorithm */}
+            <PpglDiagnosticAlgorithm />
           </TabsContent>
 
           <TabsContent value="causes" className="space-y-3 pt-4">
@@ -334,7 +339,7 @@ export default function SecondaryHtnMiniApp() {
               <h4 className="text-sm font-semibold mb-2">🔬 Common Secondary Causes</h4>
               <div className="grid gap-2 text-xs">
                 <div className="p-2 rounded bg-purple-500/5 border border-purple-500/20">
-                  <strong>Endocrine:</strong> Primary aldosteronism, Cushing's, <strong>MACS (Mild Autonomous Cortisol Secretion; formerly subclinical Cushing's syndrome)</strong>, pheochromocytoma, thyroid disease, hyperparathyroidism, <strong>Reninoma</strong>, <strong>Liddle's syndrome</strong>
+                  <strong>Endocrine:</strong> Primary aldosteronism, Cushing's, <strong>MACS (Mild Autonomous Cortisol Secretion; formerly subclinical Cushing's syndrome)</strong>, <strong>PPGL (pheochromocytoma / paraganglioma)</strong>, thyroid disease, hyperparathyroidism, <strong>Reninoma</strong>, <strong>Liddle's syndrome</strong>
                 </div>
                 <div className="p-2 rounded bg-blue-500/5 border border-blue-500/20">
                   <strong>Renal:</strong> Renovascular disease (RAS), renal artery stenosis, chronic kidney disease, polycystic kidney
@@ -367,7 +372,7 @@ export default function SecondaryHtnMiniApp() {
 
                 <li className="flex items-start gap-2">
                   <span className="text-primary font-bold">•</span>
-                  <span><strong>Pheochromocytoma:</strong> {METANEPHRINE_SAMPLING_NOTE} Use LC-MS/MS. Avoid TCAs, SNRIs, levodopa 2 weeks before. If positive, CT/MRI abdomen + 123I-MIBG or 68Ga-DOTATATE PET.</span>
+                  <span><strong>PPGL (pheochromocytoma / paraganglioma):</strong> {METANEPHRINE_SAMPLING_NOTE} Use LC-MS/MS. Avoid TCAs, SNRIs, levodopa 2 weeks before. If positive, CT/MRI abdomen + 123I-MIBG or 68Ga-DOTATATE PET.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary font-bold">•</span>

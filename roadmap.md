@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add PPGL naming (pheochromocytomas PCC / paragangliomas PGL) plus the supplied diagnostic algorithm to secondary hypertension: one shared module and panel rendered by both hypertension surfaces, glossary entries for PPGL/PCC/PGL, and searchable keywords; 13 new tests plus the full 648-test suite passed and a signed-in check confirmed the panel, the glossary popup, and the wording on Workup, Causes and Tips.
+
 - [x] Add EasyAnat, Gait Metrics and MedGemma Online to the Clinical Apps directory (24 apps, alphabetical); the supplied gait-and-falls link was already listed as Gait & Falls, the list test now covers the path-bearing Hugging Face URL, and 7 tests plus a signed-in check confirmed the home tab and the standalone page.
 
 - [x] Add structured ultrasound plaque measurements and individual threshold assessments; 13 focused tests passed, and signed-in checks verified live boundary results, invalid inputs, both reset controls, and phone layout without horizontal overflow.

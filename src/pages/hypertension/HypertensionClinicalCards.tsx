@@ -14,6 +14,7 @@ import {
 import HypertensiveEmergencyAlgorithm from "@/pages/hypertension/HypertensiveEmergencyAlgorithm";
 import DstInterpretationPanel from "@/components/hypertension/DstInterpretationPanel";
 import { METANEPHRINE_SAMPLING_CLAUSE } from "@/lib/secondary-htn-sampling";
+import { PPGL_LABEL } from "@/lib/ppgl";
 import {
   Activity,
   AlertTriangle,
@@ -58,7 +59,7 @@ const RED_FLAGS: { flag: string; icon: React.ReactNode; detail?: string }[] = [
   { flag: "Severe / malignant HTN (≥180/120)", icon: <AlertCircle className="h-3 w-3" />, detail: "With end-organ damage" },
   { flag: "Unprovoked or severe hypokalemia", icon: <Stethoscope className="h-3 w-3" />, detail: "K+ <3.5 without diuretic use → think Conn's" },
   { flag: "Abdominal bruit", icon: <Stethoscope className="h-3 w-3" />, detail: "Suggests renal artery stenosis (especially young female → FMD)" },
-  { flag: "Episodic symptoms (palpitations, sweating, headache)", icon: <Brain className="h-3 w-3" />, detail: "Triad = pheochromocytoma" },
+  { flag: "Episodic symptoms (palpitations, sweating, headache)", icon: <Brain className="h-3 w-3" />, detail: "Triad = PPGL (pheochromocytoma / paraganglioma)" },
   { flag: "Cushingoid appearance", icon: <Search className="h-3 w-3" />, detail: "Moon facies, buffalo hump, striae, central obesity" },
   { flag: "Asymmetric kidney size (>1.5 cm)", icon: <Stethoscope className="h-3 w-3" />, detail: "Suggests renovascular disease" },
   { flag: "Discrepant limb BP (>20 mmHg)", icon: <Activity className="h-3 w-3" />, detail: "Upper > lower → coarctation of aorta" },
@@ -188,7 +189,7 @@ const SECONDARY_WORKUP: WorkupCategory[] = [
     ],
   },
   {
-    category: "Pheochromocytoma",
+    category: PPGL_LABEL,
     group: "Endocrine",
     tests: [
       { name: "24-hour urine metanephrines", tag: "screening", reference: "Metanephrines >400 µg/24h", detail: "High sensitivity screening test — fractionated (metanephrine + normetanephrine)" },

@@ -123,7 +123,7 @@ const CLINICAL_TOPICS = [
   { id: "htn-potency-table", label: "Antihypertensive Potency Table", path: "/htn/potency-table", keywords: ["potency table", "antihypertensive potency", "bp drug comparison"] },
   { id: "reninoma", label: "Reninoma (JG Cell Tumor)", path: "/hypertension/secondary-htn", keywords: ["reninoma", "juxtaglomerular", "renal vein renin", "high renin hypertension", "secondary hypertension"] },
   { id: "primary-aldosteronism", label: "Primary Aldosteronism", path: "/hypertension/secondary-htn", keywords: ["aldosteronism", "conn syndrome", "arr", "aldosterone renin ratio", "hypokalemia", "adrenal"] },
-  { id: "pheochromocytoma", label: "Pheochromocytoma", path: "/hypertension/secondary-htn", keywords: ["pheochromocytoma", "metanephrines", "catecholamine", "adrenal tumor"] },
+  { id: "pheochromocytoma", label: "Pheochromocytoma / paraganglioma (PPGL)", path: "/hypertension/secondary-htn", keywords: ["pheochromocytoma", "paraganglioma", "ppgl", "pcc", "pgl", "metanephrines", "catecholamine", "adrenal tumor"] },
   { id: "cushings", label: "Cushing's Syndrome", path: "/hypertension/secondary-htn", keywords: ["cushing", "cortisol", "dexamethasone suppression", "acth", "pituitary adrenal"] },
   { id: "macs", label: "MACS (Mild Autonomous Cortisol Secretion)", path: "/hypertension/secondary-htn", keywords: ["macs", "mild autonomous cortisol secretion", "subclinical cushing", "subclinical hypercortisolism", "dst", "cortisol", "adrenal incidentaloma"] },
   { id: "sleep-apnea", label: "Sleep Apnea Screening", path: "/hypertension/secondary-htn", keywords: ["sleep apnea", "osa", "polysomnography", "cpap", "snoring"] },

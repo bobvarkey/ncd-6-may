@@ -42,7 +42,7 @@ export const SEARCH_ITEMS: SearchItem[] = [
   { id: "drug-interactions", label: "Drug Interactions", category: "calculator", path: "/drug-interactions", keywords: ["interaction", "drug interaction", "ddi"] },
   { id: "lipid-panel", label: "Lipid Panel Analysis", category: "calculator", path: "/lipids", keywords: ["cholesterol", "ldl", "hdl", "lipids"] },
   { id: "primary-aldosteronism", label: "Primary Aldosteronism Workup", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["aldosteronism", "conn", "arr", "aldosterone", "renin ratio", "hypokalemia", "adrenal"] },
-  { id: "pheochromocytoma", label: "Pheochromocytoma Workup", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["pheochromocytoma", "metanephrines", "adrenal tumor", "catecholamine", "paraganglioma"] },
+  { id: "pheochromocytoma", label: "Pheochromocytoma / Paraganglioma (PPGL) Workup", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["pheochromocytoma", "metanephrines", "adrenal tumor", "catecholamine", "paraganglioma", "ppgl", "pcc", "pgl"] },
   { id: "cushings", label: "Cushing's Syndrome Workup", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["cushing", "cortisol", "dexamethasone", "adrenal", "pituitary"] },
   { id: "macs", label: "MACS (Mild Autonomous Cortisol Secretion)", category: "page", path: "/hypertension/secondary-htn", keywords: ["macs", "mild autonomous cortisol secretion", "subclinical cushing", "subclinical hypercortisolism", "dst", "cortisol"] },
   { id: "glossary", label: "Clinical Glossary", category: "page", path: "/glossary", keywords: ["glossary", "definitions", "synonyms", "acronyms", "macs", "dst"] },

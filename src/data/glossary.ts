@@ -22,8 +22,25 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   "Fractionated metanephrines": {
     term: "Fractionated metanephrines",
     full: "Plasma free metanephrine + normetanephrine",
-    description: "Pheochromocytoma screening test. Draw after 20 minutes of supine rest.",
+    description: "PPGL screening test. Draw after 20 minutes of supine rest.",
     synonyms: ["Plasma free metanephrines", "Urinary fractionated metanephrines"],
+  },
+  PPGL: {
+    term: "PPGL",
+    full: "Pheochromocytoma and paraganglioma",
+    description:
+      "Umbrella term covering pheochromocytomas (PCC) and paragangliomas (PGL). Screen with fractionated metanephrines drawn after 20 minutes of supine rest.",
+    synonyms: ["Pheochromocytoma / paraganglioma", "PCC", "PGL"],
+  },
+  PCC: {
+    term: "PCC",
+    full: "Pheochromocytoma",
+    description: "Catecholamine-secreting tumor of the adrenal medulla; part of the PPGL group.",
+  },
+  PGL: {
+    term: "PGL",
+    full: "Paraganglioma",
+    description: "Catecholamine-secreting tumor arising outside the adrenal gland; part of the PPGL group.",
   },
   "FIB-4": { term: "FIB-4", full: "Fibrosis-4 Index", description: "Non-invasive liver fibrosis triage score." },
   APRI: { term: "APRI", full: "AST-to-Platelet Ratio Index" },
