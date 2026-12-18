@@ -1,4 +1,8 @@
 import haalandMnemonic from "@/assets/haaland-mnemonic.png.asset.json";
+import {
+  PRIMARY_ALDOSTERONISM_REFERENCE_ID,
+  PRIMARY_ALDOSTERONISM_REFERENCE_SRC,
+} from "@/components/hypertension/primaryAldosteronismReference";
 import subclinicalAtherosclerosis from "@/assets/subclinical-atherosclerosis.png.asset.json";
 
 import kdigoAkiAkd from "@/assets/kdigo-2026-aki-akd-guideline.png.asset.json";
@@ -91,6 +95,7 @@ const IMAGE_CATALOG: ImageEntry[] = [
   { id: "htn-rx", src: "/images/htn-rx.png", label: "HTN Medication Guide", category: "Hypertension", description: "Hypertension medication reference", sourcePages: [{ label: "HTN Medication Guide", path: "/hypertension/medication-guide" }] },
   { id: "beta-blocker-selection", src: "/beta-blocker-selection.jpg", label: "Beta-Blocker Selection Guide", category: "Hypertension", description: "Choose the right beta-blocker based on clinical phenotype", sourcePages: [{ label: "HTN Medication Guide", path: "/hypertension/medication-guide" }] },
   { id: "haaland-mnemonic", src: haalandMnemonic.url, label: "HAALAND Mnemonic — Secondary HTN", category: "Hypertension", description: "HAALAND mnemonic for secondary hypertension causes (Hyperaldosteronism, Aortic coarctation, Apnea/OSA, Liddle syndrome, Adrenal, Nephropathy, Drugs)", sourcePages: [{ label: "Secondary HTN Evaluation", path: "/hypertension/assessment" }] },
+  { id: PRIMARY_ALDOSTERONISM_REFERENCE_ID, src: PRIMARY_ALDOSTERONISM_REFERENCE_SRC, label: "Primary Aldosteronism — Screening, ARR, Treatment and Monitoring", category: "Hypertension", description: "Primary aldosteronism reference chart — screening investigations, ARR interpretation, medication effects and washout, subtype treatment, and MRA monitoring", sourcePages: [{ label: "Secondary HTN", path: "/hypertension/secondary-htn#primary-aldosteronism-reference" }] },
   { id: "mra-pocket-card", src: "/__l5e/assets-v1/0da12e7b-777a-4554-ba13-192499cd8e22/mra-pocket-card.jpg", label: "MRA Pocket Card", category: "Hypertension", description: "Spironolactone vs Eplerenone vs Finerenone — steroidal & nonsteroidal MRAs: uses, dosing, key cautions", sourcePages: [{ label: "HTN Medication Guide", path: "/hypertension/medication-guide" }] },
   { id: "tamp-dcmi", src: tampDcmi.url, label: "TAMP-DCMI Resistant HTN Guide", category: "Hypertension", description: "TAMP-DCMI framework for resistant hypertension — treatment sequencing and drug-class selection", sourcePages: [{ label: "HTN Treatment", path: "/hypertension/treatment" }] },
 

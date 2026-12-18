@@ -13,6 +13,7 @@ import {
   HYPONATREMIA_ADH_DEPENDENT_SEARCH,
   HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH,
 } from "@/pages/hyponatremiaFigures";
+import { PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH } from "@/components/hypertension/primaryAldosteronismReference";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 interface SearchItem {
@@ -42,6 +43,7 @@ export const SEARCH_ITEMS: SearchItem[] = [
   { id: "drug-interactions", label: "Drug Interactions", category: "calculator", path: "/drug-interactions", keywords: ["interaction", "drug interaction", "ddi"] },
   { id: "lipid-panel", label: "Lipid Panel Analysis", category: "calculator", path: "/lipids", keywords: ["cholesterol", "ldl", "hdl", "lipids"] },
   { id: "primary-aldosteronism", label: "Primary Aldosteronism Workup", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["aldosteronism", "conn", "arr", "aldosterone", "renin ratio", "hypokalemia", "adrenal"] },
+  { id: PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.id, label: PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.label, category: "page", path: PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.path, keywords: [...PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.keywords] },
   { id: "pheochromocytoma", label: "Pheochromocytoma / Paraganglioma (PPGL) Workup", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["pheochromocytoma", "metanephrines", "adrenal tumor", "catecholamine", "paraganglioma", "ppgl", "pcc", "pgl"] },
   { id: "cushings", label: "Cushing's Syndrome Workup", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["cushing", "cortisol", "dexamethasone", "adrenal", "pituitary"] },
   { id: "macs", label: "MACS (Mild Autonomous Cortisol Secretion)", category: "page", path: "/hypertension/secondary-htn", keywords: ["macs", "mild autonomous cortisol secretion", "subclinical cushing", "subclinical hypercortisolism", "dst", "cortisol"] },

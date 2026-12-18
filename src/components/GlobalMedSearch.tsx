@@ -20,6 +20,7 @@ import {
   HYPONATREMIA_ADH_DEPENDENT_SEARCH,
   HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH,
 } from "@/pages/hyponatremiaFigures";
+import { PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH } from "@/components/hypertension/primaryAldosteronismReference";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 // Normalize HTN meds into the same shape used by the search (drug/drugClass/normalDose).
@@ -123,6 +124,7 @@ const CLINICAL_TOPICS = [
   { id: "htn-potency-table", label: "Antihypertensive Potency Table", path: "/htn/potency-table", keywords: ["potency table", "antihypertensive potency", "bp drug comparison"] },
   { id: "reninoma", label: "Reninoma (JG Cell Tumor)", path: "/hypertension/secondary-htn", keywords: ["reninoma", "juxtaglomerular", "renal vein renin", "high renin hypertension", "secondary hypertension"] },
   { id: "primary-aldosteronism", label: "Primary Aldosteronism", path: "/hypertension/secondary-htn", keywords: ["aldosteronism", "conn syndrome", "arr", "aldosterone renin ratio", "hypokalemia", "adrenal"] },
+  { id: PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.id, label: PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.label, path: PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.path, keywords: [...PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.keywords] },
   { id: "pheochromocytoma", label: "Pheochromocytoma / paraganglioma (PPGL)", path: "/hypertension/secondary-htn", keywords: ["pheochromocytoma", "paraganglioma", "ppgl", "pcc", "pgl", "metanephrines", "catecholamine", "adrenal tumor"] },
   { id: "cushings", label: "Cushing's Syndrome", path: "/hypertension/secondary-htn", keywords: ["cushing", "cortisol", "dexamethasone suppression", "acth", "pituitary adrenal"] },
   { id: "macs", label: "MACS (Mild Autonomous Cortisol Secretion)", path: "/hypertension/secondary-htn", keywords: ["macs", "mild autonomous cortisol secretion", "subclinical cushing", "subclinical hypercortisolism", "dst", "cortisol", "adrenal incidentaloma"] },
