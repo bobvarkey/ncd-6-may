@@ -28,6 +28,8 @@ import rlsIronAlgorithm1 from "@/assets/rls-iron-algorithm-1.png.asset.json";
 import rlsIronAlgorithm2 from "@/assets/rls-iron-algorithm-2.png.asset.json";
 import lipidTargetGuide from "@/assets/lipid-target-guide.png.asset.json";
 import mallampatiScore from "@/assets/mallampati-score.png.asset.json";
+import dkaDiagnosticCriteria from "@/assets/dka-diagnostic-criteria.jpeg.asset.json";
+import dkaHhsManagementAlgorithm from "@/assets/dka-hhs-management-algorithm.jpg.asset.json";
 
 // Images bundled from src/assets rather than hosted on the CDN. Note that
 // diabetes-treatment-algorithm-v2.jpg.asset.json is NOT used here: its url points
@@ -71,7 +73,8 @@ interface ImageEntry {
 const IMAGE_CATALOG: ImageEntry[] = [
   // ─── Diabetes ───
   { id: "semaglutide-vs-tirzepatide", src: "/images/semaglutide-vs-tirzepatide.jpg", label: "Semaglutide vs Tirzepatide", category: "Diabetes", description: "Head-to-head comparison — metabolic vs cardiorenal outcomes", sourcePages: [{ label: "Diabetes Treatment", path: "/diabetes/treatment" }, { label: "GLP-1 Administration", path: "/db/glp1-administration" }] },
-  { id: "dka-algorithm", src: "/dka-algorithm.jpg", label: "DKA Algorithm", category: "Diabetes", description: "Diabetic Ketoacidosis management algorithm", sourcePages: [{ label: "Hyperglycemic Emergency", path: "/hyperglycemic-emergency" }, { label: "Diabetes Treatment", path: "/diabetes/treatment" }] },
+  { id: "dka-criteria", src: dkaDiagnosticCriteria.url, label: "DKA Diagnostic Criteria (ADA/EASD)", category: "Diabetes", description: "New DKA criteria — D: diabetes/hyperglycaemia (glucose ≥11.1 mmol/L or 200 mg/dL, or prior diabetes), K: ketosis (β-hydroxybutyrate ≥3.0 mmol/L or urine ketone strip 2+ or greater), A: metabolic acidosis (pH <7.3 and/or bicarbonate <18 mmol/L)", sourcePages: [{ label: "Hyperglycemic Emergency", path: "/hyperglycemic-emergency" }, { label: "Diabetes Treatment", path: "/diabetes/treatment" }] },
+  { id: "dka-algorithm", src: dkaHhsManagementAlgorithm.url, label: "DKA & HHS Management Algorithm", category: "Diabetes", description: "ADA/EASD management protocol for DKA and HHS — IV fluids, insulin and potassium run in parallel, with resolution definitions, glucose unit conversions, and bicarbonate/phosphate cautions", sourcePages: [{ label: "Hyperglycemic Emergency", path: "/hyperglycemic-emergency" }, { label: "Diabetes Treatment", path: "/diabetes/treatment" }] },
   { id: "hhs-algorithm", src: "/hhs-algorithm.jpg", label: "HHS Algorithm", category: "Diabetes", description: "Hyperosmolar Hyperglycemic State management algorithm", sourcePages: [{ label: "Hyperglycemic Emergency", path: "/hyperglycemic-emergency" }, { label: "Diabetes Treatment", path: "/diabetes/treatment" }] },
   { id: "mixed-dka-hhs", src: "/mixed-dka-hhs-algorithm.jpg", label: "Mixed DKA/HHS Algorithm", category: "Diabetes", description: "Mixed DKA and HHS management algorithm", sourcePages: [{ label: "Hyperglycemic Emergency", path: "/hyperglycemic-emergency" }, { label: "Diabetes Treatment", path: "/diabetes/treatment" }], aliases: ["mixed-dka-hhs-algorithm"] },
   { id: "insulins", src: "/images/Insulins.jpg", label: "Insulin Types", category: "Diabetes", description: "Types of insulin preparations", sourcePages: [{ label: "Insulin Guide", path: "/diabetes/insulin-guide" }] },

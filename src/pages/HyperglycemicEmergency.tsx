@@ -757,16 +757,20 @@ export default function HyperglycemicEmergency() {
           </CollapsibleTrigger>
           <CollapsibleContent>
             <CardContent className="pt-0">
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold text-foreground">DKA Algorithm</p>
-                  <ImageLink imageId="dka-algorithm" label="View DKA Algorithm →" />
+                  <p className="text-xs font-semibold text-foreground">DKA Diagnostic Criteria</p>
+                  <ImageLink imageId="dka-criteria" label="View DKA Criteria →" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold text-foreground">DKA &amp; HHS Management Algorithm</p>
+                  <ImageLink imageId="dka-algorithm" label="View DKA/HHS Algorithm →" />
                 </div>
                 <div className="space-y-1">
                   <p className="text-xs font-semibold text-foreground">HHS Algorithm</p>
                   <ImageLink imageId="hhs-algorithm" label="View HHS Algorithm →" />
                 </div>
-                <div className="space-y-1 sm:col-span-2 lg:col-span-1">
+                <div className="space-y-1">
                   <p className="text-xs font-semibold text-foreground">Mixed DKA + HHS Algorithm</p>
                   <ImageLink imageId="mixed-dka-hhs-algorithm" label="View Mixed DKA/HHS Algorithm →" />
                 </div>

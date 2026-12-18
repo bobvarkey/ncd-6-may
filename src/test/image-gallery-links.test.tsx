@@ -3,6 +3,8 @@ import { render } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
 import ImageGallery from "@/pages/ImageGallery";
+import dkaDiagnosticCriteria from "@/assets/dka-diagnostic-criteria.jpeg.asset.json";
+import dkaHhsManagementAlgorithm from "@/assets/dka-hhs-management-algorithm.jpg.asset.json";
 
 // Every "View ..." link in the app used to be `/images?search=<display label>`,
 // which the gallery's label/category/description filter matched for only 1 of 62
@@ -27,9 +29,16 @@ const renderAt = (entry: string) => {
 describe("ImageGallery deep links", () => {
   it("resolves an exact imageId to exactly one image", () => {
     const { text, images } = renderAt("/images?image=dka-algorithm");
-    expect(images).toEqual(["/dka-algorithm.jpg"]);
+    expect(images).toEqual([dkaHhsManagementAlgorithm.url]);
     expect(text).toContain("Showing:");
-    expect(text).toContain("DKA Algorithm");
+    expect(text).toContain("DKA & HHS Management Algorithm");
+  });
+
+  it("resolves the DKA diagnostic criteria image to the ADA/EASD card", () => {
+    const { text, images } = renderAt("/images?image=dka-criteria");
+    expect(images).toEqual([dkaDiagnosticCriteria.url]);
+    expect(text).toContain("DKA Diagnostic Criteria");
+    expect(text).toContain("β-hydroxybutyrate ≥3.0 mmol/L");
   });
 
   it("resolves an alias id to the entry it drifted from", () => {
