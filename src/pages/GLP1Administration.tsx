@@ -1,6 +1,7 @@
 import { FrequencyBadge } from "@/components/FrequencyBadge";
 import { useEffect, useState } from "react";
 import { Glp1DailyChecklist } from "@/components/Glp1DailyChecklist";
+import { Glp1MuscleNutrition } from "@/components/Glp1MuscleNutrition";
 import { GLP1_DAILY_CHECKLIST_ID } from "@/data/glp1-daily-checklist";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";;
@@ -221,6 +222,9 @@ const GLP1Administration = () => {
       </Card>
 
       <Glp1DailyChecklist />
+
+      {/* GLP-1 muscle and nutrition recommendations */}
+      <Glp1MuscleNutrition />
 
       {/* Quick Overview */}
       <Card className="p-6 bg-card border-2 border-primary/30">
