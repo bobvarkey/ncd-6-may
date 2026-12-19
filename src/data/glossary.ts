@@ -1,6 +1,7 @@
 // Central glossary for clinical acronyms used across the app.
 // Keep entries short — the Acronym component shows the definition
 // on hover; long-form info belongs on the relevant page.
+import { METANEPHRINE_SAMPLING_CLAUSE } from "@/lib/secondary-htn-sampling";
 export interface GlossaryEntry {
   term: string;
   full: string;
@@ -22,14 +23,14 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   "Fractionated metanephrines": {
     term: "Fractionated metanephrines",
     full: "Plasma free metanephrine + normetanephrine",
-    description: "PPGL screening test. Draw after 20 minutes of supine rest.",
+    description: `PPGL screening test: ${METANEPHRINE_SAMPLING_CLAUSE}.`,
     synonyms: ["Plasma free metanephrines", "Urinary fractionated metanephrines"],
   },
   PPGL: {
     term: "PPGL",
     full: "Pheochromocytoma and paraganglioma",
     description:
-      "Umbrella term covering pheochromocytomas (PCC) and paragangliomas (PGL). Screen with fractionated metanephrines drawn after 20 minutes of supine rest.",
+      `Umbrella term covering pheochromocytomas (PCC) and paragangliomas (PGL). Screen with fractionated metanephrines: ${METANEPHRINE_SAMPLING_CLAUSE}.`,
     synonyms: ["Pheochromocytoma / paraganglioma", "PCC", "PGL"],
   },
   PCC: {

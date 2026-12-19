@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import ZoomableImage from "@/components/ZoomableImage";
+import SecondaryHtnSamplePreparation from "@/components/hypertension/SecondaryHtnSamplePreparation";
 import {
   PRIMARY_ALDOSTERONISM_REFERENCE_ALT,
   PRIMARY_ALDOSTERONISM_REFERENCE_CAPTION,
@@ -50,6 +51,7 @@ export default function PrimaryAldosteronismReference() {
         className="block h-auto w-full max-w-full bg-white object-contain"
         wrapperClassName="mx-auto w-full min-w-0"
       />
+      <SecondaryHtnSamplePreparation />
     </section>
   );
 }
