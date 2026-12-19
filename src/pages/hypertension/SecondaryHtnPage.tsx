@@ -1,5 +1,5 @@
 import { Scan } from "lucide-react";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,8 @@ import ImageLink from "@/components/ImageLink";
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
 import { METANEPHRINE_SAMPLING_CLAUSE, METANEPHRINE_SAMPLING_NOTE } from "@/lib/secondary-htn-sampling";
 import PpglDiagnosticAlgorithm from "@/components/hypertension/PpglDiagnosticAlgorithm";
+import PrimaryAldosteronismReference from "@/components/hypertension/PrimaryAldosteronismReference";
+import { useShowPrimaryAldosteronismReference } from "@/components/hypertension/primaryAldosteronismReference";
 import { PPGL_LABEL } from "@/lib/ppgl";
 
 // ── Reninoma Clinical Probability Evaluator ──
@@ -241,6 +243,7 @@ export default function SecondaryHtnPage() {
   const navigate = useNavigate();
   const [completed, setCompleted] = useState<Set<string>>(new Set());
   const [activeTab, setActiveTab] = useState("evaluation");
+  useShowPrimaryAldosteronismReference(setActiveTab);
 
   const toggle = (id: string) => {
     const next = new Set(completed);
@@ -293,8 +296,8 @@ export default function SecondaryHtnPage() {
             {evaluationItems.map((item) => {
               const done = completed.has(item.id);
               return (
+                <Fragment key={item.id}>
                 <div
-                  key={item.id}
                   className={`p-3 rounded-lg border transition-all ${done ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-border hover:border-primary/30'}`}
                 >
                   <label className="flex items-start gap-3 cursor-pointer">
@@ -319,6 +322,8 @@ export default function SecondaryHtnPage() {
                     </div>
                   </label>
                 </div>
+                {item.id === "primary-aldosteronism" ? <PrimaryAldosteronismReference /> : null}
+                </Fragment>
               );
             })}
 
