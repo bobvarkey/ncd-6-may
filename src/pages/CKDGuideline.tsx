@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { loadPatient, PatientData } from "@/lib/patient-data";
 import { ChevronDown, ChevronUp, AlertTriangle, Check, ArrowDown, Heart, Shield, Pill, Activity, Info , Copy, Download} from "lucide-react";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import KDIGOStagingCalculator from "@/calculators/renal/KDIGOStagingCalculator";
 
 type CKDStage = "none" | "micro" | "macro" | "t2d-ckd" | "cvd" | "advanced";
@@ -130,6 +131,11 @@ const CKDGuideline = () => {
         <h1 className="text-xl font-heading font-bold">NICE CKD Guideline</h1>
         <p className="text-sm text-muted-foreground">Chronic Kidney Disease management in adults with Type 2 Diabetes — NICE 2026</p>
       </div>
+
+      <SectionImageLinks
+        heading="CKD charts"
+        images={["nice-ckd-algorithm", "kdigo-staging-reference"]}
+      />
 
       {/* eGFR + UACR Calculator at top */}
       <KDIGOStagingCalculator />

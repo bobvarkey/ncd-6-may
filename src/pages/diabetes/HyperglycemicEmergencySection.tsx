@@ -8,6 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { AlertTriangle, Activity, Syringe, Droplets, FlaskConical, HeartPulse, Copy, Printer, Download, ChevronDown, Image } from "lucide-react";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import { downloadTextFile } from "@/lib/clinical-utils";
 import { toast } from "sonner";
 
@@ -472,6 +473,10 @@ export default function HyperglycemicEmergencySection() {
 
   return (
     <div className="space-y-4 max-w-6xl">
+      <SectionImageLinks
+        heading="DKA / HHS charts"
+        images={["dka-criteria", "dka-algorithm", "hhs-algorithm", "mixed-dka-hhs"]}
+      />
       <div className="grid gap-4 md:grid-cols-2">
         {/* ─── Labs column ─── */}
         <div className="space-y-4">

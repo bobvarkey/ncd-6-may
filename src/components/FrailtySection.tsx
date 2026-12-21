@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Activity, Footprints } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ClinicalFrailtyScale } from "@/components/ClinicalFrailtyScale";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import {
   CHRONIC_PHYSICAL_INACTIVITY_ID,
   ChronicPhysicalInactivityReference,
@@ -53,7 +54,11 @@ export function FrailtySection() {
         </TabsTrigger>
       </TabsList>
 
-      <TabsContent value={FRAILTY_SCALES_SUBTAB} className="mt-6">
+      <TabsContent value={FRAILTY_SCALES_SUBTAB} className="mt-6 space-y-4">
+        <SectionImageLinks
+          heading="Frailty charts"
+          images={["frailty-cfs-scale", "frailty-scale-chart", "frailty-questionnaire"]}
+        />
         <ClinicalFrailtyScale />
       </TabsContent>
 

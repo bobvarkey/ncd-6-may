@@ -8,6 +8,7 @@ import { Calculator, RotateCcw, ArrowLeftRight, AlertTriangle, Info, Copy, Downl
 import { copyToClipboard, downloadTextFile, parseClinicalValue, roundClinical } from "@/lib/clinical-utils";
 import { BsaAdjustmentFields } from "@/components/calculator/BsaAdjustmentFields";
 import { usePageReset } from "@/components/ResultExport";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import {
   adjustEgfrForBsa,
   calculateMostellerBsa,
@@ -247,6 +248,7 @@ export default function KDIGOStagingCalculator() {
 
   return (
     <div className="space-y-4">
+      <SectionImageLinks heading="KDIGO chart" images={["kdigo-staging-reference"]} />
       <div className="pb-3">
         <div className="flex items-center justify-between">
           <p className="text-xs text-muted-foreground">
