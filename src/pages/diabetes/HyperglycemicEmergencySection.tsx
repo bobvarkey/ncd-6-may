@@ -8,6 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { AlertTriangle, Activity, Syringe, Droplets, FlaskConical, HeartPulse, Copy, Printer, Download, ChevronDown, Image } from "lucide-react";
 import ImageLink from "@/components/ImageLink";
+import DkaClinicalReferenceCharts from "@/components/diabetes/DkaClinicalReferenceCharts";
 import { downloadTextFile } from "@/lib/clinical-utils";
 import { toast } from "sonner";
 
@@ -758,6 +759,8 @@ export default function HyperglycemicEmergencySection() {
           </CollapsibleContent>
         </Card>
       </Collapsible>
+
+      <DkaClinicalReferenceCharts />
 
       {/* ─── Diagnostic Criteria + Management Pathway ─── */}
       <Card>
