@@ -10,6 +10,7 @@ import { AlertTriangle, Activity, Syringe, Droplets, FlaskConical, HeartPulse, C
 import { downloadTextFile } from "@/lib/clinical-utils";
 import { toast } from "sonner";
 import ImageLink from "@/components/ImageLink";
+import DkaClinicalReferenceCharts from "@/components/diabetes/DkaClinicalReferenceCharts";
 
 // ─── DKA severity classification ───
 type DKASeverity = "mild" | "moderate" | "severe" | null;
@@ -779,6 +780,8 @@ export default function HyperglycemicEmergency() {
           </CollapsibleContent>
         </Card>
       </Collapsible>
+
+      <DkaClinicalReferenceCharts />
 
       {/* ─── Diagnostic Criteria + Management Pathway ─── */}
       <Card>
