@@ -1,5 +1,6 @@
 import { FrequencyBadge } from "@/components/FrequencyBadge";
 import React, { useState } from "react";
+import { useShowDkaClinicalReferenceCharts } from "@/components/diabetes/dkaClinicalReferenceCharts";
 import { AbbrText } from "@/components/AbbreviationHover";
 import { Link } from "react-router-dom";
 import { Pill, Syringe, ChevronRight, ChevronDown, CheckCircle2, AlertTriangle, Heart, Activity, Scale, Brain, ArrowDown, FileText, BookOpen, Shield, Users, Stethoscope, Info, Footprints, Search, ClipboardList, RotateCcw, XCircle, AlertCircle, Clock, ExternalLink, Image as ImageIcon } from "lucide-react";
@@ -1462,6 +1463,7 @@ function GeriatricSyndromes() {
 // ─── Main Component ────────────────────────────────────────────────────────
 export default function DiabetesTreatment() {
   const [activeTab, setActiveTab] = useState<"algorithm" | "glp1" | "drugs" | "insulin" | "icodec" | "checklist" | "emergency" | "ckd">("algorithm");
+  useShowDkaClinicalReferenceCharts(setActiveTab);
 
   return (
     <div className="space-y-4">

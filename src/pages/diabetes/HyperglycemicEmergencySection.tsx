@@ -9,6 +9,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { AlertTriangle, Activity, Syringe, Droplets, FlaskConical, HeartPulse, Copy, Printer, Download, ChevronDown, Image } from "lucide-react";
 import ImageLink from "@/components/ImageLink";
 import SectionImageLinks from "@/components/SectionImageLinks";
+import DkaClinicalReferenceCharts from "@/components/diabetes/DkaClinicalReferenceCharts";
 import { downloadTextFile } from "@/lib/clinical-utils";
 import { toast } from "sonner";
 
@@ -475,7 +476,15 @@ export default function HyperglycemicEmergencySection() {
     <div className="space-y-4 max-w-6xl">
       <SectionImageLinks
         heading="DKA / HHS charts"
-        images={["dka-criteria", "dka-algorithm", "hhs-algorithm", "mixed-dka-hhs"]}
+        images={[
+          "dka-criteria",
+          "dka-algorithm",
+          "hhs-algorithm",
+          "mixed-dka-hhs",
+          { imageId: "dka-clinical-essentials", anchor: "dka-clinical-essentials" },
+          { imageId: "dka-diagnosing-glucose-under-250", anchor: "dka-diagnosing-glucose-under-250" },
+          { imageId: "dka-resolution-check-blood-ketones", anchor: "dka-resolution-check-blood-ketones" },
+        ]}
       />
       <div className="grid gap-4 md:grid-cols-2">
         {/* ─── Labs column ─── */}
@@ -763,6 +772,8 @@ export default function HyperglycemicEmergencySection() {
           </CollapsibleContent>
         </Card>
       </Collapsible>
+
+      <DkaClinicalReferenceCharts />
 
       {/* ─── Diagnostic Criteria + Management Pathway ─── */}
       <Card>

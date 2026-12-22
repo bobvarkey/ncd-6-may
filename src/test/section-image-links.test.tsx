@@ -12,7 +12,15 @@ import HypertensionMedicationGuide from "@/pages/hypertension/HypertensionMedica
 import InsulinGuide from "@/pages/diabetes/InsulinGuide";
 import Fatigue from "@/pages/Fatigue";
 import Anemia from "@/pages/Anemia";
+import HyperglycemicEmergency from "@/pages/HyperglycemicEmergency";
+import HyperglycemicEmergencySection from "@/pages/diabetes/HyperglycemicEmergencySection";
 import dkaHhsManagementAlgorithm from "@/assets/dka-hhs-management-algorithm.jpg.asset.json";
+import {
+  DKA_CLINICAL_ESSENTIALS_ID,
+  DKA_CLINICAL_ESSENTIALS_SRC,
+  DKA_DIAGNOSING_GLUCOSE_UNDER_250_ID,
+  DKA_RESOLUTION_CHECK_BLOOD_KETONES_ID,
+} from "@/components/diabetes/dkaClinicalReferenceCharts";
 
 describe("gallery image mapping", () => {
   it("maps every catalog image and resolves every mapped id", () => {
@@ -113,6 +121,40 @@ describe("clinical sections expose image hyperlinks", () => {
     );
   });
 
+  it("links the three DKA reference charts to their inline anchors", () => {
+    render(
+      <MemoryRouter>
+        <HyperglycemicEmergency />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("link", { name: /DKA: The Clinical Essentials/i })).toHaveAttribute(
+      "href",
+      `#${DKA_CLINICAL_ESSENTIALS_ID}`,
+    );
+    expect(screen.getByRole("link", { name: /Diagnosing DKA/i })).toHaveAttribute(
+      "href",
+      `#${DKA_DIAGNOSING_GLUCOSE_UNDER_250_ID}`,
+    );
+    expect(screen.getByRole("link", { name: /Check Blood Ketones/i })).toHaveAttribute(
+      "href",
+      `#${DKA_RESOLUTION_CHECK_BLOOD_KETONES_ID}`,
+    );
+    expect(document.getElementById(DKA_CLINICAL_ESSENTIALS_ID)).not.toBeNull();
+  });
+
+  it("links the same three DKA charts on the diabetes DKA/HHS guide", () => {
+    render(
+      <MemoryRouter>
+        <HyperglycemicEmergencySection />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("link", { name: /DKA: The Clinical Essentials/i })).toHaveAttribute(
+      "href",
+      `#${DKA_CLINICAL_ESSENTIALS_ID}`,
+    );
+    expect(document.getElementById(DKA_RESOLUTION_CHECK_BLOOD_KETONES_ID)).not.toBeNull();
+  });
+
   it("renders anemia evaluator chart links", () => {
     render(
       <MemoryRouter>
@@ -144,6 +186,22 @@ describe("ImageGallery deep links open the exact image", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: /Close image viewer/i }));
     expect(screen.getByText("Showing:")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Back to section/i })).toBeInTheDocument();
+  });
+
+  it("opens a deep-linked DKA clinical reference chart", async () => {
+    render(
+      <HelmetProvider>
+        <MemoryRouter initialEntries={[`/images?image=${DKA_CLINICAL_ESSENTIALS_ID}`]}>
+          <ImageGallery />
+        </MemoryRouter>
+      </HelmetProvider>,
+    );
+
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByRole("img", { name: "DKA: The Clinical Essentials" })).toHaveAttribute(
+      "src",
+      DKA_CLINICAL_ESSENTIALS_SRC,
+    );
   });
 
   it("opens the zoomable viewer for a hash deep link", async () => {

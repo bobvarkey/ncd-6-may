@@ -11,6 +11,7 @@ import { downloadTextFile } from "@/lib/clinical-utils";
 import { toast } from "sonner";
 import ImageLink from "@/components/ImageLink";
 import SectionImageLinks from "@/components/SectionImageLinks";
+import DkaClinicalReferenceCharts from "@/components/diabetes/DkaClinicalReferenceCharts";
 
 // ─── DKA severity classification ───
 type DKASeverity = "mild" | "moderate" | "severe" | null;
@@ -496,7 +497,15 @@ export default function HyperglycemicEmergency() {
 
       <SectionImageLinks
         heading="DKA / HHS charts"
-        images={["dka-criteria", "dka-algorithm", "hhs-algorithm", "mixed-dka-hhs"]}
+        images={[
+          "dka-criteria",
+          "dka-algorithm",
+          "hhs-algorithm",
+          "mixed-dka-hhs",
+          { imageId: "dka-clinical-essentials", anchor: "dka-clinical-essentials" },
+          { imageId: "dka-diagnosing-glucose-under-250", anchor: "dka-diagnosing-glucose-under-250" },
+          { imageId: "dka-resolution-check-blood-ketones", anchor: "dka-resolution-check-blood-ketones" },
+        ]}
       />
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -785,6 +794,8 @@ export default function HyperglycemicEmergency() {
           </CollapsibleContent>
         </Card>
       </Collapsible>
+
+      <DkaClinicalReferenceCharts />
 
       {/* ─── Diagnostic Criteria + Management Pathway ─── */}
       <Card>

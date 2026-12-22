@@ -3,9 +3,10 @@
  * hyperlinks. Keep entries in this file (not in ImageGallery.tsx) so deep-link
  * lookup does not pull the gallery page into every clinical route.
  *
- * Open PR #41 adds three DKA charts after `mixed-dka-hhs`; add those entries
- * here in the same position rather than reordering the existing list.
+ * Keep new gallery entries in catalog order. The three DKA clinical reference
+ * charts sit after `mixed-dka-hhs`.
  */
+
 
 import haalandMnemonic from "@/assets/haaland-mnemonic.png.asset.json";
 import {
@@ -13,6 +14,11 @@ import {
   PRIMARY_ALDOSTERONISM_REFERENCE_SRC,
 } from "@/components/hypertension/primaryAldosteronismReference";
 import subclinicalAtherosclerosis from "@/assets/subclinical-atherosclerosis.png.asset.json";
+import {
+  DKA_CLINICAL_REFERENCE_CHARTS,
+  DKA_CLINICAL_REFERENCE_CHARTS_PATH,
+  DKA_CLINICAL_REFERENCE_CHARTS_TREATMENT_PATH,
+} from "@/components/diabetes/dkaClinicalReferenceCharts";
 
 import kdigoAkiAkd from "@/assets/kdigo-2026-aki-akd-guideline.png.asset.json";
 import antibioticsSpectrum from "@/assets/antibiotics-spectrum.jpeg.asset.json";
@@ -81,6 +87,17 @@ export const IMAGE_CATALOG: ImageEntry[] = [
   { id: "dka-algorithm", src: dkaHhsManagementAlgorithm.url, label: "DKA & HHS Management Algorithm", category: "Diabetes", description: "ADA/EASD management protocol for DKA and HHS — IV fluids, insulin and potassium run in parallel, with resolution definitions, glucose unit conversions, and bicarbonate/phosphate cautions", sourcePages: [{ label: "Hyperglycemic Emergency", path: "/hyperglycemic-emergency" }, { label: "Diabetes Treatment", path: "/diabetes/treatment" }] },
   { id: "hhs-algorithm", src: "/hhs-algorithm.jpg", label: "HHS Algorithm", category: "Diabetes", description: "Hyperosmolar Hyperglycemic State management algorithm", sourcePages: [{ label: "Hyperglycemic Emergency", path: "/hyperglycemic-emergency" }, { label: "Diabetes Treatment", path: "/diabetes/treatment" }] },
   { id: "mixed-dka-hhs", src: "/mixed-dka-hhs-algorithm.jpg", label: "Mixed DKA/HHS Algorithm", category: "Diabetes", description: "Mixed DKA and HHS management algorithm", sourcePages: [{ label: "Hyperglycemic Emergency", path: "/hyperglycemic-emergency" }, { label: "Diabetes Treatment", path: "/diabetes/treatment" }], aliases: ["mixed-dka-hhs-algorithm"] },
+  ...DKA_CLINICAL_REFERENCE_CHARTS.map((chart) => ({
+    id: chart.id,
+    src: chart.src,
+    label: chart.galleryLabel,
+    category: "Diabetes",
+    description: chart.galleryDescription,
+    sourcePages: [
+      { label: "Hyperglycemic Emergency", path: `${DKA_CLINICAL_REFERENCE_CHARTS_PATH}#${chart.id}` },
+      { label: "Diabetes Treatment", path: `${DKA_CLINICAL_REFERENCE_CHARTS_TREATMENT_PATH}#${chart.id}` },
+    ],
+  })),
   { id: "insulins", src: "/images/Insulins.jpg", label: "Insulin Types", category: "Diabetes", description: "Types of insulin preparations", sourcePages: [{ label: "Insulin Guide", path: "/diabetes/insulin-guide" }] },
   { id: "insulin-types-graph", src: "/images/insulin-types-graph.png", label: "Insulin Types Graph", category: "Diabetes", description: "Insulin action profiles graph", sourcePages: [{ label: "Insulin Guide", path: "/diabetes/insulin-guide" }] },
   { id: "geriatric-syndromes", src: "/geriatric-syndromes.jpg", label: "Geriatric Syndromes", category: "Diabetes", description: "Geriatric syndromes in diabetes management", sourcePages: [{ label: "Diabetes Treatment", path: "/diabetes/treatment" }] },

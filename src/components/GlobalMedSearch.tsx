@@ -21,6 +21,7 @@ import {
   HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH,
 } from "@/pages/hyponatremiaFigures";
 import { PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH } from "@/components/hypertension/primaryAldosteronismReference";
+import { DKA_CLINICAL_REFERENCE_CHART_SEARCH } from "@/components/diabetes/dkaClinicalReferenceCharts";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 // Normalize HTN meds into the same shape used by the search (drug/drugClass/normalDose).
@@ -102,6 +103,7 @@ const CLINICAL_TOPICS = [
   { id: "type1-treatment-algorithm", label: "Type 1 Treatment Algorithm", path: "/type1-treatment-algorithm", keywords: ["type 1 algorithm", "t1dm algorithm", "insulin algorithm"] },
   { id: "type2-treatment-algorithm", label: "Type 2 Treatment Algorithm", path: "/type2-treatment-algorithm", keywords: ["type 2 algorithm", "t2dm algorithm", "treatment algorithm"] },
   { id: "hyperglycemic-emergency", label: "Hyperglycemic Emergency", path: "/hyperglycemic-emergency", keywords: ["hyperglycemic emergency", "dka", "hhs", "hyperglycemia"] },
+  ...DKA_CLINICAL_REFERENCE_CHART_SEARCH.map((entry) => ({ id: entry.id, label: entry.label, path: entry.path, keywords: [...entry.keywords] })),
 
   // ── Diabetes Calculators ──
   { id: "insulin-titration", label: "Insulin Titration Calculator", path: "/insulin-titration", keywords: ["insulin titration", "insulin dosing", "basal insulin"] },
