@@ -13,6 +13,7 @@ import { downloadTextFile } from "@/lib/clinical-utils";
 import { toast } from "sonner";
 import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import ZoomableImage from "@/components/ZoomableImage";
+import VaccinesBeforeBiologicReference from "@/components/vaccines/VaccinesBeforeBiologicReference";
 import vaccinesLiveVsInactivatedAsset from "@/assets/vaccines-live-vs-inactivated.png.asset.json";
 
 // ══════════════════════════════════════════════
@@ -1079,6 +1080,8 @@ export default function AdultVaccinations() {
           />
         </CardContent>
       </Card>
+
+      <VaccinesBeforeBiologicReference />
 
       {/* Action Buttons */}
       <div className="flex justify-end gap-2">

@@ -8,6 +8,13 @@ import {
   DKA_CLINICAL_REFERENCE_CHARTS_PATH,
   DKA_CLINICAL_REFERENCE_CHARTS_TREATMENT_PATH,
 } from "@/components/diabetes/dkaClinicalReferenceCharts";
+import {
+  VACCINES_BEFORE_BIOLOGIC_GALLERY_DESCRIPTION,
+  VACCINES_BEFORE_BIOLOGIC_GALLERY_LABEL,
+  VACCINES_BEFORE_BIOLOGIC_ID,
+  VACCINES_BEFORE_BIOLOGIC_PATH,
+  VACCINES_BEFORE_BIOLOGIC_SRC,
+} from "@/components/vaccines/vaccinesBeforeBiologicReference";
 import subclinicalAtherosclerosis from "@/assets/subclinical-atherosclerosis.png.asset.json";
 
 import kdigoAkiAkd from "@/assets/kdigo-2026-aki-akd-guideline.png.asset.json";
@@ -182,6 +189,7 @@ const IMAGE_CATALOG: ImageEntry[] = [
   { id: "food-poisoning-poster-2", src: foodPoisoningPoster2Img, label: "Food Poisoning Reference Poster", category: "Infections", description: "Additional food poisoning reference poster", sourcePages: [{ label: "Food Poisoning", path: "/food-poisoning" }] },
   { id: "food-poisoning-algorithm", src: foodPoisoningAlgorithmImg, label: "Food Poisoning Algorithm", category: "Infections", description: "Approach to suspected food poisoning — assessment and management algorithm", sourcePages: [{ label: "Food Poisoning", path: "/food-poisoning" }] },
   { id: "vaccines-live-vs-inactivated", src: vaccinesLiveVsInactivated.url, label: "Live vs Inactivated Vaccines", category: "Infections", description: "Live attenuated versus inactivated vaccines — and when each is contraindicated", sourcePages: [{ label: "Adult Vaccinations", path: "/adult-vaccinations" }] },
+  { id: VACCINES_BEFORE_BIOLOGIC_ID, src: VACCINES_BEFORE_BIOLOGIC_SRC, label: VACCINES_BEFORE_BIOLOGIC_GALLERY_LABEL, category: "Infections", description: VACCINES_BEFORE_BIOLOGIC_GALLERY_DESCRIPTION, sourcePages: [{ label: "Adult Vaccinations", path: `${VACCINES_BEFORE_BIOLOGIC_PATH}#${VACCINES_BEFORE_BIOLOGIC_ID}` }] },
 
   // ─── Renal / AKI ───
   { id: "kdigo-2026-aki-akd-guideline", src: kdigoAkiAkd.url, label: "KDIGO 2026 AKI & AKD Guideline", category: "Renal / AKI", description: "Definitions and diagnostic criteria for acute kidney injury and acute kidney disease", sourcePages: [{ label: "AKI / AKD Mini App", path: "/aki-akd" }] },
