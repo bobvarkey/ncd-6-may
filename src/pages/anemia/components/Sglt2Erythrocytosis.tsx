@@ -27,19 +27,26 @@ function Pearl({ children }: { children: React.ReactNode }) {
  */
 export default function Sglt2Erythrocytosis() {
   useEffect(() => {
-    let timer = 0;
+    const timers: number[] = [];
     const scroll = () => {
-      window.clearTimeout(timer);
+      for (const timer of timers) window.clearTimeout(timer);
+      timers.length = 0;
       if (!isSglt2ErythrocytosisHash(window.location.hash)) return;
-      timer = window.setTimeout(() => {
+      const run = () => {
         document.getElementById(SGLT2_ERYTHROCYTOSIS_ID)?.scrollIntoView?.({ block: "start" });
-      }, 50);
+      };
+      // Retry while lazy images above this chart finish loading and change page height.
+      for (const delay of [50, 200, 500, 1000, 1800]) {
+        timers.push(window.setTimeout(run, delay));
+      }
     };
     scroll();
     window.addEventListener("hashchange", scroll);
+    window.addEventListener("load", scroll);
     return () => {
-      window.clearTimeout(timer);
+      for (const timer of timers) window.clearTimeout(timer);
       window.removeEventListener("hashchange", scroll);
+      window.removeEventListener("load", scroll);
     };
   }, []);
 
@@ -47,7 +54,7 @@ export default function Sglt2Erythrocytosis() {
     <section
       id={SGLT2_ERYTHROCYTOSIS_ID}
       aria-labelledby={`${SGLT2_ERYTHROCYTOSIS_ID}-heading`}
-      className="scroll-mt-28 min-w-0 space-y-3 rounded-2xl border border-border bg-card p-3 shadow-sm sm:p-4"
+      className="scroll-mt-32 min-w-0 space-y-3 rounded-2xl border border-border bg-card p-3 shadow-sm sm:p-4"
     >
       <h2
         id={`${SGLT2_ERYTHROCYTOSIS_ID}-heading`}

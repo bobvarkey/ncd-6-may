@@ -39,7 +39,7 @@ describe("SGLT2 inhibitor erythrocytosis", () => {
 
     const section = document.getElementById(SGLT2_ERYTHROCYTOSIS_ID);
     expect(section).not.toBeNull();
-    expect(section).toHaveClass("scroll-mt-28");
+    expect(section).toHaveClass("scroll-mt-32");
     expect(section).toHaveClass("min-w-0");
 
     const heading = within(section as HTMLElement).getByRole("heading", {
