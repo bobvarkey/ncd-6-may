@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import type { CBCValues, Sex, EvaluationResult } from './anemia/types';
 import { evaluate } from './anemia/utils/anemia';
 import CBCForm from './anemia/components/CBCForm';
@@ -15,6 +15,7 @@ import BleedingClottingEvaluator from './anemia/components/BleedingClottingEvalu
 import ESRInterpretation from './anemia/components/ESRInterpretation';
 import Anticoagulants from './anemia/components/Anticoagulants';
 import Erythrocytosis from './anemia/components/Erythrocytosis';
+import { isSglt2ErythrocytosisHash } from './anemia/components/sglt2Erythrocytosis';
 import { Microscope, AlertTriangle } from 'lucide-react';
 import { headerTabClass, headerTabListClass } from '@/lib/header-tabs';
 import { ExportableTabPanel, usePageReset } from "@/components/ResultExport";
@@ -36,9 +37,12 @@ const BLOOD_TABS: { tab: Tab; label: string }[] = [
 
 export default function Anemia() {
   const [searchParams] = useSearchParams();
+  const location = useLocation();
   const tabParam = searchParams.get('tab');
   const validTabs: Tab[] = ['anemia', 'thrombocytopenia', 'bleeding-clotting', 'iron', 'esr', 'anticoagulants', 'erythrocytosis'];
-  const activeTab: Tab = validTabs.includes(tabParam as Tab) ? (tabParam as Tab) : 'anemia';
+  const activeTab: Tab = isSglt2ErythrocytosisHash(location.hash)
+    ? 'erythrocytosis'
+    : validTabs.includes(tabParam as Tab) ? (tabParam as Tab) : 'anemia';
   const [cbc, setCbc] = useState<CBCValues>(() => {
     try { const s = localStorage.getItem('ncd_anemia_cbc'); return s ? JSON.parse(s) : EMPTY_CBC; } catch { return EMPTY_CBC; }
   });

@@ -8,6 +8,11 @@ import {
   DKA_CLINICAL_REFERENCE_CHARTS_PATH,
   DKA_CLINICAL_REFERENCE_CHARTS_TREATMENT_PATH,
 } from "@/components/diabetes/dkaClinicalReferenceCharts";
+import {
+  SGLT2_ERYTHROCYTOSIS_ID,
+  SGLT2_ERYTHROCYTOSIS_SEARCH,
+  SGLT2_ERYTHROCYTOSIS_SRC,
+} from "@/pages/anemia/components/sglt2Erythrocytosis";
 import subclinicalAtherosclerosis from "@/assets/subclinical-atherosclerosis.png.asset.json";
 
 import kdigoAkiAkd from "@/assets/kdigo-2026-aki-akd-guideline.png.asset.json";
@@ -279,6 +284,14 @@ const IMAGE_CATALOG: ImageEntry[] = [
       { label: "Vitamin D", path: "/vitamin-d" },
       { label: "Bone Health", path: "/bone-health" }
     ]
+  },
+  {
+    id: SGLT2_ERYTHROCYTOSIS_ID,
+    src: SGLT2_ERYTHROCYTOSIS_SRC,
+    label: "SGLT2 Inhibitors and Erythrocytosis",
+    category: "Anemia & Coagulation",
+    description: "SGLT2 inhibitor erythrocytosis — empagliflozin and dapagliflozin, EPO rise, marrow red-cell production, and hemoglobin change",
+    sourcePages: [{ label: "Erythrocytosis / PV", path: SGLT2_ERYTHROCYTOSIS_SEARCH.path }],
   },
 ];
 
