@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Bone, ChevronDown, ChevronUp, AlertTriangle, Info, Syringe, Stethoscope, ShieldAlert , Copy, Download} from "lucide-react";
+import FcmHypophosphatemiaReference from "@/pages/anemia/components/FcmHypophosphatemiaReference";
 
 type Severity = "none" | "mild" | "moderate" | "severe" | "life_threatening";
 
@@ -128,6 +129,8 @@ export default function FCMHypophosphatemia() {
         Check serum phosphate <strong className="text-foreground">1–2 weeks</strong> after FCM infusion in high-risk or symptomatic patients.
         Risk is formulation-specific — lower with ferric derisomaltose and iron sucrose.
       </p>
+
+      <FcmHypophosphatemiaReference />
 
       {/* Phosphate Input */}
       <div className="rounded-xl border border-border bg-card p-4">

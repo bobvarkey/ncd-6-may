@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { useState, useEffect, useCallback } from 'react';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import type { CBCValues, Sex, EvaluationResult } from './anemia/types';
 import { evaluate } from './anemia/utils/anemia';
 import CBCForm from './anemia/components/CBCForm';
@@ -19,6 +19,10 @@ import { Microscope, AlertTriangle } from 'lucide-react';
 import { headerTabClass, headerTabListClass } from '@/lib/header-tabs';
 import { ExportableTabPanel, usePageReset } from "@/components/ResultExport";
 import TestSuggestionAlgorithm from './anemia/components/TestSuggestionAlgorithm';
+import {
+  FCM_HYPOPHOSPHATEMIA_REFERENCE_ID,
+  useShowFcmHypophosphatemiaReference,
+} from './anemia/components/fcmHypophosphatemiaReference';
 
 const EMPTY_CBC: CBCValues = { hgb: '', rbc: '', mcv: '', mch: '', mchc: '', rdw: '', hct: '' };
 
@@ -35,10 +39,15 @@ const BLOOD_TABS: { tab: Tab; label: string }[] = [
 ];
 
 export default function Anemia() {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const tabParam = searchParams.get('tab');
   const validTabs: Tab[] = ['anemia', 'thrombocytopenia', 'bleeding-clotting', 'iron', 'esr', 'anticoagulants', 'erythrocytosis'];
   const activeTab: Tab = validTabs.includes(tabParam as Tab) ? (tabParam as Tab) : 'anemia';
+  const openFcmChartTab = useCallback(() => {
+    navigate(`/anemia#${FCM_HYPOPHOSPHATEMIA_REFERENCE_ID}`, { replace: true });
+  }, [navigate]);
+  useShowFcmHypophosphatemiaReference(activeTab, openFcmChartTab);
   const [cbc, setCbc] = useState<CBCValues>(() => {
     try { const s = localStorage.getItem('ncd_anemia_cbc'); return s ? JSON.parse(s) : EMPTY_CBC; } catch { return EMPTY_CBC; }
   });
