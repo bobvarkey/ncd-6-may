@@ -22,6 +22,7 @@ import {
 } from "@/pages/hyponatremiaFigures";
 import { PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH } from "@/components/hypertension/primaryAldosteronismReference";
 import { DKA_CLINICAL_REFERENCE_CHART_SEARCH } from "@/components/diabetes/dkaClinicalReferenceCharts";
+import { BLADDER_PHARMACOLOGY_REFERENCE_SEARCH } from "@/components/bladder/bladderPharmacologyReference";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 // Normalize HTN meds into the same shape used by the search (drug/drugClass/normalDose).
@@ -236,6 +237,9 @@ const CLINICAL_TOPICS = [
   { id: "hypermagnesemia", label: "Hypermagnesemia", path: "/hypermagnesemia", keywords: ["hypermagnesemia", "high magnesium", "magnesium"] },
   { id: "hypophosphatemia", label: "Hypophosphatemia", path: "/hypophosphatemia", keywords: ["hypophosphatemia", "low phosphate", "phosphate", "phosphorus"] },
   { id: "hyperphosphatemia", label: "Hyperphosphatemia", path: "/hyperphosphatemia", keywords: ["hyperphosphatemia", "high phosphate", "phosphate", "phosphorus"] },
+
+  // ── Bladder & Urology ──
+  { id: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.id, label: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.label, path: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.path, keywords: [...BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.keywords] },
 
   // ── Diet Plan ──
   { id: "diet-plan", label: "Diet Plan", path: "/diet-plan", keywords: ["diet plan", "meal plan", "nutrition", "dietary"] },

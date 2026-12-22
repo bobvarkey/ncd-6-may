@@ -15,6 +15,7 @@ import {
 } from "@/pages/hyponatremiaFigures";
 import { PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH } from "@/components/hypertension/primaryAldosteronismReference";
 import { DKA_CLINICAL_REFERENCE_CHART_SEARCH } from "@/components/diabetes/dkaClinicalReferenceCharts";
+import { BLADDER_PHARMACOLOGY_REFERENCE_SEARCH } from "@/components/bladder/bladderPharmacologyReference";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 interface SearchItem {
@@ -76,6 +77,7 @@ export const SEARCH_ITEMS: SearchItem[] = [
   // Pages
   { id: "home", label: "Homepage", category: "page", path: "/home" },
   { id: "about", label: "About / Help", category: "page", path: "/about" },
+  { id: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.id, label: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.label, category: "page", path: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.path, keywords: [...BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.keywords] },
 ];
 
 export default function CommandPalette() {

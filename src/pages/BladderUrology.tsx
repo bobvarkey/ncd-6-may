@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import ZoomableImage from "@/components/ZoomableImage";
+import BladderPharmacologyReference from "@/components/bladder/BladderPharmacologyReference";
+import { useShowBladderPharmacologyReference } from "@/components/bladder/bladderPharmacologyReference";
 import {
   Droplets,
   Pill,
@@ -61,6 +63,7 @@ function MedTable({
 
 export default function BladderUrology() {
   const [tab, setTab] = useState<"physiology" | "dosing">("physiology");
+  useShowBladderPharmacologyReference(setTab);
 
   const btn = (active: boolean) =>
     `bladder-tab rounded-xl border-2 px-4 py-2 font-handwritten text-sm transition-colors ${
@@ -206,6 +209,7 @@ export default function BladderUrology() {
 
       {tab === "dosing" && (
         <div className="space-y-4">
+          <BladderPharmacologyReference />
           <div className="bladder-card rounded-xl border-2 p-3">
             <p className="flex items-start gap-2 font-handwritten">
               <Info className="mt-0.5 h-4 w-4 shrink-0" />

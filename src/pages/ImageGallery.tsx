@@ -8,6 +8,13 @@ import {
   DKA_CLINICAL_REFERENCE_CHARTS_PATH,
   DKA_CLINICAL_REFERENCE_CHARTS_TREATMENT_PATH,
 } from "@/components/diabetes/dkaClinicalReferenceCharts";
+import {
+  BLADDER_PHARMACOLOGY_REFERENCE_GALLERY_DESCRIPTION,
+  BLADDER_PHARMACOLOGY_REFERENCE_GALLERY_LABEL,
+  BLADDER_PHARMACOLOGY_REFERENCE_ID,
+  BLADDER_PHARMACOLOGY_REFERENCE_PATH,
+  BLADDER_PHARMACOLOGY_REFERENCE_SRC,
+} from "@/components/bladder/bladderPharmacologyReference";
 import subclinicalAtherosclerosis from "@/assets/subclinical-atherosclerosis.png.asset.json";
 
 import kdigoAkiAkd from "@/assets/kdigo-2026-aki-akd-guideline.png.asset.json";
@@ -280,6 +287,9 @@ const IMAGE_CATALOG: ImageEntry[] = [
       { label: "Bone Health", path: "/bone-health" }
     ]
   },
+
+  // ─── Bladder & Urology ───
+  { id: BLADDER_PHARMACOLOGY_REFERENCE_ID, src: BLADDER_PHARMACOLOGY_REFERENCE_SRC, label: BLADDER_PHARMACOLOGY_REFERENCE_GALLERY_LABEL, category: "Bladder & Urology", description: BLADDER_PHARMACOLOGY_REFERENCE_GALLERY_DESCRIPTION, sourcePages: [{ label: "Bladder & Urology", path: `${BLADDER_PHARMACOLOGY_REFERENCE_PATH}#${BLADDER_PHARMACOLOGY_REFERENCE_ID}` }] },
 ];
 
 const CATEGORIES = [...new Set(IMAGE_CATALOG.map((img) => img.category))];
