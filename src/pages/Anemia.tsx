@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import type { CBCValues, Sex, EvaluationResult } from './anemia/types';
 import { evaluate } from './anemia/utils/anemia';
 import CBCForm from './anemia/components/CBCForm';
@@ -15,6 +15,8 @@ import BleedingClottingEvaluator from './anemia/components/BleedingClottingEvalu
 import ESRInterpretation from './anemia/components/ESRInterpretation';
 import Anticoagulants from './anemia/components/Anticoagulants';
 import Erythrocytosis from './anemia/components/Erythrocytosis';
+import Eosinophilia from './anemia/components/Eosinophilia';
+import { isEosinophiliaAlgorithmHash } from './anemia/components/eosinophiliaAlgorithm';
 import { Microscope, AlertTriangle } from 'lucide-react';
 import { headerTabClass, headerTabListClass } from '@/lib/header-tabs';
 import { ExportableTabPanel, usePageReset } from "@/components/ResultExport";
@@ -22,7 +24,7 @@ import TestSuggestionAlgorithm from './anemia/components/TestSuggestionAlgorithm
 
 const EMPTY_CBC: CBCValues = { hgb: '', rbc: '', mcv: '', mch: '', mchc: '', rdw: '', hct: '' };
 
-type Tab = 'anemia' | 'thrombocytopenia' | 'bleeding-clotting' | 'iron' | 'esr' | 'anticoagulants' | 'erythrocytosis';
+type Tab = 'anemia' | 'thrombocytopenia' | 'bleeding-clotting' | 'iron' | 'esr' | 'anticoagulants' | 'erythrocytosis' | 'eosinophilia';
 
 const BLOOD_TABS: { tab: Tab; label: string }[] = [
   { tab: 'anemia', label: 'Anemia Evaluator' },
@@ -31,14 +33,25 @@ const BLOOD_TABS: { tab: Tab; label: string }[] = [
   { tab: 'iron', label: 'Iron Calculator' },
   { tab: 'esr', label: 'ESR' },
   { tab: 'erythrocytosis', label: 'Erythrocytosis / PV' },
+  { tab: 'eosinophilia', label: 'Eosinophilia' },
   { tab: 'anticoagulants', label: 'Anticoagulants' },
 ];
 
 export default function Anemia() {
   const [searchParams] = useSearchParams();
+  const location = useLocation();
   const tabParam = searchParams.get('tab');
-  const validTabs: Tab[] = ['anemia', 'thrombocytopenia', 'bleeding-clotting', 'iron', 'esr', 'anticoagulants', 'erythrocytosis'];
-  const activeTab: Tab = validTabs.includes(tabParam as Tab) ? (tabParam as Tab) : 'anemia';
+  const validTabs: Tab[] = ['anemia', 'thrombocytopenia', 'bleeding-clotting', 'iron', 'esr', 'anticoagulants', 'erythrocytosis', 'eosinophilia'];
+  const [, setHashTick] = useState(0);
+  useEffect(() => {
+    const sync = () => setHashTick((tick) => tick + 1);
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+  const hashOpensEosinophilia = isEosinophiliaAlgorithmHash(location.hash) || isEosinophiliaAlgorithmHash(window.location.hash);
+  const activeTab: Tab = hashOpensEosinophilia
+    ? 'eosinophilia'
+    : validTabs.includes(tabParam as Tab) ? (tabParam as Tab) : 'anemia';
   const [cbc, setCbc] = useState<CBCValues>(() => {
     try { const s = localStorage.getItem('ncd_anemia_cbc'); return s ? JSON.parse(s) : EMPTY_CBC; } catch { return EMPTY_CBC; }
   });
@@ -312,6 +325,10 @@ export default function Anemia() {
         ) : activeTab === 'erythrocytosis' ? (
           <ExportableTabPanel title="Erythrocytosis / PV">
             <Erythrocytosis />
+          </ExportableTabPanel>
+        ) : activeTab === 'eosinophilia' ? (
+          <ExportableTabPanel title="Eosinophilia">
+            <Eosinophilia />
           </ExportableTabPanel>
         ) : (
           <ExportableTabPanel title="Thrombocytopenia">

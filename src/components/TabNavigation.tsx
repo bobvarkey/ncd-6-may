@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ComponentType, type ReactNode } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Home, Droplet, Syringe, Zap, Bandage, Timer, Thermometer, Flame, Bone, Gem, Search, Pill, Calculator, BookOpen } from "lucide-react";
+import { ChevronLeft, ChevronRight, Home, Droplet, Syringe, Zap, Bandage, Timer, Thermometer, Flame, Bone, Gem, Search, Pill, Calculator, BookOpen, Microscope } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   BLOOD_SIDE_TABS,
@@ -29,6 +29,7 @@ const BLOOD_ICONS: Record<string, Icon> = {
   ganzoni: Calculator,
   esr: Timer,
   erythrocytosis: Droplet,
+  eosinophilia: Microscope,
   anticoagulants: Pill,
 };
 
@@ -40,9 +41,11 @@ const bloodSubItems: { tab: string; label: string; icon: Icon }[] = BLOOD_SIDE_T
 
 function BloodSubNav() {
   const [searchParams] = useSearchParams();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const onBloodPage = pathname === "/anemia" || pathname.startsWith("/anemia/");
-  const current = searchParams.get("tab") ?? "anemia";
+  const current = hash.replace(/^#/, "") === "eosinophilia-algorithm"
+    ? "eosinophilia"
+    : (searchParams.get("tab") ?? "anemia");
   return (
     <ul className="mt-1 ml-4 flex flex-col gap-0.5 border-l border-border pl-2">
       {bloodSubItems.map((s) => {

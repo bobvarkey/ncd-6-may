@@ -8,6 +8,11 @@ import {
   DKA_CLINICAL_REFERENCE_CHARTS_PATH,
   DKA_CLINICAL_REFERENCE_CHARTS_TREATMENT_PATH,
 } from "@/components/diabetes/dkaClinicalReferenceCharts";
+import {
+  EOSINOPHILIA_ALGORITHM_ID,
+  EOSINOPHILIA_HASH_PATH,
+  EOSINOPHILIA_SRC,
+} from "@/pages/anemia/components/eosinophiliaAlgorithm";
 import subclinicalAtherosclerosis from "@/assets/subclinical-atherosclerosis.png.asset.json";
 
 import kdigoAkiAkd from "@/assets/kdigo-2026-aki-akd-guideline.png.asset.json";
@@ -279,6 +284,14 @@ const IMAGE_CATALOG: ImageEntry[] = [
       { label: "Vitamin D", path: "/vitamin-d" },
       { label: "Bone Health", path: "/bone-health" }
     ]
+  },
+  {
+    id: EOSINOPHILIA_ALGORITHM_ID,
+    src: EOSINOPHILIA_SRC,
+    label: "Eosinophilia Diagnostic Flowchart",
+    category: "Anemia & Coagulation",
+    description: "Diagnostic flowchart for eosinophilia — absolute eosinophil count ≥1500 per microliter, secondary causes, and hypereosinophilic syndrome branches",
+    sourcePages: [{ label: "Eosinophilia", path: EOSINOPHILIA_HASH_PATH }],
   },
 ];
 
