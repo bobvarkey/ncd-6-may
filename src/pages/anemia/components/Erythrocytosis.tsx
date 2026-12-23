@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import PolycythemiaEvaluation from "./PolycythemiaEvaluation";
 import Sglt2Erythrocytosis from "./Sglt2Erythrocytosis";
+import Sglt2SynergisticErythrocytosis from "./Sglt2SynergisticErythrocytosis";
 import { SGLT2_ERYTHROCYTOSIS_DIFFERENTIAL_ITEM } from "./sglt2Erythrocytosis";
 
 /* ─────────────────────────────────────────────────────────────
@@ -377,6 +378,8 @@ export default function Erythrocytosis() {
       </SectionCard>
 
       <Sglt2Erythrocytosis />
+
+      <Sglt2SynergisticErythrocytosis />
 
       {/* 6. Management */}
       <SectionCard title="6. Management & Key Points in PV" icon={Pill}>
