@@ -16,6 +16,7 @@ import ESRInterpretation from './anemia/components/ESRInterpretation';
 import Anticoagulants from './anemia/components/Anticoagulants';
 import Erythrocytosis from './anemia/components/Erythrocytosis';
 import { isSglt2ErythrocytosisHash, SGLT2_ERYTHROCYTOSIS_ID } from './anemia/components/sglt2Erythrocytosis';
+import { isSglt2SynergisticErythrocytosisHash, SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_ID } from './anemia/components/sglt2SynergisticErythrocytosis';
 import Eosinophilia from './anemia/components/Eosinophilia';
 import { EOSINOPHILIA_ALGORITHM_ID, isEosinophiliaAlgorithmHash } from './anemia/components/eosinophiliaAlgorithm';
 import { Microscope, AlertTriangle } from 'lucide-react';
@@ -56,8 +57,9 @@ export default function Anemia() {
     return () => window.removeEventListener('hashchange', sync);
   }, []);
   const hashOpensSglt2 = isSglt2ErythrocytosisHash(location.hash) || isSglt2ErythrocytosisHash(window.location.hash);
+  const hashOpensSglt2Synergistic = isSglt2SynergisticErythrocytosisHash(location.hash) || isSglt2SynergisticErythrocytosisHash(window.location.hash);
   const hashOpensEosinophilia = isEosinophiliaAlgorithmHash(location.hash) || isEosinophiliaAlgorithmHash(window.location.hash);
-  const activeTab: Tab = hashOpensSglt2
+  const activeTab: Tab = hashOpensSglt2 || hashOpensSglt2Synergistic
     ? 'erythrocytosis'
     : hashOpensEosinophilia
       ? 'eosinophilia'
@@ -383,6 +385,7 @@ export default function Anemia() {
                 "et-ipset-algorithm",
                 "pv-treatment-algorithm",
                 { imageId: SGLT2_ERYTHROCYTOSIS_ID, anchor: SGLT2_ERYTHROCYTOSIS_ID },
+                { imageId: SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_ID, anchor: SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_ID },
               ]}
             />
             <Erythrocytosis />
