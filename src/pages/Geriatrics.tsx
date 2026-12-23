@@ -27,6 +27,7 @@ import {
   Image as ImageIcon
 , Copy, Download} from "lucide-react";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
 import { FrailtySection } from "@/components/FrailtySection";
@@ -585,9 +586,15 @@ function FragilityFractures() {
             </div>
           </div>
 
-          <div className="flex justify-center py-2">
-            <ImageLink imageId="structured-hypercortisolism-screen" label="View Structured Hypercortisolism Screen →" />
-          </div>
+          <SectionImageLinks
+            heading="Fracture and bone charts"
+            images={[
+              "osteoporosis-treatment-approach",
+              "osteoporosis-algorithm",
+              "fragility-fracture-management-guide",
+              "structured-hypercortisolism-screen",
+            ]}
+          />
         </CardContent>
       </Card>
     </div>

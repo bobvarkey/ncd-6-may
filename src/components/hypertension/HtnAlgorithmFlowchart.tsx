@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowDown, GitBranch, CheckCircle2, RotateCcw, ChevronRight, Trash2 } from "lucide-react";
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 type StepTone = "primary" | "accent" | "warn" | "danger";
 
@@ -214,6 +215,10 @@ export default function HtnAlgorithmFlowchart() {
         <p className="text-sm text-muted-foreground">
           Pick a comorbidity branch, then walk the escalation ladder. Tick the classes you have prescribed — the panel auto-suggests the next escalation step.
         </p>
+        <SectionImageLinks
+          heading="Algorithm charts"
+          images={["htn-algorithm-steps", "htn-comorbidity-matrix"]}
+        />
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Visual algorithm reference images (original illustrations) */}

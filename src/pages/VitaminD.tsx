@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";;
 import { Badge } from "@/components/ui/badge";
 import { Sun, Bone , Copy, Download} from "lucide-react";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import ZoomableImage from "@/components/ZoomableImage";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import vitaminDProtocol from "@/assets/vitamin-d-protocol.png.asset.json";
@@ -32,6 +33,19 @@ export default function VitaminD() {
 
       {/* Interactive Dosing Calculator */}
       <VitaminDDosingCalculator />
+
+      <SectionImageLinks
+        heading="Vitamin D and bone charts"
+        images={[
+          "vitamin-d",
+          "vitamin-d-chart",
+          "osteoporosis-treatment-approach",
+          "bisphosphonates-criteria",
+          "fragility-fracture-first-line-v2",
+          "osteoporosis-algorithm",
+          "fragility-fracture-management-guide",
+        ]}
+      />
 
       {/* Reference Sections */}
       <Tabs defaultValue="reference" className="w-full">

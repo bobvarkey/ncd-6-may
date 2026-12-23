@@ -23,6 +23,7 @@ import {
   FCM_HYPOPHOSPHATEMIA_REFERENCE_ID,
   useShowFcmHypophosphatemiaReference,
 } from './anemia/components/fcmHypophosphatemiaReference';
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 const EMPTY_CBC: CBCValues = { hgb: '', rbc: '', mcv: '', mch: '', mchc: '', rdw: '', hct: '' };
 
@@ -148,6 +149,17 @@ export default function Anemia() {
 
         {activeTab === 'anemia' ? (
           <ExportableTabPanel title="Anemia Evaluator">
+            <SectionImageLinks
+              heading="Anemia charts"
+              images={[
+                "anemia-algorithm",
+                "anemia-classification-mnemonic",
+                "hemolytic-anemia-algorithm",
+                "essential-thrombocythemia-algorithm",
+                "polycythemia-vera-algorithm",
+                "iron-profile-story",
+              ]}
+            />
             {/* Input form */}
             <CBCForm
               values={cbc}
@@ -295,6 +307,10 @@ export default function Anemia() {
             <ReferenceRanges />
 
             {/* IV Iron Replacement */}
+            <SectionImageLinks
+              heading="FCM chart"
+              images={[{ imageId: "fcm-hypophosphatemia", anchor: "fcm-hypophosphatemia" }]}
+            />
             <IronTherapy />
 
             {/* Next Test Algorithm */}
@@ -302,11 +318,28 @@ export default function Anemia() {
           </ExportableTabPanel>
         ) : activeTab === 'iron' ? (
           <ExportableTabPanel title="Iron Calculator">
+            <SectionImageLinks
+              heading="Iron charts"
+              images={[
+                "iron-profile-story",
+                "ferritin-tsat-thresholds",
+                "iron-transport-hepcidin",
+                "iron-ice-cream-analogy",
+                "iron-deficiency-stages",
+                "rls-iron-algorithm-1",
+                "rls-iron-algorithm-2",
+                { imageId: "fcm-hypophosphatemia", anchor: "fcm-hypophosphatemia" },
+              ]}
+            />
             <IronCalculatorTabs />
           </ExportableTabPanel>
 
         ) : activeTab === 'bleeding-clotting' ? (
           <ExportableTabPanel title="Bleeding / Clotting">
+            <SectionImageLinks
+              heading="Bleeding and clotting charts"
+              images={["bleed-algorithm", "thrombosis-algorithm", "dic-isth-score", "anticoagulation-reference"]}
+            />
             <BleedingClottingEvaluator />
           </ExportableTabPanel>
         ) : activeTab === 'esr' ? (
@@ -316,14 +349,29 @@ export default function Anemia() {
           </ExportableTabPanel>
         ) : activeTab === 'anticoagulants' ? (
           <ExportableTabPanel title="Anticoagulants">
+            <SectionImageLinks heading="Anticoagulation charts" images={["anticoagulation-reference"]} />
             <Anticoagulants />
           </ExportableTabPanel>
         ) : activeTab === 'erythrocytosis' ? (
           <ExportableTabPanel title="Erythrocytosis / PV">
+            <SectionImageLinks
+              heading="Erythrocytosis charts"
+              images={[
+                "erythrocytosis-approach",
+                "erythrocytosis-molecular-key",
+                "erythrocytosis-jak2-exon12",
+                "erythrocytosis-mpn-mutations",
+                "erythrocytosis-pv-vs-secondary",
+                "erythrocytosis-management",
+                "et-ipset-algorithm",
+                "pv-treatment-algorithm",
+              ]}
+            />
             <Erythrocytosis />
           </ExportableTabPanel>
         ) : (
           <ExportableTabPanel title="Thrombocytopenia">
+            <SectionImageLinks heading="Thrombocytopenia chart" images={["thrombocytopenia-algorithm"]} />
             <ThrombocytopeniaEvaluator />
           </ExportableTabPanel>
         )}

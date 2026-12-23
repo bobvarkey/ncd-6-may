@@ -133,6 +133,10 @@ describe("FCM hypophosphatemia reference chart", () => {
   it("places the same chart on the iron calculator tab", () => {
     renderAnemia("/anemia?tab=iron");
 
+    expect(
+      screen.getByRole("link", { name: FCM_HYPOPHOSPHATEMIA_REFERENCE_GALLERY_LABEL }),
+    ).toHaveAttribute("href", `#${FCM_HYPOPHOSPHATEMIA_REFERENCE_ID}`);
+
     fireEvent.click(screen.getByRole("button", { name: /IV Iron Replacement Therapy/i }));
 
     const chart = document.getElementById(FCM_HYPOPHOSPHATEMIA_REFERENCE_ID);
@@ -140,6 +144,14 @@ describe("FCM hypophosphatemia reference chart", () => {
     expect(
       within(chart as HTMLElement).getByRole("heading", { name: FCM_HYPOPHOSPHATEMIA_REFERENCE_HEADING }),
     ).toBeInTheDocument();
+  });
+
+  it("links the inline chart from the anemia evaluator section", () => {
+    renderAnemia("/anemia");
+
+    expect(
+      screen.getByRole("link", { name: FCM_HYPOPHOSPHATEMIA_REFERENCE_GALLERY_LABEL }),
+    ).toHaveAttribute("href", `#${FCM_HYPOPHOSPHATEMIA_REFERENCE_ID}`);
   });
 
   it("switches to the anemia tab when another hematology tab opens on the chart hash", async () => {
