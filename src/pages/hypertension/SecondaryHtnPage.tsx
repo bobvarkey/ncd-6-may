@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import DstInterpretationPanel from "@/components/hypertension/DstInterpretationPanel";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
 import { METANEPHRINE_SAMPLING_CLAUSE, METANEPHRINE_SAMPLING_NOTE } from "@/lib/secondary-htn-sampling";
 import PpglDiagnosticAlgorithm from "@/components/hypertension/PpglDiagnosticAlgorithm";
@@ -277,6 +278,11 @@ export default function SecondaryHtnPage() {
             </div>
           </div>
         </div>
+
+        <SectionImageLinks
+          heading="Secondary HTN charts"
+          images={["haaland-mnemonic", "primary-aldosteronism-reference", "structured-hypercortisolism-screen"]}
+        />
 
         {/* Progress */}
         <div className="flex items-center gap-3 mb-6 p-4 rounded-lg border bg-card/60">

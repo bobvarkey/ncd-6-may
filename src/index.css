@@ -384,6 +384,10 @@
   .osteoporosis-page [class*="text-muted-foreground"][class] {
     color: hsl(0 0% 92%) !important;
   }
+  .light .osteoporosis-page .text-muted-foreground[class],
+  .light .osteoporosis-page [class*="text-muted-foreground"][class] {
+    color: hsl(var(--muted-foreground)) !important;
+  }
 
   /* Portal surfaces (dialogs, dropdowns, popovers, tooltips, toasts) */
   [role="dialog"], [role="menu"], [role="listbox"], [role="tooltip"],

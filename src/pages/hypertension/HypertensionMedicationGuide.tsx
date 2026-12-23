@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Heart, AlertTriangle, ChevronDown, ChevronRight, Stethoscope, Search, X } from "lucide-react";
 import { FrequencyBadge } from "@/components/FrequencyBadge";
-import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import { ExportableTabPanel } from "@/components/ResultExport";
 import ZoomableImage from "@/components/ZoomableImage";
@@ -446,14 +446,10 @@ export default function HypertensionMedicationGuide() {
 
   return (
     <div className="space-y-6">
-      {/* HTN Rx Image — always visible at top */}
-      <Card className="clinical-card overflow-hidden">
-        <CardContent className="p-0">
-          <div className="p-3">
-            <ImageLink imageId="htn-rx" label="View HTN Medication Guide →" />
-          </div>
-        </CardContent>
-      </Card>
+      <SectionImageLinks
+        heading="Medication charts"
+        images={["htn-rx", "beta-blocker-selection", "mra-pocket-card"]}
+      />
 
       {/* Beta-Blocker Selection Guide */}
       <Card className="clinical-card overflow-hidden">

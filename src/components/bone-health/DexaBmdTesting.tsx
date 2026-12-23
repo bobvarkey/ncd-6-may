@@ -3,7 +3,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { dexaBmdTesting } from "@/data/dexa-bmd-testing";
+import { Badge } from "@/components/ui/badge";
+import {
+  DEXA_DIABETES_ADULT_FRACTURE,
+  DEXA_DIABETES_NEW_IN_2027,
+  DEXA_DIABETES_RISK_FACTORS,
+  dexaBmdTesting,
+  evaluateDexaIndication,
+} from "@/data/dexa-bmd-testing";
 import { Bone, CheckCircle2, RotateCcw, Scan, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -26,13 +33,39 @@ const ALL_ADULT_INDICATIONS = [
   "Bone loss result would change management",
 ] as const;
 
+function DiabetesRiskLabel({
+  label,
+  newIn2027,
+}: {
+  label: string;
+  newIn2027: boolean;
+}) {
+  return (
+    <span className="min-w-0 break-words">
+      {label}
+      {newIn2027 ? (
+        <Badge
+          variant="outline"
+          className="ml-1.5 inline-flex align-middle px-1.5 py-0 text-[10px] font-medium tracking-wide text-foreground"
+        >
+          {DEXA_DIABETES_NEW_IN_2027}
+        </Badge>
+      ) : null}
+    </span>
+  );
+}
+
 export default function DexaBmdTesting() {
   const d = dexaBmdTesting;
+  const diabetes = d.indications.diabetes;
   const [sex, setSex] = useState<Sex>(null);
   const [age, setAge] = useState("");
   const [menopausal, setMenopausal] = useState<Menopausal>(null);
   const [riskFactors, setRiskFactors] = useState<string[]>([]);
   const [adultIndications, setAdultIndications] = useState<string[]>([]);
+  const [hasDiabetes, setHasDiabetes] = useState(false);
+  const [adultFractureHistory, setAdultFractureHistory] = useState(false);
+  const [diabetesRiskFactors, setDiabetesRiskFactors] = useState<string[]>([]);
 
   const toggle = (list: string[], value: string, setter: (v: string[]) => void) => {
     setter(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
@@ -44,35 +77,36 @@ export default function DexaBmdTesting() {
     setMenopausal(null);
     setRiskFactors([]);
     setAdultIndications([]);
+    setHasDiabetes(false);
+    setAdultFractureHistory(false);
+    setDiabetesRiskFactors([]);
   };
 
   const result = useMemo(() => {
     const ageNum = parseInt(age, 10);
-    if (!sex || Number.isNaN(ageNum) || ageNum <= 0) return null;
-    if (sex === "female" && !menopausal) return null;
-
-    const reasons: string[] = [];
-
-    if (sex === "female" && ageNum >= 65) reasons.push("Female age ≥ 65 years");
-    if (sex === "male" && ageNum >= 70) reasons.push("Male age ≥ 70 years");
-
-    if (sex === "female" && ageNum < 65 && menopausal === "postmenopausal" && riskFactors.length > 0) {
-      reasons.push("Postmenopausal woman < 65 with risk factor for low bone mass");
-    }
-    if (sex === "female" && menopausal === "transition" && riskFactors.length > 0) {
-      reasons.push("Woman in menopausal transition with clinical fracture risk factor");
-    }
-    if (sex === "male" && ageNum < 70 && riskFactors.length > 0) {
-      reasons.push("Man < 70 with risk factor for low bone mass");
-    }
-
-    adultIndications.forEach((ind) => reasons.push(ind));
-
-    return { indicated: reasons.length > 0, reasons };
-  }, [sex, age, menopausal, riskFactors, adultIndications]);
+    return evaluateDexaIndication({
+      sex,
+      age: Number.isNaN(ageNum) ? null : ageNum,
+      menopausal,
+      riskFactors,
+      adultIndications,
+      diabetes: hasDiabetes,
+      adultFractureHistory,
+      diabetesRiskFactors,
+    });
+  }, [
+    sex,
+    age,
+    menopausal,
+    riskFactors,
+    adultIndications,
+    hasDiabetes,
+    adultFractureHistory,
+    diabetesRiskFactors,
+  ]);
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4 overflow-x-hidden">
       <Card className="overflow-hidden">
         <CardHeader className="pb-2">
           <CardTitle className="text-base flex items-center gap-2">
@@ -157,7 +191,7 @@ export default function DexaBmdTesting() {
                       onCheckedChange={() => toggle(riskFactors, rf, setRiskFactors)}
                       className="mt-0.5"
                     />
-                    <span>{rf}</span>
+                    <span className="min-w-0 break-words">{rf}</span>
                   </label>
                 ))}
               </div>
@@ -179,10 +213,58 @@ export default function DexaBmdTesting() {
                       onCheckedChange={() => toggle(adultIndications, ind, setAdultIndications)}
                       className="mt-0.5"
                     />
-                    <span>{ind}</span>
+                    <span className="min-w-0 break-words">{ind}</span>
                   </label>
                 ))}
               </div>
+            </div>
+          )}
+
+          {sex && (
+            <div className="space-y-2">
+              <Label className="text-sm font-semibold">Diabetes</Label>
+              <label className="flex items-start gap-2 rounded-lg border p-2.5 text-sm cursor-pointer hover:bg-muted/40">
+                <Checkbox
+                  checked={hasDiabetes}
+                  onCheckedChange={(checked) => {
+                    const next = checked === true;
+                    setHasDiabetes(next);
+                    if (!next) {
+                      setAdultFractureHistory(false);
+                      setDiabetesRiskFactors([]);
+                    }
+                  }}
+                  className="mt-0.5"
+                />
+                <span>Diabetes</span>
+              </label>
+              {hasDiabetes && (
+                <div className="grid sm:grid-cols-2 gap-2">
+                  <label className="flex items-start gap-2 rounded-lg border p-2.5 text-sm cursor-pointer hover:bg-muted/40">
+                    <Checkbox
+                      checked={adultFractureHistory}
+                      onCheckedChange={(checked) => setAdultFractureHistory(checked === true)}
+                      className="mt-0.5"
+                    />
+                    <span className="min-w-0 break-words">{DEXA_DIABETES_ADULT_FRACTURE}</span>
+                  </label>
+                  {DEXA_DIABETES_RISK_FACTORS.map((factor) => (
+                    <label
+                      key={factor.id}
+                      className="flex items-start gap-2 rounded-lg border p-2.5 text-sm cursor-pointer hover:bg-muted/40"
+                    >
+                      <Checkbox
+                        checked={diabetesRiskFactors.includes(factor.label)}
+                        onCheckedChange={() =>
+                          toggle(diabetesRiskFactors, factor.label, setDiabetesRiskFactors)
+                        }
+                        className="mt-0.5"
+                      />
+                      <DiabetesRiskLabel label={factor.label} newIn2027={factor.newIn2027} />
+                    </label>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
@@ -192,20 +274,20 @@ export default function DexaBmdTesting() {
               className={cn(
                 "rounded-xl border p-3",
                 result.indicated
-                  ? "border-emerald-300/60 bg-emerald-50/60"
-                  : "border-slate-300/60 bg-slate-50/60"
+                  ? "border-emerald-500/40 bg-emerald-500/10"
+                  : "border-border bg-muted/40"
               )}
             >
               <div className="flex items-center gap-2 font-semibold">
                 {result.indicated ? (
                   <>
-                    <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-                    <span className="text-emerald-800">{d.output.positive}</span>
+                    <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                    <span className="text-emerald-800 dark:text-emerald-300">{d.output.positive}</span>
                   </>
                 ) : (
                   <>
-                    <XCircle className="h-5 w-5 text-slate-500" />
-                    <span className="text-slate-700">{d.output.negative}</span>
+                    <XCircle className="h-5 w-5 text-muted-foreground" />
+                    <span className="text-foreground">{d.output.negative}</span>
                   </>
                 )}
               </div>
@@ -213,8 +295,8 @@ export default function DexaBmdTesting() {
                 <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
                   {result.reasons.map((r, i) => (
                     <li key={i} className="flex gap-2">
-                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-600 shrink-0" />
-                      {r}
+                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 shrink-0" />
+                      <span className="min-w-0 break-words">{r}</span>
                     </li>
                   ))}
                 </ul>
@@ -262,6 +344,24 @@ export default function DexaBmdTesting() {
                 <li key={i}>
                   • {a.indication}
                   {"purpose" in a && a.purpose ? ` (${a.purpose})` : ""}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="min-w-0 rounded-lg border p-3 bg-muted/20">
+            <h4 className="font-semibold mb-1">Diabetes</h4>
+            <ul className="space-y-1 text-muted-foreground">
+              <li className="break-words">• {diabetes.adults_65_or_older.criteria}</li>
+              <li>OR</li>
+              <li className="break-words">
+                • {diabetes.postmenopausal_women_and_men_50_or_older.criteria}
+              </li>
+            </ul>
+            <ul className="mt-1 space-y-1 pl-4 text-muted-foreground">
+              {diabetes.postmenopausal_women_and_men_50_or_older.risk_factors.map((factor) => (
+                <li key={factor.id} className="break-words">
+                  •{" "}
+                  <DiabetesRiskLabel label={factor.label} newIn2027={factor.newIn2027} />
                 </li>
               ))}
             </ul>

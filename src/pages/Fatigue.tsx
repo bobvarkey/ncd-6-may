@@ -3,9 +3,7 @@ import { Button } from "@/components/ui/button";;
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { ArrowRight, AlertCircle, Stethoscope, FileSearch , Copy, Download} from "lucide-react";
-import ImageLink from "@/components/ImageLink";
-
-const flowchartPath = "/fatigue-flowchart.jpg";
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 export default function Fatigue() {
   return (
@@ -31,7 +29,7 @@ export default function Fatigue() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <ImageLink imageId="fatigue-flowchart" label="View Fatigue Flowchart →" />
+          <SectionImageLinks heading="Fatigue chart" images={["fatigue-flowchart"]} />
         </CardContent>
       </Card>
 

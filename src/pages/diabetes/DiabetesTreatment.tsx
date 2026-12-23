@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import { ExportableTabPanel } from "@/components/ResultExport";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
 
 // Algorithm Step Component
@@ -347,8 +348,10 @@ const TreatmentAlgorithm = () => {
       </CardHeader>
       <CardContent>
         <div className="mb-4 space-y-3">
-          <ImageLink imageId="diabetes-treatment-algorithm" label="View Diabetes Treatment Algorithm →" />
-          <ImageLink imageId="diabetes-treatment-algorithm-v2" label="View Updated Algorithm (with Icodec) →" />
+          <SectionImageLinks
+            heading="Treatment algorithms"
+            images={["diabetes-treatment-algorithm", "diabetes-treatment-algorithm-v2"]}
+          />
           <p className="px-3 py-2 text-xs text-muted-foreground text-center">
             Goal therapy: HbA1c {'<'}7% (individualised) — stepped pharmacotherapy by entry HbA1c
           </p>
@@ -449,6 +452,10 @@ const GLP1AdministrationGuide = () => {
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
+        <SectionImageLinks
+          heading="GLP-1 charts"
+          images={["semaglutide-vs-tirzepatide", "obesity-glp1-checklist"]}
+        />
         <div className="flex flex-wrap gap-2">
           {glp1Options.map((glp1) => (
             <button
@@ -988,7 +995,7 @@ function GeriatricSyndromes() {
         <CardContent>
           <figure className="rounded-lg border border-border bg-card overflow-hidden">
             <div className="w-full overflow-x-auto">
-              <ImageLink imageId="geriatric-syndromes" label="View Geriatric Syndromes Chart →" />
+              <SectionImageLinks heading="Geriatric chart" images={["geriatric-syndromes"]} />
             </div>
             <figcaption className="p-2 text-xs text-muted-foreground text-center border-t border-border">
               Geriatric Syndromes — The Common Disorders of Aging

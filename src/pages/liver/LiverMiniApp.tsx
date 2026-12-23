@@ -29,6 +29,7 @@ import HepaticEncephalopathyManagement from "@/pages/liver/HepaticEncephalopathy
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
 import { SmartLabelUpload, LIVER_FIELDS } from "@/components/SmartLabelUpload";
 import { ABNORMAL_LFT_BSG_ID, AbnormalLftBsgCard } from "@/components/AbnormalLftBsgCard";
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 
 // --- Range dropdown helper ---
@@ -375,6 +376,11 @@ export default function LiverMiniApp() {
           </CardDescription>
         </CardHeader>
       </Card>
+
+      <SectionImageLinks
+        heading="Liver charts"
+        images={["masld-overview", "standard-drink-guide", "anticoagulation-cheatsheet"]}
+      />
 
       <AbnormalLftBsgCard />
 

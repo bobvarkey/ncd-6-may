@@ -5,6 +5,7 @@ import { Search, Calculator, FileText, X, ArrowRight } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { POLYCYTHEMIA_SEARCH } from "@/pages/anemia/components/polycythemiaPathway";
 import { SGLT2_ERYTHROCYTOSIS_SEARCH } from "@/pages/anemia/components/sglt2Erythrocytosis";
+import { EOSINOPHILIA_SEARCH } from "@/pages/anemia/components/eosinophiliaAlgorithm";
 import { COAGULATION_PATTERNS_SEARCH } from "@/pages/anemia/components/coagulationPatternsData";
 import { CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH } from "@/components/lipids/CarotidFemoralPlaqueUltrasound";
 import { CORONARY_CALCIUM_SCORING_SEARCH } from "@/pages/lipids/coronaryCalciumScoring";
@@ -16,6 +17,9 @@ import {
 } from "@/pages/hyponatremiaFigures";
 import { PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH } from "@/components/hypertension/primaryAldosteronismReference";
 import { DKA_CLINICAL_REFERENCE_CHART_SEARCH } from "@/components/diabetes/dkaClinicalReferenceCharts";
+import { BLADDER_PHARMACOLOGY_REFERENCE_SEARCH } from "@/components/bladder/bladderPharmacologyReference";
+import { VACCINES_BEFORE_BIOLOGIC_SEARCH } from "@/components/vaccines/vaccinesBeforeBiologicReference";
+import { FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH } from "@/pages/anemia/components/fcmHypophosphatemiaReference";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 interface SearchItem {
@@ -47,6 +51,7 @@ export const SEARCH_ITEMS: SearchItem[] = [
   { id: "primary-aldosteronism", label: "Primary Aldosteronism Workup", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["aldosteronism", "conn", "arr", "aldosterone", "renin ratio", "hypokalemia", "adrenal"] },
   { id: PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.id, label: PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.label, category: "page", path: PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.path, keywords: [...PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.keywords] },
   ...DKA_CLINICAL_REFERENCE_CHART_SEARCH.map((entry) => ({ id: entry.id, label: entry.label, category: "page" as const, path: entry.path, keywords: [...entry.keywords] })),
+  { id: VACCINES_BEFORE_BIOLOGIC_SEARCH.id, label: VACCINES_BEFORE_BIOLOGIC_SEARCH.label, category: "page", path: VACCINES_BEFORE_BIOLOGIC_SEARCH.path, keywords: [...VACCINES_BEFORE_BIOLOGIC_SEARCH.keywords] },
   { id: "pheochromocytoma", label: "Pheochromocytoma / Paraganglioma (PPGL) Workup", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["pheochromocytoma", "metanephrines", "adrenal tumor", "catecholamine", "paraganglioma", "ppgl", "pcc", "pgl"] },
   { id: "cushings", label: "Cushing's Syndrome Workup", category: "calculator", path: "/hypertension/secondary-htn", keywords: ["cushing", "cortisol", "dexamethasone", "adrenal", "pituitary"] },
   { id: "macs", label: "MACS (Mild Autonomous Cortisol Secretion)", category: "page", path: "/hypertension/secondary-htn", keywords: ["macs", "mild autonomous cortisol secretion", "subclinical cushing", "subclinical hypercortisolism", "dst", "cortisol"] },
@@ -67,8 +72,10 @@ export const SEARCH_ITEMS: SearchItem[] = [
   { id: "thyroid", label: "Thyroid Calculator", category: "calculator", path: "/thyroid", keywords: ["tsh", "thyroid", "t4", "t3"] },
   { id: "steroid-taper", label: "Steroid Taper", category: "calculator", path: "/steroid-taper", keywords: ["steroid", "taper", "glucocorticoid", "prednisolone", "prednisone", "adrenal", "cortisol", "hpa"] },
   { id: "iron", label: "Iron Calculator", category: "calculator", path: "/anemia?tab=iron", keywords: ["ferritin", "iron", "tsat", "iron deficiency", "ganzoni", "iron deficit"] },
+  { id: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.id, label: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.label, category: "page", path: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.path, keywords: [...FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.keywords] },
   { id: POLYCYTHEMIA_SEARCH.id, label: POLYCYTHEMIA_SEARCH.label, category: "page", path: POLYCYTHEMIA_SEARCH.path, keywords: [...POLYCYTHEMIA_SEARCH.keywords] },
   { id: SGLT2_ERYTHROCYTOSIS_SEARCH.id, label: SGLT2_ERYTHROCYTOSIS_SEARCH.label, category: "page", path: SGLT2_ERYTHROCYTOSIS_SEARCH.path, keywords: [...SGLT2_ERYTHROCYTOSIS_SEARCH.keywords] },
+  { id: EOSINOPHILIA_SEARCH.id, label: EOSINOPHILIA_SEARCH.label, category: "page", path: EOSINOPHILIA_SEARCH.path, keywords: [...EOSINOPHILIA_SEARCH.keywords] },
   { id: COAGULATION_PATTERNS_SEARCH.id, label: COAGULATION_PATTERNS_SEARCH.label, category: "page", path: COAGULATION_PATTERNS_SEARCH.path, keywords: [...COAGULATION_PATTERNS_SEARCH.keywords] },
   { id: "liver", label: "Liver", category: "calculator", path: "/liver", keywords: ["liver", "hepatic", "lft", "fib-4", "fib4", "apri", "nfs", "meld", "child-pugh", "auto-calc", "masld", "nafld"] },
   { id: "metabolic-syndrome", label: "Metabolic Syndrome Criteria", category: "calculator", path: "/metabolic-syndrome", keywords: ["metabolic syndrome", "mets", "syndrome x", "ncep", "atp iii", "idf", "south asian", "waist", "triglycerides", "hdl", "fasting glucose"] },
@@ -78,6 +85,7 @@ export const SEARCH_ITEMS: SearchItem[] = [
   // Pages
   { id: "home", label: "Homepage", category: "page", path: "/home" },
   { id: "about", label: "About / Help", category: "page", path: "/about" },
+  { id: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.id, label: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.label, category: "page", path: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.path, keywords: [...BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.keywords] },
 ];
 
 export default function CommandPalette() {

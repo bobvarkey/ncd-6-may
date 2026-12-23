@@ -92,6 +92,19 @@ describe("SGLT2 inhibitor erythrocytosis", () => {
     );
   });
 
+  it("links the chart from the erythrocytosis section image hyperlinks", () => {
+    render(
+      <MemoryRouter initialEntries={["/anemia?tab=erythrocytosis"]}>
+        <Anemia />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("link", { name: /SGLT2 Inhibitors and Erythrocytosis/i })).toHaveAttribute(
+      "href",
+      `#${SGLT2_ERYTHROCYTOSIS_ID}`,
+    );
+  });
+
   it("scrolls the anchor into view when the page opens on its hash", async () => {
     window.location.hash = `#${SGLT2_ERYTHROCYTOSIS_ID}`;
     const scrolled: Element[] = [];

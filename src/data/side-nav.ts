@@ -62,6 +62,7 @@ export const BLOOD_SIDE_TABS: BloodSideTab[] = [
   { tab: "ganzoni", label: "Ganzoni Deficit", emoji: "🧮" },
   { tab: "esr", label: "ESR", emoji: "⏱️" },
   { tab: "erythrocytosis", label: "Erythrocytosis / PV", emoji: "🩸" },
+  { tab: "eosinophilia", label: "Eosinophilia", emoji: "🔬" },
   { tab: "anticoagulants", label: "Anticoagulants", emoji: "💊" },
 ];
 
