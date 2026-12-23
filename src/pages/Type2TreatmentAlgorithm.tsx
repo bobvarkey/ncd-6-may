@@ -29,6 +29,7 @@ import {
   Download,
 } from "lucide-react";
 import { AbbrText } from "@/components/AbbreviationHover";
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 // ─── Algorithm Step Component ───
 
@@ -532,7 +533,17 @@ export default function Type2TreatmentAlgorithm() {
         ))}
       </div>
 
-      {activeTab === "algorithm" && <ExportableTabPanel title="Treatment Algorithm"><Type2Algorithm /></ExportableTabPanel>}
+      {activeTab === "algorithm" && (
+        <ExportableTabPanel title="Treatment Algorithm">
+          <div className="space-y-4">
+            <SectionImageLinks
+              heading="Treatment algorithms"
+              images={["diabetes-treatment-algorithm", "diabetes-treatment-algorithm-v2"]}
+            />
+            <Type2Algorithm />
+          </div>
+        </ExportableTabPanel>
+      )}
       {activeTab === "guide" && <ExportableTabPanel title="HbA1c-Based Selection"><TherapySelectionGuide /></ExportableTabPanel>}
       {activeTab === "deescalate" && <ExportableTabPanel title="De-escalation"><DeescalationGuide /></ExportableTabPanel>}
       {activeTab === "checklist" && <ExportableTabPanel title="Checklist"><ManagementChecklist /></ExportableTabPanel>}

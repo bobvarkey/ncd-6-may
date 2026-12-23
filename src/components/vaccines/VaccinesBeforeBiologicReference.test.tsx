@@ -110,6 +110,9 @@ describe("vaccines before a biologic reference chart", () => {
     expect(
       within(chart as HTMLElement).getByRole("img", { name: VACCINES_BEFORE_BIOLOGIC_ALT }),
     ).toHaveAttribute("src", expect.stringContaining("vaccines-before-biologic"));
+    expect(
+      screen.getByRole("link", { name: VACCINES_BEFORE_BIOLOGIC_GALLERY_LABEL }),
+    ).toHaveAttribute("href", `#${VACCINES_BEFORE_BIOLOGIC_ID}`);
   });
 
   it("indexes the chart in the image gallery, search, and command palette", () => {

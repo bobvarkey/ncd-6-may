@@ -19,6 +19,7 @@ import { downloadTextFile } from "@/lib/clinical-utils";
 import { toast } from "sonner";
 import definitionImg from "@/assets/constipation-definition-causes.png.asset.json";
 import managementImg from "@/assets/constipation-management.png.asset.json";
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 const doodleCard =
   "relative rounded-2xl border-2 border-amber-800/30 bg-gradient-to-br from-amber-50/90 to-orange-50/80 p-4 shadow-sm";
@@ -192,6 +193,10 @@ export default function Constipation() {
 
   return (
     <div className="space-y-4">
+      <SectionImageLinks
+        heading="Constipation charts"
+        images={["constipation-definition", "constipation-management"]}
+      />
       {/* Header */}
       <div className="relative overflow-hidden rounded-2xl border-2 border-amber-800/30 bg-gradient-to-br from-amber-50 via-orange-50/60 to-yellow-50/80 p-5">
         <div className="absolute -top-3 -right-3 h-20 w-20 rounded-full border-4 border-amber-200/40" />

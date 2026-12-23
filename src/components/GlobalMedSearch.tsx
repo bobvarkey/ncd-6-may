@@ -23,6 +23,7 @@ import {
 import { PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH } from "@/components/hypertension/primaryAldosteronismReference";
 import { DKA_CLINICAL_REFERENCE_CHART_SEARCH } from "@/components/diabetes/dkaClinicalReferenceCharts";
 import { VACCINES_BEFORE_BIOLOGIC_SEARCH } from "@/components/vaccines/vaccinesBeforeBiologicReference";
+import { FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH } from "@/pages/anemia/components/fcmHypophosphatemiaReference";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 // Normalize HTN meds into the same shape used by the search (drug/drugClass/normalDose).
@@ -161,6 +162,7 @@ const CLINICAL_TOPICS = [
   { id: "bleeding-clotting", label: "Bleeding / Clotting Disorders", path: "/anemia?tab=bleeding-clotting", keywords: ["bleeding", "clotting", "coagulation", "hemophilia", "dvt"] },
   { id: COAGULATION_PATTERNS_SEARCH.id, label: COAGULATION_PATTERNS_SEARCH.label, path: COAGULATION_PATTERNS_SEARCH.path, keywords: [...COAGULATION_PATTERNS_SEARCH.keywords] },
   { id: "iron-calculator", label: "Iron Calculator", path: "/anemia?tab=iron", keywords: ["iron", "ferritin", "transferrin", "tsat", "iron studies", "ganzoni", "iron deficit", "iron replacement", "iron dosing", "iron infusion", "ferric"] },
+  { id: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.id, label: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.label, path: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.path, keywords: [...FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.keywords] },
   { id: "esr", label: "ESR (Erythrocyte Sedimentation Rate)", path: "/anemia?tab=esr", keywords: ["esr", "sed rate", "inflammation marker"] },
   { id: POLYCYTHEMIA_SEARCH.id, label: POLYCYTHEMIA_SEARCH.label, path: POLYCYTHEMIA_SEARCH.path, keywords: [...POLYCYTHEMIA_SEARCH.keywords] },
 

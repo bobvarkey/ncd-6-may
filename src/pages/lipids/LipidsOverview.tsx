@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import ZoomableImage from "@/components/ZoomableImage";
 import lpaTherapiesChart from "@/assets/lipid-lowering-therapies-lpa.webp";
 import cctaCalciumScoring from "@/assets/ccta-calcium-scoring.webp";
@@ -169,6 +170,10 @@ export default function LipidsOverview() {
 
   return (
     <div className="space-y-6">
+      <SectionImageLinks
+        heading="Lipid charts"
+        images={["lipids-infographic", "lipid-panel-decoded", "lipid-target-guide"]}
+      />
       {/* 2026 AHA/ACC Guidelines At-a-Glance */}
       <Card className="border-blue-500/30 bg-blue-500/5 p-5">
         <div className="flex items-center gap-2 mb-4">
