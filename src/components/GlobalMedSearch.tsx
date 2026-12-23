@@ -22,6 +22,7 @@ import {
 } from "@/pages/hyponatremiaFigures";
 import { PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH } from "@/components/hypertension/primaryAldosteronismReference";
 import { DKA_CLINICAL_REFERENCE_CHART_SEARCH } from "@/components/diabetes/dkaClinicalReferenceCharts";
+import { VACCINES_BEFORE_BIOLOGIC_SEARCH } from "@/components/vaccines/vaccinesBeforeBiologicReference";
 import { FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH } from "@/pages/anemia/components/fcmHypophosphatemiaReference";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
@@ -223,6 +224,7 @@ const CLINICAL_TOPICS = [
 
   // ── Adult Vaccinations ──
   { id: "adult-vaccinations", label: "Adult Vaccinations", path: "/adult-vaccinations", keywords: ["vaccination", "vaccine", "immunization", "adult vaccine", "flu", "pneumococcal"] },
+  { id: VACCINES_BEFORE_BIOLOGIC_SEARCH.id, label: VACCINES_BEFORE_BIOLOGIC_SEARCH.label, path: VACCINES_BEFORE_BIOLOGIC_SEARCH.path, keywords: [...VACCINES_BEFORE_BIOLOGIC_SEARCH.keywords] },
 
   // ── Electrolytes ──
   { id: "electrolytes", label: "Electrolyte Disturbances", path: "/electrolytes", keywords: ["electrolyte", "electrolyte disturbance", "sodium", "potassium", "calcium"] },

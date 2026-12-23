@@ -100,6 +100,7 @@ export const IMAGE_SECTION_MAP: ImageSectionPlacement[] = [
   { id: "food-poisoning-poster-2", sections: ["Food Poisoning"], access: "linked" },
   { id: "food-poisoning-algorithm", sections: ["Food Poisoning", "Acute Diarrhoea"], access: "linked" },
   { id: "vaccines-live-vs-inactivated", sections: ["Adult Vaccinations"], access: "inline" },
+  { id: "vaccines-before-biologic", sections: ["Adult Vaccinations"], access: "linked" },
 
   { id: "kdigo-2026-aki-akd-guideline", sections: ["AKI / AKD Mini App"], access: "linked" },
   { id: "fst-infographic", sections: ["AKI Criteria"], access: "linked" },
