@@ -19,6 +19,15 @@ import {
   DKA_CLINICAL_REFERENCE_CHARTS_PATH,
   DKA_CLINICAL_REFERENCE_CHARTS_TREATMENT_PATH,
 } from "@/components/diabetes/dkaClinicalReferenceCharts";
+import {
+  FCM_HYPOPHOSPHATEMIA_REFERENCE_GALLERY_DESCRIPTION,
+  FCM_HYPOPHOSPHATEMIA_REFERENCE_GALLERY_LABEL,
+  FCM_HYPOPHOSPHATEMIA_REFERENCE_ID,
+  FCM_HYPOPHOSPHATEMIA_REFERENCE_IRON_PATH,
+  FCM_HYPOPHOSPHATEMIA_REFERENCE_PAGE_PATH,
+  FCM_HYPOPHOSPHATEMIA_REFERENCE_PATH,
+  FCM_HYPOPHOSPHATEMIA_REFERENCE_SRC,
+} from "@/pages/anemia/components/fcmHypophosphatemiaReference";
 
 import kdigoAkiAkd from "@/assets/kdigo-2026-aki-akd-guideline.png.asset.json";
 import antibioticsSpectrum from "@/assets/antibiotics-spectrum.jpeg.asset.json";
@@ -150,6 +159,7 @@ export const IMAGE_CATALOG: ImageEntry[] = [
   { id: "iron-deficiency-stages", src: ironDeficiencyStages.url, label: "Iron Deficiency Stages", category: "Anemia & Coagulation", description: "MCV, RDW, sTfR, ferritin, TIBC, ZPP and transferrin saturation across normal, iron depletion, iron-deficient erythropoiesis and iron deficiency anaemia", sourcePages: [{ label: "Iron Therapy", path: "/anemia" }] },
   { id: "rls-iron-algorithm-1", src: rlsIronAlgorithm1.url, label: "RLS Iron Therapy Algorithm", category: "Anemia & Coagulation", description: "Restless legs syndrome — diagnosis, iron assessment, TSAT and ferritin thresholds, and the oral iron pathway", sourcePages: [{ label: "Iron Therapy", path: "/anemia" }] },
   { id: "rls-iron-algorithm-2", src: rlsIronAlgorithm2.url, label: "RLS IV Iron Algorithm", category: "Anemia & Coagulation", description: "Indications for IV iron in restless legs syndrome — FCM and LMW iron dextran dosing, follow-up and repeat infusion criteria", sourcePages: [{ label: "Iron Therapy", path: "/anemia" }] },
+  { id: FCM_HYPOPHOSPHATEMIA_REFERENCE_ID, src: FCM_HYPOPHOSPHATEMIA_REFERENCE_SRC, label: FCM_HYPOPHOSPHATEMIA_REFERENCE_GALLERY_LABEL, category: "Anemia & Coagulation", description: FCM_HYPOPHOSPHATEMIA_REFERENCE_GALLERY_DESCRIPTION, sourcePages: [{ label: "Iron Therapy", path: FCM_HYPOPHOSPHATEMIA_REFERENCE_PATH }, { label: "Iron Calculator", path: FCM_HYPOPHOSPHATEMIA_REFERENCE_IRON_PATH }, { label: "FCM Hypophosphatemia", path: FCM_HYPOPHOSPHATEMIA_REFERENCE_PAGE_PATH }] },
 
   // ─── Thyroid ───
   { id: "hyperthyroidism-algorithm", src: "/images/hyperthyroidism-algorithm.jpg", label: "Hyperthyroidism Algorithm", category: "Thyroid", description: "Hyperthyroidism management algorithm", sourcePages: [{ label: "Thyroid Calculator", path: "/thyroid" }] },

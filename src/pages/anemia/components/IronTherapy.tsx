@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Syringe, ChevronDown, ChevronUp, FlaskConical, Truck, IceCream, Layers, Moon, Droplets, AlertTriangle, Info } from 'lucide-react';
 import ferritinTsatChart from '@/assets/ferritin-tsat-thresholds.png.asset.json';
 import ironTransportImg from '@/assets/iron-transport-hepcidin.jpeg.asset.json';
@@ -6,6 +6,8 @@ import ironIceCreamImg from '@/assets/iron-ice-cream-analogy.jpeg.asset.json';
 import ironStagesImg from '@/assets/iron-deficiency-stages.png.asset.json';
 import rlsAlgo1 from '@/assets/rls-iron-algorithm-1.png.asset.json';
 import rlsAlgo2 from '@/assets/rls-iron-algorithm-2.png.asset.json';
+import FcmHypophosphatemiaReference from './FcmHypophosphatemiaReference';
+import { isFcmHypophosphatemiaReferenceHash } from './fcmHypophosphatemiaReference';
 
 const ivComparison = [
   { feature: 'Max Dose Per Sitting',  is: '200–300 mg',              fcm: 'Up to 1000 mg (single dose)' },
@@ -69,6 +71,16 @@ export default function IronTherapy() {
   const [open, setOpen] = useState(false);
   const [paramsOpen, setParamsOpen] = useState(false);
   const [isDosingOpen, setIsDosingOpen] = useState(false);
+
+  useEffect(() => {
+    const openForHash = () => {
+      if (!isFcmHypophosphatemiaReferenceHash(window.location.hash)) return;
+      setOpen(true);
+    };
+    openForHash();
+    window.addEventListener("hashchange", openForHash);
+    return () => window.removeEventListener("hashchange", openForHash);
+  }, []);
 
   return (
     <div className="bg-card rounded-2xl shadow-sm border border-border overflow-hidden">
@@ -147,6 +159,8 @@ export default function IronTherapy() {
               </p>
             </div>
           </div>
+
+          <FcmHypophosphatemiaReference />
 
           {/* Ferric Sucrose Detailed Dosing */}
           <div className="rounded-2xl border border-amber-800/30 bg-amber-900/5 overflow-hidden">

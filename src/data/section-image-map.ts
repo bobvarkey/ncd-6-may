@@ -73,6 +73,7 @@ export const IMAGE_SECTION_MAP: ImageSectionPlacement[] = [
   { id: "iron-deficiency-stages", sections: ["Anemia · Iron Therapy"], access: "linked" },
   { id: "rls-iron-algorithm-1", sections: ["Anemia · Iron Therapy"], access: "linked" },
   { id: "rls-iron-algorithm-2", sections: ["Anemia · Iron Therapy"], access: "linked" },
+  { id: "fcm-hypophosphatemia", sections: ["Anemia · Iron Therapy", "FCM Hypophosphatemia"], access: "linked" },
 
   { id: "hyperthyroidism-algorithm", sections: ["Thyroid Calculator"], access: "linked" },
   { id: "pmos-dx-eval", sections: ["Women's Health", "PCOS", "Lipid Panel"], access: "linked" },
