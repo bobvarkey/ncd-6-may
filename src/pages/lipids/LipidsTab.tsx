@@ -7,6 +7,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import LipidsOverview from "./LipidsOverview";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import LipidMiniApp from "./LipidMiniApp";
 
 export type LAIResult = {
@@ -150,6 +151,11 @@ export default function LipidsTab() {
             </p>
           </div>
         </div>
+
+        <SectionImageLinks
+          heading="Lipid charts"
+          images={["lipids-infographic", "lipid-target-guide", "lipid-panel-decoded"]}
+        />
 
         {/* Quick Navigation Tabs — sticky at top */}
         <div className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 pb-2 pt-2 w-full min-w-0 mb-4">

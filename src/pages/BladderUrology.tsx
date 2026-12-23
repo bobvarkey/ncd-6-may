@@ -2,7 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import ZoomableImage from "@/components/ZoomableImage";
 import BladderPharmacologyReference from "@/components/bladder/BladderPharmacologyReference";
-import { useShowBladderPharmacologyReference } from "@/components/bladder/bladderPharmacologyReference";
+import {
+  BLADDER_PHARMACOLOGY_REFERENCE_ID,
+  useShowBladderPharmacologyReference,
+} from "@/components/bladder/bladderPharmacologyReference";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import {
   Droplets,
   Pill,
@@ -92,6 +96,11 @@ export default function BladderUrology() {
           Bladder/Urology Dosages
         </button>
       </div>
+
+      <SectionImageLinks
+        heading="Bladder charts"
+        images={[{ imageId: BLADDER_PHARMACOLOGY_REFERENCE_ID, anchor: BLADDER_PHARMACOLOGY_REFERENCE_ID }]}
+      />
 
       {tab === "physiology" && (
         <div className="space-y-4">

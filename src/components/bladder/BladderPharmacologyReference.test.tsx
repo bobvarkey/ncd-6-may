@@ -145,4 +145,12 @@ describe("bladder pharmacology reference chart", () => {
     expect(palette?.path).toBe(BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.path);
     expect(palette?.label).toBe(BLADDER_PHARMACOLOGY_REFERENCE_HEADING);
   });
+
+  it("links the chart from the Bladder & Urology section to its inline anchor", () => {
+    renderPage();
+
+    expect(
+      screen.getByRole("link", { name: BLADDER_PHARMACOLOGY_REFERENCE_GALLERY_LABEL }),
+    ).toHaveAttribute("href", `#${BLADDER_PHARMACOLOGY_REFERENCE_ID}`);
+  });
 });

@@ -10,6 +10,7 @@ import { AlertTriangle, Activity, Syringe, Droplets, FlaskConical, HeartPulse, C
 import { downloadTextFile } from "@/lib/clinical-utils";
 import { toast } from "sonner";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import DkaClinicalReferenceCharts from "@/components/diabetes/DkaClinicalReferenceCharts";
 
 // ─── DKA severity classification ───
@@ -493,6 +494,19 @@ export default function HyperglycemicEmergency() {
           </CardDescription>
         </CardHeader>
       </Card>
+
+      <SectionImageLinks
+        heading="DKA / HHS charts"
+        images={[
+          "dka-criteria",
+          "dka-algorithm",
+          "hhs-algorithm",
+          "mixed-dka-hhs",
+          { imageId: "dka-clinical-essentials", anchor: "dka-clinical-essentials" },
+          { imageId: "dka-diagnosing-glucose-under-250", anchor: "dka-diagnosing-glucose-under-250" },
+          { imageId: "dka-resolution-check-blood-ketones", anchor: "dka-resolution-check-blood-ketones" },
+        ]}
+      />
 
       <div className="grid gap-4 md:grid-cols-2">
         {/* ─── Labs column ─── */}

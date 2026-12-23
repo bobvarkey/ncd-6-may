@@ -13,6 +13,9 @@ import { downloadTextFile } from "@/lib/clinical-utils";
 import { toast } from "sonner";
 import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import ZoomableImage from "@/components/ZoomableImage";
+import SectionImageLinks from "@/components/SectionImageLinks";
+import VaccinesBeforeBiologicReference from "@/components/vaccines/VaccinesBeforeBiologicReference";
+import { VACCINES_BEFORE_BIOLOGIC_ID } from "@/components/vaccines/vaccinesBeforeBiologicReference";
 import vaccinesLiveVsInactivatedAsset from "@/assets/vaccines-live-vs-inactivated.png.asset.json";
 
 // ══════════════════════════════════════════════
@@ -1063,6 +1066,11 @@ export default function AdultVaccinations() {
       {/* Co-Administration Schedule — featured content */}
       <CoAdministrationSchedule />
 
+      <SectionImageLinks
+        heading="Vaccination charts"
+        images={[{ imageId: VACCINES_BEFORE_BIOLOGIC_ID, anchor: VACCINES_BEFORE_BIOLOGIC_ID }]}
+      />
+
       {/* Live vs Inactivated Reference Chart */}
       <Card className="border-border/60 overflow-hidden">
         <CardHeader className="pb-3">
@@ -1079,6 +1087,8 @@ export default function AdultVaccinations() {
           />
         </CardContent>
       </Card>
+
+      <VaccinesBeforeBiologicReference />
 
       {/* Action Buttons */}
       <div className="flex justify-end gap-2">

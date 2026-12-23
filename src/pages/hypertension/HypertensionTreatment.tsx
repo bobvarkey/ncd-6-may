@@ -12,6 +12,7 @@ import {
 import HtnAlgorithmFlowchart from "@/components/hypertension/HtnAlgorithmFlowchart";
 import { METANEPHRINE_SAMPLING_CLAUSE } from "@/lib/secondary-htn-sampling";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import ZoomableImage from "@/components/ZoomableImage";
 import resistantHtnStepwise from "@/assets/resistant-htn-stepwise.webp";
 import resistantHtnAddOn from "@/assets/resistant-htn-add-on-algorithm.webp";
@@ -821,6 +822,10 @@ export default function HypertensionTreatment() {
           ))}
         </div>
       </div>
+      <SectionImageLinks
+        heading="Treatment charts"
+        images={["tamp-dcmi", "htn-algorithm-steps", "htn-comorbidity-matrix"]}
+      />
       {/* TAMP-DCMI: Resistant HTN */}
       <Card id="htn-section-tamp-dcmi" className="border-2 border-warning/20 overflow-hidden">
         <CardHeader className="pb-3">
