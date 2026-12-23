@@ -42,6 +42,11 @@ import {
   BLADDER_PHARMACOLOGY_REFERENCE_PATH,
   BLADDER_PHARMACOLOGY_REFERENCE_SRC,
 } from "@/components/bladder/bladderPharmacologyReference";
+import {
+  EOSINOPHILIA_ALGORITHM_ID,
+  EOSINOPHILIA_HASH_PATH,
+  EOSINOPHILIA_SRC,
+} from "@/pages/anemia/components/eosinophiliaAlgorithm";
 
 import kdigoAkiAkd from "@/assets/kdigo-2026-aki-akd-guideline.png.asset.json";
 import antibioticsSpectrum from "@/assets/antibiotics-spectrum.jpeg.asset.json";
@@ -309,6 +314,15 @@ export const IMAGE_CATALOG: ImageEntry[] = [
 
   // ─── Bladder & Urology ───
   { id: BLADDER_PHARMACOLOGY_REFERENCE_ID, src: BLADDER_PHARMACOLOGY_REFERENCE_SRC, label: BLADDER_PHARMACOLOGY_REFERENCE_GALLERY_LABEL, category: "Bladder & Urology", description: BLADDER_PHARMACOLOGY_REFERENCE_GALLERY_DESCRIPTION, sourcePages: [{ label: "Bladder & Urology", path: `${BLADDER_PHARMACOLOGY_REFERENCE_PATH}#${BLADDER_PHARMACOLOGY_REFERENCE_ID}` }] },
+
+  {
+    id: EOSINOPHILIA_ALGORITHM_ID,
+    src: EOSINOPHILIA_SRC,
+    label: "Eosinophilia Diagnostic Flowchart",
+    category: "Anemia & Coagulation",
+    description: "Diagnostic flowchart for eosinophilia — absolute eosinophil count ≥1500 per microliter, secondary causes, and hypereosinophilic syndrome branches",
+    sourcePages: [{ label: "Eosinophilia", path: EOSINOPHILIA_HASH_PATH }],
+  },
 ];
 
 
