@@ -1,4 +1,5 @@
 import lipidTargetGuide from "@/assets/lipid-target-guide.png.asset.json";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -1312,6 +1313,7 @@ export default function AscvdEmr() {
             )}
           </div>
 
+          <SectionImageLinks heading="Lipid targets" images={["lipid-target-guide"]} />
           {/* Lipid Targets Reference */}
           <div className="mt-3">
             <div className="text-xs font-semibold text-muted-foreground mb-2">Lipid Targets by Risk Category</div>

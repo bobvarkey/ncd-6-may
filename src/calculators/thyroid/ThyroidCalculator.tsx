@@ -25,7 +25,7 @@ import { copyToClipboard, formatClinicalNote, downloadTextFile } from "@/lib/cli
 import { cn } from "@/lib/utils";
 import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import { AbbreviationHover } from "@/components/AbbreviationHover";
-import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import { ExportableTabPanel, usePageReset } from "@/components/ResultExport";
 
 type TabKey = "calculator" | "reference" | "about";
@@ -690,7 +690,7 @@ export default function ThyroidCalculator() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <ImageLink imageId="hyperthyroidism-algorithm" label="View Hyperthyroidism Algorithm →" />
+                <SectionImageLinks heading="Thyroid chart" images={["hyperthyroidism-algorithm"]} />
                 <p className="mt-3 text-xs text-muted-foreground">
                   Reference algorithm for hyperthyroidism evaluation and management.
                 </p>

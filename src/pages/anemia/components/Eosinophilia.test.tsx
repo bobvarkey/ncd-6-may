@@ -96,6 +96,10 @@ describe("Eosinophilia section", () => {
     expect(screen.getByRole("link", { name: "Eosinophilia" })).toHaveAttribute("aria-current", "page");
     expect(document.getElementById(EOSINOPHILIA_ALGORITHM_ID)).not.toBeNull();
     expect(screen.getByRole("img", { name: EOSINOPHILIA_ALT })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Eosinophilia Diagnostic Flowchart" })).toHaveAttribute(
+      "href",
+      `#${EOSINOPHILIA_ALGORITHM_ID}`,
+    );
   });
 
   it("auto-switches to the eosinophilia tab when the algorithm hash is present", async () => {

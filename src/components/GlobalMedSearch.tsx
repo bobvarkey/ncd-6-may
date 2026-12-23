@@ -23,6 +23,9 @@ import {
 } from "@/pages/hyponatremiaFigures";
 import { PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH } from "@/components/hypertension/primaryAldosteronismReference";
 import { DKA_CLINICAL_REFERENCE_CHART_SEARCH } from "@/components/diabetes/dkaClinicalReferenceCharts";
+import { BLADDER_PHARMACOLOGY_REFERENCE_SEARCH } from "@/components/bladder/bladderPharmacologyReference";
+import { VACCINES_BEFORE_BIOLOGIC_SEARCH } from "@/components/vaccines/vaccinesBeforeBiologicReference";
+import { FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH } from "@/pages/anemia/components/fcmHypophosphatemiaReference";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 // Normalize HTN meds into the same shape used by the search (drug/drugClass/normalDose).
@@ -161,6 +164,7 @@ const CLINICAL_TOPICS = [
   { id: "bleeding-clotting", label: "Bleeding / Clotting Disorders", path: "/anemia?tab=bleeding-clotting", keywords: ["bleeding", "clotting", "coagulation", "hemophilia", "dvt"] },
   { id: COAGULATION_PATTERNS_SEARCH.id, label: COAGULATION_PATTERNS_SEARCH.label, path: COAGULATION_PATTERNS_SEARCH.path, keywords: [...COAGULATION_PATTERNS_SEARCH.keywords] },
   { id: "iron-calculator", label: "Iron Calculator", path: "/anemia?tab=iron", keywords: ["iron", "ferritin", "transferrin", "tsat", "iron studies", "ganzoni", "iron deficit", "iron replacement", "iron dosing", "iron infusion", "ferric"] },
+  { id: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.id, label: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.label, path: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.path, keywords: [...FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.keywords] },
   { id: "esr", label: "ESR (Erythrocyte Sedimentation Rate)", path: "/anemia?tab=esr", keywords: ["esr", "sed rate", "inflammation marker"] },
   { id: POLYCYTHEMIA_SEARCH.id, label: POLYCYTHEMIA_SEARCH.label, path: POLYCYTHEMIA_SEARCH.path, keywords: [...POLYCYTHEMIA_SEARCH.keywords] },
   { id: EOSINOPHILIA_SEARCH.id, label: EOSINOPHILIA_SEARCH.label, path: EOSINOPHILIA_SEARCH.path, keywords: [...EOSINOPHILIA_SEARCH.keywords] },
@@ -223,6 +227,7 @@ const CLINICAL_TOPICS = [
 
   // ── Adult Vaccinations ──
   { id: "adult-vaccinations", label: "Adult Vaccinations", path: "/adult-vaccinations", keywords: ["vaccination", "vaccine", "immunization", "adult vaccine", "flu", "pneumococcal"] },
+  { id: VACCINES_BEFORE_BIOLOGIC_SEARCH.id, label: VACCINES_BEFORE_BIOLOGIC_SEARCH.label, path: VACCINES_BEFORE_BIOLOGIC_SEARCH.path, keywords: [...VACCINES_BEFORE_BIOLOGIC_SEARCH.keywords] },
 
   // ── Electrolytes ──
   { id: "electrolytes", label: "Electrolyte Disturbances", path: "/electrolytes", keywords: ["electrolyte", "electrolyte disturbance", "sodium", "potassium", "calcium"] },
@@ -238,6 +243,9 @@ const CLINICAL_TOPICS = [
   { id: "hypermagnesemia", label: "Hypermagnesemia", path: "/hypermagnesemia", keywords: ["hypermagnesemia", "high magnesium", "magnesium"] },
   { id: "hypophosphatemia", label: "Hypophosphatemia", path: "/hypophosphatemia", keywords: ["hypophosphatemia", "low phosphate", "phosphate", "phosphorus"] },
   { id: "hyperphosphatemia", label: "Hyperphosphatemia", path: "/hyperphosphatemia", keywords: ["hyperphosphatemia", "high phosphate", "phosphate", "phosphorus"] },
+
+  // ── Bladder & Urology ──
+  { id: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.id, label: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.label, path: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.path, keywords: [...BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.keywords] },
 
   // ── Diet Plan ──
   { id: "diet-plan", label: "Diet Plan", path: "/diet-plan", keywords: ["diet plan", "meal plan", "nutrition", "dietary"] },

@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
+import { useState, useEffect, useCallback } from 'react';
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import type { CBCValues, Sex, EvaluationResult } from './anemia/types';
 import { evaluate } from './anemia/utils/anemia';
 import CBCForm from './anemia/components/CBCForm';
@@ -16,11 +16,16 @@ import ESRInterpretation from './anemia/components/ESRInterpretation';
 import Anticoagulants from './anemia/components/Anticoagulants';
 import Erythrocytosis from './anemia/components/Erythrocytosis';
 import Eosinophilia from './anemia/components/Eosinophilia';
-import { isEosinophiliaAlgorithmHash } from './anemia/components/eosinophiliaAlgorithm';
+import { EOSINOPHILIA_ALGORITHM_ID, isEosinophiliaAlgorithmHash } from './anemia/components/eosinophiliaAlgorithm';
 import { Microscope, AlertTriangle } from 'lucide-react';
 import { headerTabClass, headerTabListClass } from '@/lib/header-tabs';
 import { ExportableTabPanel, usePageReset } from "@/components/ResultExport";
 import TestSuggestionAlgorithm from './anemia/components/TestSuggestionAlgorithm';
+import {
+  FCM_HYPOPHOSPHATEMIA_REFERENCE_ID,
+  useShowFcmHypophosphatemiaReference,
+} from './anemia/components/fcmHypophosphatemiaReference';
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 const EMPTY_CBC: CBCValues = { hgb: '', rbc: '', mcv: '', mch: '', mchc: '', rdw: '', hct: '' };
 
@@ -38,6 +43,7 @@ const BLOOD_TABS: { tab: Tab; label: string }[] = [
 ];
 
 export default function Anemia() {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const tabParam = searchParams.get('tab');
@@ -52,6 +58,10 @@ export default function Anemia() {
   const activeTab: Tab = hashOpensEosinophilia
     ? 'eosinophilia'
     : validTabs.includes(tabParam as Tab) ? (tabParam as Tab) : 'anemia';
+  const openFcmChartTab = useCallback(() => {
+    navigate(`/anemia#${FCM_HYPOPHOSPHATEMIA_REFERENCE_ID}`, { replace: true });
+  }, [navigate]);
+  useShowFcmHypophosphatemiaReference(activeTab, openFcmChartTab);
   const [cbc, setCbc] = useState<CBCValues>(() => {
     try { const s = localStorage.getItem('ncd_anemia_cbc'); return s ? JSON.parse(s) : EMPTY_CBC; } catch { return EMPTY_CBC; }
   });
@@ -152,6 +162,17 @@ export default function Anemia() {
 
         {activeTab === 'anemia' ? (
           <ExportableTabPanel title="Anemia Evaluator">
+            <SectionImageLinks
+              heading="Anemia charts"
+              images={[
+                "anemia-algorithm",
+                "anemia-classification-mnemonic",
+                "hemolytic-anemia-algorithm",
+                "essential-thrombocythemia-algorithm",
+                "polycythemia-vera-algorithm",
+                "iron-profile-story",
+              ]}
+            />
             {/* Input form */}
             <CBCForm
               values={cbc}
@@ -299,6 +320,10 @@ export default function Anemia() {
             <ReferenceRanges />
 
             {/* IV Iron Replacement */}
+            <SectionImageLinks
+              heading="FCM chart"
+              images={[{ imageId: "fcm-hypophosphatemia", anchor: "fcm-hypophosphatemia" }]}
+            />
             <IronTherapy />
 
             {/* Next Test Algorithm */}
@@ -306,11 +331,28 @@ export default function Anemia() {
           </ExportableTabPanel>
         ) : activeTab === 'iron' ? (
           <ExportableTabPanel title="Iron Calculator">
+            <SectionImageLinks
+              heading="Iron charts"
+              images={[
+                "iron-profile-story",
+                "ferritin-tsat-thresholds",
+                "iron-transport-hepcidin",
+                "iron-ice-cream-analogy",
+                "iron-deficiency-stages",
+                "rls-iron-algorithm-1",
+                "rls-iron-algorithm-2",
+                { imageId: "fcm-hypophosphatemia", anchor: "fcm-hypophosphatemia" },
+              ]}
+            />
             <IronCalculatorTabs />
           </ExportableTabPanel>
 
         ) : activeTab === 'bleeding-clotting' ? (
           <ExportableTabPanel title="Bleeding / Clotting">
+            <SectionImageLinks
+              heading="Bleeding and clotting charts"
+              images={["bleed-algorithm", "thrombosis-algorithm", "dic-isth-score", "anticoagulation-reference"]}
+            />
             <BleedingClottingEvaluator />
           </ExportableTabPanel>
         ) : activeTab === 'esr' ? (
@@ -320,18 +362,37 @@ export default function Anemia() {
           </ExportableTabPanel>
         ) : activeTab === 'anticoagulants' ? (
           <ExportableTabPanel title="Anticoagulants">
+            <SectionImageLinks heading="Anticoagulation charts" images={["anticoagulation-reference"]} />
             <Anticoagulants />
           </ExportableTabPanel>
         ) : activeTab === 'erythrocytosis' ? (
           <ExportableTabPanel title="Erythrocytosis / PV">
+            <SectionImageLinks
+              heading="Erythrocytosis charts"
+              images={[
+                "erythrocytosis-approach",
+                "erythrocytosis-molecular-key",
+                "erythrocytosis-jak2-exon12",
+                "erythrocytosis-mpn-mutations",
+                "erythrocytosis-pv-vs-secondary",
+                "erythrocytosis-management",
+                "et-ipset-algorithm",
+                "pv-treatment-algorithm",
+              ]}
+            />
             <Erythrocytosis />
           </ExportableTabPanel>
         ) : activeTab === 'eosinophilia' ? (
           <ExportableTabPanel title="Eosinophilia">
+            <SectionImageLinks
+              heading="Eosinophilia chart"
+              images={[{ imageId: EOSINOPHILIA_ALGORITHM_ID, anchor: EOSINOPHILIA_ALGORITHM_ID }]}
+            />
             <Eosinophilia />
           </ExportableTabPanel>
         ) : (
           <ExportableTabPanel title="Thrombocytopenia">
+            <SectionImageLinks heading="Thrombocytopenia chart" images={["thrombocytopenia-algorithm"]} />
             <ThrombocytopeniaEvaluator />
           </ExportableTabPanel>
         )}
