@@ -15,6 +15,7 @@ import BleedingClottingEvaluator from './anemia/components/BleedingClottingEvalu
 import ESRInterpretation from './anemia/components/ESRInterpretation';
 import Anticoagulants from './anemia/components/Anticoagulants';
 import Erythrocytosis from './anemia/components/Erythrocytosis';
+import { isSglt2ErythrocytosisHash, SGLT2_ERYTHROCYTOSIS_ID } from './anemia/components/sglt2Erythrocytosis';
 import Eosinophilia from './anemia/components/Eosinophilia';
 import { EOSINOPHILIA_ALGORITHM_ID, isEosinophiliaAlgorithmHash } from './anemia/components/eosinophiliaAlgorithm';
 import { Microscope, AlertTriangle } from 'lucide-react';
@@ -54,10 +55,13 @@ export default function Anemia() {
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);
+  const hashOpensSglt2 = isSglt2ErythrocytosisHash(location.hash) || isSglt2ErythrocytosisHash(window.location.hash);
   const hashOpensEosinophilia = isEosinophiliaAlgorithmHash(location.hash) || isEosinophiliaAlgorithmHash(window.location.hash);
-  const activeTab: Tab = hashOpensEosinophilia
-    ? 'eosinophilia'
-    : validTabs.includes(tabParam as Tab) ? (tabParam as Tab) : 'anemia';
+  const activeTab: Tab = hashOpensSglt2
+    ? 'erythrocytosis'
+    : hashOpensEosinophilia
+      ? 'eosinophilia'
+      : validTabs.includes(tabParam as Tab) ? (tabParam as Tab) : 'anemia';
   const openFcmChartTab = useCallback(() => {
     navigate(`/anemia#${FCM_HYPOPHOSPHATEMIA_REFERENCE_ID}`, { replace: true });
   }, [navigate]);
@@ -378,6 +382,7 @@ export default function Anemia() {
                 "erythrocytosis-management",
                 "et-ipset-algorithm",
                 "pv-treatment-algorithm",
+                { imageId: SGLT2_ERYTHROCYTOSIS_ID, anchor: SGLT2_ERYTHROCYTOSIS_ID },
               ]}
             />
             <Erythrocytosis />

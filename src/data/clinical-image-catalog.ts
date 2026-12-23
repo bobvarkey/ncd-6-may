@@ -47,6 +47,11 @@ import {
   EOSINOPHILIA_HASH_PATH,
   EOSINOPHILIA_SRC,
 } from "@/pages/anemia/components/eosinophiliaAlgorithm";
+import {
+  SGLT2_ERYTHROCYTOSIS_ID,
+  SGLT2_ERYTHROCYTOSIS_SEARCH,
+  SGLT2_ERYTHROCYTOSIS_SRC,
+} from "@/pages/anemia/components/sglt2Erythrocytosis";
 
 import kdigoAkiAkd from "@/assets/kdigo-2026-aki-akd-guideline.png.asset.json";
 import antibioticsSpectrum from "@/assets/antibiotics-spectrum.jpeg.asset.json";
@@ -322,6 +327,14 @@ export const IMAGE_CATALOG: ImageEntry[] = [
     category: "Anemia & Coagulation",
     description: "Diagnostic flowchart for eosinophilia — absolute eosinophil count ≥1500 per microliter, secondary causes, and hypereosinophilic syndrome branches",
     sourcePages: [{ label: "Eosinophilia", path: EOSINOPHILIA_HASH_PATH }],
+  },
+  {
+    id: SGLT2_ERYTHROCYTOSIS_ID,
+    src: SGLT2_ERYTHROCYTOSIS_SRC,
+    label: "SGLT2 Inhibitors and Erythrocytosis",
+    category: "Anemia & Coagulation",
+    description: "SGLT2 inhibitor erythrocytosis — empagliflozin and dapagliflozin, EPO rise, marrow red-cell production, and hemoglobin change",
+    sourcePages: [{ label: "Erythrocytosis / PV", path: SGLT2_ERYTHROCYTOSIS_SEARCH.path }],
   },
 ];
 
