@@ -21,6 +21,7 @@ import {
   Stethoscope,
   Info,
 } from "lucide-react";
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 // Category colors for hypertension (orange theme)
 const categoryColors = {
@@ -404,6 +405,10 @@ export default function HypertensionAssessment() {
 
   return (
     <div className="space-y-6">
+      <SectionImageLinks
+        heading="Hypertension charts"
+        images={["htn-algorithm-steps", "htn-comorbidity-matrix", "haaland-mnemonic"]}
+      />
       {/* GFR Calculator */}
       <Card className="border-2 border-warning/20">
         <CardHeader className="pb-3">

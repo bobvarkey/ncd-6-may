@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Stethoscope, FlaskConical, Activity, Scan, ClipboardList,
   BookOpen, GitBranch, FileText, Heart, ArrowRight, RotateCcw, CheckCircle2, ChevronDown, ChevronUp, Info, Sparkles
 , Copy, Download} from "lucide-react";
-import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import { ExportableTabPanel } from "@/components/ResultExport";
 
@@ -297,7 +297,7 @@ function PmosTab() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <ImageLink imageId="pmos-dx-eval" label="View PMOS Diagnostic Evaluation →" />
+          <SectionImageLinks heading="PMOS chart" images={["pmos-dx-eval"]} />
           <p className="text-xs text-muted-foreground mt-2 text-center">
             Ref: 2026 Lancet Consensus on PMOS Diagnostic Framework
           </p>
@@ -961,7 +961,7 @@ function HrtAlgorithm() {
       </Card>
 
       {/* HRT algorithm reference image */}
-      <ImageLink imageId="hrt-algorithm" label="View HRT Algorithm →" />
+      <SectionImageLinks heading="HRT chart" images={["hrt-algorithm"]} />
       <p className="text-xs text-muted-foreground text-center mt-1">HRT decision algorithm reference</p>
 
       {/* Side branches */}

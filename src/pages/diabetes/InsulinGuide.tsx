@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Clock, Activity, AlertCircle, Syringe } from "lucide-react";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 // Insulin Types Data
 const insulinTypes = [
@@ -221,7 +222,11 @@ export default function InsulinGuide() {
         <CardHeader className="pb-3">
           <CardTitle className="text-base">Insulin Reference Charts</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-4">
+          <SectionImageLinks
+            heading="Insulin charts"
+            images={["insulins", "insulin-types-graph"]}
+          />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <p className="text-sm font-medium">Types of Insulin - Quick Reference</p>

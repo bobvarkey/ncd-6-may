@@ -30,6 +30,7 @@ import {
   ShieldQuestion,
 } from "lucide-react";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import ZoomableImage from "@/components/ZoomableImage";
 import { ExportableTabPanel } from "@/components/ResultExport";
 import {
@@ -769,6 +770,10 @@ export default function LipidCalculator() {
           {/* ─── Content ─── */}
           <div className="mx-auto max-w-2xl px-4 py-5">
           <div className="space-y-3">
+            <SectionImageLinks
+              heading="Lipid panel charts"
+              images={["lipid-panel-decoded", "lipid-target-guide", "pmos-dx-eval"]}
+            />
             {/* ── Primary / Secondary Prevention switch ── */}
             <div className={`no-print rounded-xl border-2 p-1 shadow-sm transition-colors ${
               prevType === "primary"

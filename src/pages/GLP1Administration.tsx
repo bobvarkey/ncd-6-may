@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";;
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Syringe , Copy, Download} from "lucide-react";
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 const GLP1Administration = () => {
   const [expandedMed, setExpandedMed] = useState<string | null>("tirzepatide");
@@ -209,6 +210,11 @@ const GLP1Administration = () => {
           Comprehensive guide to GLP-1 receptor agonist medications, dosing, and injection techniques
         </p>
       </div>
+
+      <SectionImageLinks
+        heading="GLP-1 charts"
+        images={["semaglutide-vs-tirzepatide"]}
+      />
 
       {/* Obesity GLP-1 Checklist */}
       <Card className="clinical-card overflow-hidden">
