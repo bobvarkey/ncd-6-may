@@ -46,7 +46,7 @@ function DiabetesRiskLabel({
       {newIn2027 ? (
         <Badge
           variant="outline"
-          className="ml-1.5 inline-flex align-middle px-1.5 py-0 text-[10px] font-medium tracking-wide text-muted-foreground"
+          className="ml-1.5 inline-flex align-middle px-1.5 py-0 text-[10px] font-medium tracking-wide text-foreground"
         >
           {DEXA_DIABETES_NEW_IN_2027}
         </Badge>
