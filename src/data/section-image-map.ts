@@ -128,6 +128,8 @@ export const IMAGE_SECTION_MAP: ImageSectionPlacement[] = [
   { id: "osteoporosis-summary", sections: ["Bone Health · Summary"], access: "inline" },
   { id: "osteoporosis-algorithm", sections: ["Bone Health", "Vitamin D", "Geriatrics · Fractures"], access: "linked" },
   { id: "fragility-fracture-management-guide", sections: ["Vitamin D", "Bone Health", "Geriatrics · Fractures"], access: "linked" },
+
+  { id: "bladder-pharmacology", sections: ["Bladder & Urology"], access: "linked" },
 ];
 
 export const LINKED_GALLERY_IMAGE_IDS = IMAGE_SECTION_MAP.filter((entry) => entry.access === "linked").map(

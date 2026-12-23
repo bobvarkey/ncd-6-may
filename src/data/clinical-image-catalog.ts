@@ -35,6 +35,13 @@ import {
   VACCINES_BEFORE_BIOLOGIC_PATH,
   VACCINES_BEFORE_BIOLOGIC_SRC,
 } from "@/components/vaccines/vaccinesBeforeBiologicReference";
+import {
+  BLADDER_PHARMACOLOGY_REFERENCE_GALLERY_DESCRIPTION,
+  BLADDER_PHARMACOLOGY_REFERENCE_GALLERY_LABEL,
+  BLADDER_PHARMACOLOGY_REFERENCE_ID,
+  BLADDER_PHARMACOLOGY_REFERENCE_PATH,
+  BLADDER_PHARMACOLOGY_REFERENCE_SRC,
+} from "@/components/bladder/bladderPharmacologyReference";
 
 import kdigoAkiAkd from "@/assets/kdigo-2026-aki-akd-guideline.png.asset.json";
 import antibioticsSpectrum from "@/assets/antibiotics-spectrum.jpeg.asset.json";
@@ -299,6 +306,9 @@ export const IMAGE_CATALOG: ImageEntry[] = [
       { label: "Bone Health", path: "/bone-health" }
     ]
   },
+
+  // ─── Bladder & Urology ───
+  { id: BLADDER_PHARMACOLOGY_REFERENCE_ID, src: BLADDER_PHARMACOLOGY_REFERENCE_SRC, label: BLADDER_PHARMACOLOGY_REFERENCE_GALLERY_LABEL, category: "Bladder & Urology", description: BLADDER_PHARMACOLOGY_REFERENCE_GALLERY_DESCRIPTION, sourcePages: [{ label: "Bladder & Urology", path: `${BLADDER_PHARMACOLOGY_REFERENCE_PATH}#${BLADDER_PHARMACOLOGY_REFERENCE_ID}` }] },
 ];
 
 
