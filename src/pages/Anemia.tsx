@@ -19,6 +19,8 @@ import { isSglt2ErythrocytosisHash, SGLT2_ERYTHROCYTOSIS_ID } from './anemia/com
 import { isSglt2SynergisticErythrocytosisHash, SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_ID } from './anemia/components/sglt2SynergisticErythrocytosis';
 import Eosinophilia from './anemia/components/Eosinophilia';
 import { EOSINOPHILIA_ALGORITHM_ID, isEosinophiliaAlgorithmHash } from './anemia/components/eosinophiliaAlgorithm';
+import TmaAlgorithm from './anemia/components/TmaAlgorithm';
+import { TMA_ALGORITHM_ID, isTmaAlgorithmHash } from './anemia/components/tmaAlgorithm';
 import {
   HYPERFERRITINEMIA_APPROACH_GALLERY_LABEL,
   HYPERFERRITINEMIA_APPROACH_ID,
@@ -36,7 +38,7 @@ import SectionImageLinks from "@/components/SectionImageLinks";
 
 const EMPTY_CBC: CBCValues = { hgb: '', rbc: '', mcv: '', mch: '', mchc: '', rdw: '', hct: '' };
 
-type Tab = 'anemia' | 'thrombocytopenia' | 'bleeding-clotting' | 'iron' | 'esr' | 'anticoagulants' | 'erythrocytosis' | 'eosinophilia';
+type Tab = 'anemia' | 'thrombocytopenia' | 'bleeding-clotting' | 'iron' | 'esr' | 'anticoagulants' | 'erythrocytosis' | 'eosinophilia' | 'tma';
 
 const BLOOD_TABS: { tab: Tab; label: string }[] = [
   { tab: 'anemia', label: 'Anemia Evaluator' },
@@ -46,6 +48,7 @@ const BLOOD_TABS: { tab: Tab; label: string }[] = [
   { tab: 'esr', label: 'ESR' },
   { tab: 'erythrocytosis', label: 'Erythrocytosis / PV' },
   { tab: 'eosinophilia', label: 'Eosinophilia' },
+  { tab: 'tma', label: 'Thrombotic microangiopathy' },
   { tab: 'anticoagulants', label: 'Anticoagulants' },
 ];
 
@@ -54,7 +57,7 @@ export default function Anemia() {
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const tabParam = searchParams.get('tab');
-  const validTabs: Tab[] = ['anemia', 'thrombocytopenia', 'bleeding-clotting', 'iron', 'esr', 'anticoagulants', 'erythrocytosis', 'eosinophilia'];
+  const validTabs: Tab[] = ['anemia', 'thrombocytopenia', 'bleeding-clotting', 'iron', 'esr', 'anticoagulants', 'erythrocytosis', 'eosinophilia', 'tma'];
   const [, setHashTick] = useState(0);
   useEffect(() => {
     const sync = () => setHashTick((tick) => tick + 1);
@@ -64,14 +67,17 @@ export default function Anemia() {
   const hashOpensSglt2 = isSglt2ErythrocytosisHash(location.hash) || isSglt2ErythrocytosisHash(window.location.hash);
   const hashOpensSglt2Synergistic = isSglt2SynergisticErythrocytosisHash(location.hash) || isSglt2SynergisticErythrocytosisHash(window.location.hash);
   const hashOpensEosinophilia = isEosinophiliaAlgorithmHash(location.hash) || isEosinophiliaAlgorithmHash(window.location.hash);
+  const hashOpensTma = isTmaAlgorithmHash(location.hash) || isTmaAlgorithmHash(window.location.hash);
   const hashOpensHyperferritinemia = isHyperferritinemiaApproachHash(location.hash) || isHyperferritinemiaApproachHash(window.location.hash);
   const activeTab: Tab = hashOpensSglt2 || hashOpensSglt2Synergistic
     ? 'erythrocytosis'
     : hashOpensEosinophilia
       ? 'eosinophilia'
-      : hashOpensHyperferritinemia
-        ? 'iron'
-        : validTabs.includes(tabParam as Tab) ? (tabParam as Tab) : 'anemia';
+      : hashOpensTma
+        ? 'tma'
+        : hashOpensHyperferritinemia
+          ? 'iron'
+          : validTabs.includes(tabParam as Tab) ? (tabParam as Tab) : 'anemia';
   const openFcmChartTab = useCallback(() => {
     navigate(`/anemia#${FCM_HYPOPHOSPHATEMIA_REFERENCE_ID}`, { replace: true });
   }, [navigate]);
@@ -406,6 +412,14 @@ export default function Anemia() {
               images={[{ imageId: EOSINOPHILIA_ALGORITHM_ID, anchor: EOSINOPHILIA_ALGORITHM_ID }]}
             />
             <Eosinophilia />
+          </ExportableTabPanel>
+        ) : activeTab === 'tma' ? (
+          <ExportableTabPanel title="Thrombotic microangiopathy">
+            <SectionImageLinks
+              heading="Thrombotic microangiopathy chart"
+              images={[{ imageId: TMA_ALGORITHM_ID, anchor: TMA_ALGORITHM_ID }]}
+            />
+            <TmaAlgorithm />
           </ExportableTabPanel>
         ) : (
           <ExportableTabPanel title="Thrombocytopenia">

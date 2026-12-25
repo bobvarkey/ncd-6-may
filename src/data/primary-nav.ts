@@ -59,6 +59,7 @@ export const PRIMARY_NAV_SECTIONS: PrimaryNavSection[] = [
       { path: "/anemia?tab=esr", label: "ESR", icon: Timer, tone: "slate" },
       { path: "/anemia?tab=erythrocytosis", label: "Erythrocytosis / PV", icon: Droplet, tone: "rose", keywords: "polycythemia polycythaemia erythrocytosis JAK2 EPO" },
       { path: "/anemia?tab=eosinophilia", label: "Eosinophilia", icon: Microscope, tone: "fuchsia", keywords: "eosinophil hypereosinophilic HES EGPA tryptase IgE" },
+      { path: "/anemia?tab=tma", label: "Thrombotic microangiopathy", icon: Droplet, tone: "rose", keywords: "TMA TTP HUS aHUS ADAMTS13 eculizumab MAHA" },
       { path: "/anemia?tab=anticoagulants", label: "Anticoagulants", icon: Pill, tone: "indigo" },
       { path: "/electrolytes", label: "Electrolytes", icon: Zap, tone: "violet" },
       { path: "/hyponatremia", label: "Hyponatremia", icon: Droplet, tone: "sky" },
