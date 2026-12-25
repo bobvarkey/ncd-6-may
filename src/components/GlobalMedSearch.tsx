@@ -13,6 +13,7 @@ import { GLOSSARY } from "@/data/glossary";
 import { POLYCYTHEMIA_SEARCH } from "@/pages/anemia/components/polycythemiaPathway";
 import { SGLT2_ERYTHROCYTOSIS_SEARCH } from "@/pages/anemia/components/sglt2Erythrocytosis";
 import { SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_SEARCH } from "@/pages/anemia/components/sglt2SynergisticErythrocytosis";
+import { HYPERFERRITINEMIA_APPROACH_SEARCH } from "@/pages/anemia/components/hyperferritinemiaApproach";
 import { EOSINOPHILIA_SEARCH } from "@/pages/anemia/components/eosinophiliaAlgorithm";
 import { COAGULATION_PATTERNS_SEARCH } from "@/pages/anemia/components/coagulationPatternsData";
 import { CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH } from "@/components/lipids/CarotidFemoralPlaqueUltrasound";
@@ -167,6 +168,7 @@ const CLINICAL_TOPICS = [
   { id: COAGULATION_PATTERNS_SEARCH.id, label: COAGULATION_PATTERNS_SEARCH.label, path: COAGULATION_PATTERNS_SEARCH.path, keywords: [...COAGULATION_PATTERNS_SEARCH.keywords] },
   { id: "iron-calculator", label: "Iron Calculator", path: "/anemia?tab=iron", keywords: ["iron", "ferritin", "transferrin", "tsat", "iron studies", "ganzoni", "iron deficit", "iron replacement", "iron dosing", "iron infusion", "ferric"] },
   { id: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.id, label: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.label, path: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.path, keywords: [...FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.keywords] },
+  { id: HYPERFERRITINEMIA_APPROACH_SEARCH.id, label: HYPERFERRITINEMIA_APPROACH_SEARCH.label, path: HYPERFERRITINEMIA_APPROACH_SEARCH.path, keywords: [...HYPERFERRITINEMIA_APPROACH_SEARCH.keywords] },
   { id: "esr", label: "ESR (Erythrocyte Sedimentation Rate)", path: "/anemia?tab=esr", keywords: ["esr", "sed rate", "inflammation marker"] },
   { id: POLYCYTHEMIA_SEARCH.id, label: POLYCYTHEMIA_SEARCH.label, path: POLYCYTHEMIA_SEARCH.path, keywords: [...POLYCYTHEMIA_SEARCH.keywords] },
   { id: SGLT2_ERYTHROCYTOSIS_SEARCH.id, label: SGLT2_ERYTHROCYTOSIS_SEARCH.label, path: SGLT2_ERYTHROCYTOSIS_SEARCH.path, keywords: [...SGLT2_ERYTHROCYTOSIS_SEARCH.keywords] },

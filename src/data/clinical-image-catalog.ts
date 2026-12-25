@@ -59,6 +59,13 @@ import {
   SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_SEARCH,
   SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_SRC,
 } from "@/pages/anemia/components/sglt2SynergisticErythrocytosis";
+import {
+  HYPERFERRITINEMIA_APPROACH_GALLERY_DESCRIPTION,
+  HYPERFERRITINEMIA_APPROACH_GALLERY_LABEL,
+  HYPERFERRITINEMIA_APPROACH_ID,
+  HYPERFERRITINEMIA_APPROACH_SEARCH,
+  HYPERFERRITINEMIA_APPROACH_SRC,
+} from "@/pages/anemia/components/hyperferritinemiaApproach";
 
 import kdigoAkiAkd from "@/assets/kdigo-2026-aki-akd-guideline.png.asset.json";
 import antibioticsSpectrum from "@/assets/antibiotics-spectrum.jpeg.asset.json";
@@ -350,6 +357,14 @@ export const IMAGE_CATALOG: ImageEntry[] = [
     category: "Anemia & Coagulation",
     description: SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_GALLERY_DESCRIPTION,
     sourcePages: [{ label: "Erythrocytosis / PV", path: SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_SEARCH.path }],
+  },
+  {
+    id: HYPERFERRITINEMIA_APPROACH_ID,
+    src: HYPERFERRITINEMIA_APPROACH_SRC,
+    label: HYPERFERRITINEMIA_APPROACH_GALLERY_LABEL,
+    category: "Anemia & Coagulation",
+    description: HYPERFERRITINEMIA_APPROACH_GALLERY_DESCRIPTION,
+    sourcePages: [{ label: "Iron Calculator", path: HYPERFERRITINEMIA_APPROACH_SEARCH.path }],
   },
 ];
 

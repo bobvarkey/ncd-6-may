@@ -6,6 +6,7 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { POLYCYTHEMIA_SEARCH } from "@/pages/anemia/components/polycythemiaPathway";
 import { SGLT2_ERYTHROCYTOSIS_SEARCH } from "@/pages/anemia/components/sglt2Erythrocytosis";
 import { SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_SEARCH } from "@/pages/anemia/components/sglt2SynergisticErythrocytosis";
+import { HYPERFERRITINEMIA_APPROACH_SEARCH } from "@/pages/anemia/components/hyperferritinemiaApproach";
 import { EOSINOPHILIA_SEARCH } from "@/pages/anemia/components/eosinophiliaAlgorithm";
 import { COAGULATION_PATTERNS_SEARCH } from "@/pages/anemia/components/coagulationPatternsData";
 import { CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH } from "@/components/lipids/CarotidFemoralPlaqueUltrasound";
@@ -74,6 +75,7 @@ export const SEARCH_ITEMS: SearchItem[] = [
   { id: "steroid-taper", label: "Steroid Taper", category: "calculator", path: "/steroid-taper", keywords: ["steroid", "taper", "glucocorticoid", "prednisolone", "prednisone", "adrenal", "cortisol", "hpa"] },
   { id: "iron", label: "Iron Calculator", category: "calculator", path: "/anemia?tab=iron", keywords: ["ferritin", "iron", "tsat", "iron deficiency", "ganzoni", "iron deficit"] },
   { id: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.id, label: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.label, category: "page", path: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.path, keywords: [...FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.keywords] },
+  { id: HYPERFERRITINEMIA_APPROACH_SEARCH.id, label: HYPERFERRITINEMIA_APPROACH_SEARCH.label, category: "page", path: HYPERFERRITINEMIA_APPROACH_SEARCH.path, keywords: [...HYPERFERRITINEMIA_APPROACH_SEARCH.keywords] },
   { id: POLYCYTHEMIA_SEARCH.id, label: POLYCYTHEMIA_SEARCH.label, category: "page", path: POLYCYTHEMIA_SEARCH.path, keywords: [...POLYCYTHEMIA_SEARCH.keywords] },
   { id: SGLT2_ERYTHROCYTOSIS_SEARCH.id, label: SGLT2_ERYTHROCYTOSIS_SEARCH.label, category: "page", path: SGLT2_ERYTHROCYTOSIS_SEARCH.path, keywords: [...SGLT2_ERYTHROCYTOSIS_SEARCH.keywords] },
   { id: SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_SEARCH.id, label: SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_SEARCH.label, category: "page", path: SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_SEARCH.path, keywords: [...SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_SEARCH.keywords] },
