@@ -43,9 +43,12 @@ function BloodSubNav() {
   const [searchParams] = useSearchParams();
   const { pathname, hash } = useLocation();
   const onBloodPage = pathname === "/anemia" || pathname.startsWith("/anemia/");
-  const current = hash.replace(/^#/, "") === "eosinophilia-algorithm"
+  const hashId = hash.replace(/^#/, "");
+  const current = hashId === "eosinophilia-algorithm"
     ? "eosinophilia"
-    : (searchParams.get("tab") ?? "anemia");
+    : hashId === "hyperferritinemia-approach"
+      ? "iron"
+      : (searchParams.get("tab") ?? "anemia");
   return (
     <ul className="mt-1 ml-4 flex flex-col gap-0.5 border-l border-border pl-2">
       {bloodSubItems.map((s) => {

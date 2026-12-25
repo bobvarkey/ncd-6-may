@@ -19,6 +19,11 @@ import { isSglt2ErythrocytosisHash, SGLT2_ERYTHROCYTOSIS_ID } from './anemia/com
 import { isSglt2SynergisticErythrocytosisHash, SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_ID } from './anemia/components/sglt2SynergisticErythrocytosis';
 import Eosinophilia from './anemia/components/Eosinophilia';
 import { EOSINOPHILIA_ALGORITHM_ID, isEosinophiliaAlgorithmHash } from './anemia/components/eosinophiliaAlgorithm';
+import {
+  HYPERFERRITINEMIA_APPROACH_GALLERY_LABEL,
+  HYPERFERRITINEMIA_APPROACH_ID,
+  isHyperferritinemiaApproachHash,
+} from './anemia/components/hyperferritinemiaApproach';
 import { Microscope, AlertTriangle } from 'lucide-react';
 import { headerTabClass, headerTabListClass } from '@/lib/header-tabs';
 import { ExportableTabPanel, usePageReset } from "@/components/ResultExport";
@@ -59,11 +64,14 @@ export default function Anemia() {
   const hashOpensSglt2 = isSglt2ErythrocytosisHash(location.hash) || isSglt2ErythrocytosisHash(window.location.hash);
   const hashOpensSglt2Synergistic = isSglt2SynergisticErythrocytosisHash(location.hash) || isSglt2SynergisticErythrocytosisHash(window.location.hash);
   const hashOpensEosinophilia = isEosinophiliaAlgorithmHash(location.hash) || isEosinophiliaAlgorithmHash(window.location.hash);
+  const hashOpensHyperferritinemia = isHyperferritinemiaApproachHash(location.hash) || isHyperferritinemiaApproachHash(window.location.hash);
   const activeTab: Tab = hashOpensSglt2 || hashOpensSglt2Synergistic
     ? 'erythrocytosis'
     : hashOpensEosinophilia
       ? 'eosinophilia'
-      : validTabs.includes(tabParam as Tab) ? (tabParam as Tab) : 'anemia';
+      : hashOpensHyperferritinemia
+        ? 'iron'
+        : validTabs.includes(tabParam as Tab) ? (tabParam as Tab) : 'anemia';
   const openFcmChartTab = useCallback(() => {
     navigate(`/anemia#${FCM_HYPOPHOSPHATEMIA_REFERENCE_ID}`, { replace: true });
   }, [navigate]);
@@ -348,6 +356,7 @@ export default function Anemia() {
                 "rls-iron-algorithm-1",
                 "rls-iron-algorithm-2",
                 { imageId: "fcm-hypophosphatemia", anchor: "fcm-hypophosphatemia" },
+                { imageId: HYPERFERRITINEMIA_APPROACH_ID, anchor: HYPERFERRITINEMIA_APPROACH_ID, label: HYPERFERRITINEMIA_APPROACH_GALLERY_LABEL },
               ]}
             />
             <IronCalculatorTabs />
