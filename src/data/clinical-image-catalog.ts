@@ -66,6 +66,14 @@ import {
   HYPERFERRITINEMIA_APPROACH_SEARCH,
   HYPERFERRITINEMIA_APPROACH_SRC,
 } from "@/pages/anemia/components/hyperferritinemiaApproach";
+import {
+  TMA_ALGORITHM_ID,
+  TMA_GALLERY_DESCRIPTION,
+  TMA_GALLERY_LABEL,
+  TMA_HASH_PATH,
+  TMA_HEADING,
+  TMA_SRC,
+} from "@/pages/anemia/components/tmaAlgorithm";
 
 import kdigoAkiAkd from "@/assets/kdigo-2026-aki-akd-guideline.png.asset.json";
 import antibioticsSpectrum from "@/assets/antibiotics-spectrum.jpeg.asset.json";
@@ -365,6 +373,14 @@ export const IMAGE_CATALOG: ImageEntry[] = [
     category: "Anemia & Coagulation",
     description: HYPERFERRITINEMIA_APPROACH_GALLERY_DESCRIPTION,
     sourcePages: [{ label: "Iron Calculator", path: HYPERFERRITINEMIA_APPROACH_SEARCH.path }],
+  },
+  {
+    id: TMA_ALGORITHM_ID,
+    src: TMA_SRC,
+    label: TMA_GALLERY_LABEL,
+    category: "Anemia & Coagulation",
+    description: TMA_GALLERY_DESCRIPTION,
+    sourcePages: [{ label: TMA_HEADING, path: TMA_HASH_PATH }],
   },
 ];
 
