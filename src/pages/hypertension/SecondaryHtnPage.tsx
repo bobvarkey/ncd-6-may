@@ -1,5 +1,5 @@
 import { Scan } from "lucide-react";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,13 @@ import {
 } from "lucide-react";
 import DstInterpretationPanel from "@/components/hypertension/DstInterpretationPanel";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
+import { METANEPHRINE_SAMPLING_CLAUSE, METANEPHRINE_SAMPLING_NOTE } from "@/lib/secondary-htn-sampling";
+import PpglDiagnosticAlgorithm from "@/components/hypertension/PpglDiagnosticAlgorithm";
+import PrimaryAldosteronismReference from "@/components/hypertension/PrimaryAldosteronismReference";
+import { useShowPrimaryAldosteronismReference } from "@/components/hypertension/primaryAldosteronismReference";
+import { PPGL_LABEL } from "@/lib/ppgl";
 
 // ── Reninoma Clinical Probability Evaluator ──
 function ReninomaEvaluator() {
@@ -207,8 +213,13 @@ const evaluationItems: EvaluationItem[] = [
   },
   {
     id: 'pheochromocytoma',
-    condition: 'Pheochromocytoma',
-    tests: ['Plasma metanephrines', '24h urinary metanephrines', 'Adrenal CT/MRI', 'Genetic testing'],
+    condition: PPGL_LABEL,
+    tests: [
+      `Fractionated metanephrines (plasma free metanephrine + normetanephrine) — ${METANEPHRINE_SAMPLING_CLAUSE}`,
+      '24h urinary fractionated metanephrines',
+      'Adrenal CT/MRI',
+      'Genetic testing',
+    ],
     icon: <Syringe className="h-5 w-5" />,
     category: 'endocrine'
   },
@@ -233,6 +244,7 @@ export default function SecondaryHtnPage() {
   const navigate = useNavigate();
   const [completed, setCompleted] = useState<Set<string>>(new Set());
   const [activeTab, setActiveTab] = useState("evaluation");
+  useShowPrimaryAldosteronismReference(setActiveTab);
 
   const toggle = (id: string) => {
     const next = new Set(completed);
@@ -267,6 +279,11 @@ export default function SecondaryHtnPage() {
           </div>
         </div>
 
+        <SectionImageLinks
+          heading="Secondary HTN charts"
+          images={["haaland-mnemonic", "primary-aldosteronism-reference", "structured-hypercortisolism-screen"]}
+        />
+
         {/* Progress */}
         <div className="flex items-center gap-3 mb-6 p-4 rounded-lg border bg-card/60">
           <Progress value={progress} className="h-3 flex-1" />
@@ -285,8 +302,8 @@ export default function SecondaryHtnPage() {
             {evaluationItems.map((item) => {
               const done = completed.has(item.id);
               return (
+                <Fragment key={item.id}>
                 <div
-                  key={item.id}
                   className={`p-3 rounded-lg border transition-all ${done ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-border hover:border-primary/30'}`}
                 >
                   <label className="flex items-start gap-3 cursor-pointer">
@@ -311,6 +328,8 @@ export default function SecondaryHtnPage() {
                     </div>
                   </label>
                 </div>
+                {item.id === "primary-aldosteronism" ? <PrimaryAldosteronismReference /> : null}
+                </Fragment>
               );
             })}
 
@@ -357,6 +376,9 @@ export default function SecondaryHtnPage() {
 
             {/* Reninoma — Clinical Probability Evaluator */}
             <ReninomaEvaluator />
+
+            {/* PPGL — naming + diagnostic algorithm */}
+            <PpglDiagnosticAlgorithm />
           </TabsContent>
 
           <TabsContent value="causes" className="space-y-3 pt-4">
@@ -364,7 +386,7 @@ export default function SecondaryHtnPage() {
               <h4 className="text-sm font-semibold mb-2">🔬 Common Secondary Causes</h4>
               <div className="grid gap-2 text-xs">
                 <div className="p-2 rounded bg-purple-500/5 border border-purple-500/20">
-                  <strong>Endocrine:</strong> Primary aldosteronism, Cushing's, <strong>MACS (Mild Autonomous Cortisol Secretion; formerly subclinical Cushing's syndrome)</strong>, pheochromocytoma, thyroid disease, hyperparathyroidism, <strong>Reninoma</strong>
+                  <strong>Endocrine:</strong> Primary aldosteronism, Cushing's, <strong>MACS (Mild Autonomous Cortisol Secretion; formerly subclinical Cushing's syndrome)</strong>, <strong>PPGL (pheochromocytoma / paraganglioma)</strong>, thyroid disease, hyperparathyroidism, <strong>Reninoma</strong>
                 </div>
                 <div className="p-2 rounded bg-blue-500/5 border border-blue-500/20">
                   <strong>Renal:</strong> Renovascular disease (RAS), renal artery stenosis, chronic kidney disease, polycystic kidney
@@ -410,7 +432,8 @@ export default function SecondaryHtnPage() {
                     </div>
                     <div className="p-2 rounded bg-background/60 border">
                       <strong>2. HU ≥ 10 or high malignancy concern → Plasma free metanephrines</strong>
-                      <div className="mt-0.5 text-muted-foreground">(or 24-h urinary fractionated metanephrines) — rule out pheochromocytoma</div>
+                      <div className="mt-0.5 text-muted-foreground">(or 24-h urinary fractionated metanephrines) — rule out PPGL (pheochromocytoma / paraganglioma)</div>
+                      <div className="mt-1 text-amber-600">{METANEPHRINE_SAMPLING_NOTE}</div>
                     </div>
                     <div className="p-2 rounded bg-background/60 border">
                       <strong>3. Hypertension and/or hypokalemia + lipid-rich lesion → Plasma ARR</strong>
@@ -452,7 +475,7 @@ export default function SecondaryHtnPage() {
                   <ul className="mt-1 list-disc pl-4 space-y-0.5">
                     <li><strong>MACS</strong> (Mild Autonomous Cortisol Secretion, subclinical Cushing, subclinical hypercortisolism) — low-grade ACTH-independent cortisol excess without overt Cushing, diagnosed by 1-mg DST cortisol &gt; 1.8 µg/dL</li>
                     <li><strong>DST</strong> (Dexamethasone Suppression Test, 1-mg overnight DST) — 1 mg dexamethasone at 23:00, serum cortisol next morning 08:00–09:00</li>
-                    <li><strong>HU</strong> (Hounsfield Units) — CT attenuation; ≥ 10 HU increases malignancy concern and prompts pheochromocytoma evaluation</li>
+                    <li><strong>HU</strong> (Hounsfield Units) — CT attenuation; ≥ 10 HU increases malignancy concern and prompts PPGL (pheochromocytoma / paraganglioma) evaluation</li>
                     <li><strong>ARR</strong> (Aldosterone-Renin Ratio) — screening test for primary aldosteronism</li>
                   </ul>
                 </div>
@@ -475,7 +498,7 @@ export default function SecondaryHtnPage() {
 
                 <li className="flex items-start gap-2">
                   <span className="text-primary font-bold">•</span>
-                  <span><strong>Pheochromocytoma:</strong> Measure plasma metanephrines (supine ≥30 min, LC-MS/MS). Avoid TCAs, SNRIs, levodopa 2 weeks before. If positive, CT/MRI abdomen + 123I-MIBG or 68Ga-DOTATATE PET.</span>
+                  <span><strong>PPGL (pheochromocytoma / paraganglioma):</strong> {METANEPHRINE_SAMPLING_NOTE} Use LC-MS/MS. Avoid TCAs, SNRIs, levodopa 2 weeks before. If positive, CT/MRI abdomen + 123I-MIBG or 68Ga-DOTATATE PET.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary font-bold">•</span>

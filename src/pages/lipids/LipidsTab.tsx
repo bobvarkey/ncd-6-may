@@ -5,9 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useNavigate, Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import LipidsOverview from "./LipidsOverview";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import LipidMiniApp from "./LipidMiniApp";
-import LipidsComprehensiveAlgorithm from "./LipidsComprehensiveAlgorithm";
 
 export type LAIResult = {
   cat: "EHR" | "VHR" | "HR" | "MOD" | "LOW";
@@ -111,7 +112,7 @@ export default function LipidsTab() {
     </div>
   );
 
-  const sectionOrder = ["mini", "overview", "algorithm"];
+  const sectionOrder = ["mini", "overview"];
 
   const sections = [
     {
@@ -127,13 +128,6 @@ export default function LipidsTab() {
       icon: <BookOpen />,
       description: "Guideline summaries, pathophysiology, and patient education resources",
       component: <LipidsOverview />,
-    },
-    {
-      id: "algorithm",
-      title: "Comprehensive Algorithm",
-      icon: <Sparkles />,
-      description: "Advanced lipid testing interpretation, CV phenotype identification, and root cause evaluation",
-      component: <LipidsComprehensiveAlgorithm />,
     },
   ];
 
@@ -158,20 +152,23 @@ export default function LipidsTab() {
           </div>
         </div>
 
+        <SectionImageLinks
+          heading="Lipid charts"
+          images={["lipids-infographic", "lipid-target-guide", "lipid-panel-decoded"]}
+        />
+
         {/* Quick Navigation Tabs — sticky at top */}
         <div className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 pb-2 pt-2 w-full min-w-0 mb-4">
-          <div className="flex flex-wrap gap-1.5">
+          <div className={headerTabListClass}>
             {sectionOrder.map((id) => {
               const section = sections.find(s => s.id === id)!;
               return (
                 <button
                   key={id}
+                  type="button"
                   onClick={() => scrollToSection(id)}
-                  className={`px-3 py-1.5 text-xs rounded-full border transition-all whitespace-nowrap ${
-                    openSections.has(id)
-                      ? "border-blue-500/40 text-blue-500 shadow-sm"
-                      : "bg-muted/50 text-muted-foreground border-border hover:border-blue-500/40 hover:text-foreground"
-                  }`}
+                  data-active={openSections.has(id)}
+                  className={headerTabClass("rounded-full")}
                 >
                   {React.cloneElement(section.icon as React.ReactElement, { className: "h-3.5 w-3.5 inline mr-1" })}
                   {section.title.split(" ")[0]}

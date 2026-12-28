@@ -71,9 +71,9 @@ export default function OsteoporosisAlgorithm() {
   const riskButtons: { value: RiskCategory; label: string; cls: string }[] = [
     { value: "very_high", label: "Very high", cls: "bg-rose-600 hover:bg-rose-700 text-white" },
     { value: "high", label: "High", cls: "bg-rose-400 hover:bg-rose-500 text-white" },
-    { value: "intermediate_assessment_risk", label: "Intermediate / assess", cls: "bg-amber-400 hover:bg-amber-500 text-white" },
+    { value: "intermediate_assessment_risk", label: "Moderate", cls: "bg-amber-400 hover:bg-amber-500 text-white" },
     { value: "low", label: "Low", cls: "bg-emerald-500 hover:bg-emerald-600 text-white" },
-    { value: "assessment_incomplete", label: "Assessment incomplete", cls: "bg-slate-400 hover:bg-slate-500 text-white" },
+    { value: "assessment_incomplete", label: "Unknown", cls: "bg-slate-400 hover:bg-slate-500 text-white" },
   ];
 
   return (
@@ -111,11 +111,11 @@ export default function OsteoporosisAlgorithm() {
           {risk && (
             <div className="mt-3 p-3 rounded-lg border bg-muted/30 text-sm">
               <p className="font-medium mb-1">
-                {risk === "very_high" && "Routing: Specialist assessment; consider bone-forming therapy."}
+                {risk === "very_high" && "Routing: Specialist assessment; consider bone-forming therapy (Anabolics)."}
                 {risk === "high" && "Routing: Oral/IV bisphosphonate if suitable; denosumab alternative."}
-                {risk === "intermediate_assessment_risk" && "Routing: Complete targeted assessment (DXA/FRAX) before final decision."}
+                {risk === "intermediate_assessment_risk" && "Routing: Lifestyle measures; pharmacotherapy individualized (SERMs, MHT, or oral bisphosphonates)."}
                 {risk === "low" && "Routing: Untreated low-risk management + lifestyle measures."}
-                {risk === "assessment_incomplete" && "Routing: Complete clinically necessary assessment; preserve established high-risk findings."}
+                {risk === "assessment_incomplete" && "Routing: Complete DXA + FRAX, then re-triage."}
               </p>
               <p className="text-xs text-muted-foreground">
                 Apply mandatory special-scenario review and drug-suitability check before finalising.

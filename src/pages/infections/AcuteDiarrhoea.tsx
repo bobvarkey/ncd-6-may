@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { downloadTextFile } from "@/lib/clinical-utils";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import ZoomableImage from "@/components/ZoomableImage";
 
 import { toast } from "sonner";
@@ -266,6 +267,10 @@ Disclaimer: Decision-support only. Does not replace clinical judgement.`;
 
   return (
     <div className="space-y-4">
+      <SectionImageLinks
+        heading="Diarrhoea charts"
+        images={["acute-diarrhoea-classification", "food-poisoning-poster", "food-poisoning-algorithm"]}
+      />
       {/* Header */}
       <div className="relative overflow-hidden rounded-2xl border-2 border-amber-800/30 bg-gradient-to-br from-amber-50 via-orange-50/60 to-yellow-50/80 p-5">
         {/* Decorative doodle elements */}

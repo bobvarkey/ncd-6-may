@@ -23,6 +23,9 @@ import { toast } from "sonner";
 import { calculatePrevent, type PreventResult } from "@/lib/prevent";
 import type { LAIResult } from "./LipidsTab";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
+import SubclinicalAtherosclerosisExplainer from "@/components/lipids/SubclinicalAtherosclerosisExplainer";
+
 
 // ─── LAI 2023 Classification ───
 const MODIFIER_GROUPS = [
@@ -324,6 +327,21 @@ export default function LipidsAssessment({ onClassificationChange, onNavigateToT
 
   return (
     <div className="space-y-6">
+      <SectionImageLinks
+        heading="LAI lipid algorithms"
+        images={[
+          "ascvd-risk-stratification",
+          "hypertriglyceridemia-algorithm",
+          "hypertriglyceridemia-cac",
+          "cacs-risk-stratification",
+          "cacs-risk-targets",
+          "diabetes-lipid-algorithm",
+          "acs-lipid-algorithm",
+          "lai-treatment-algorithm",
+          "lipid-goals-by-risk",
+          "subclinical-atherosclerosis",
+        ]}
+      />
 
       {/* ─── Patient & Labs ─── */}
       <SectionCard title="Patient Data" icon={<User className="h-4 w-4" />} tone="primary" collapsible={false}>
@@ -396,7 +414,13 @@ export default function LipidsAssessment({ onClassificationChange, onNavigateToT
                       </div>
                     </label>
                   ))}
+                  {group.title === "Established ASCVD" && (
+                    <div className="mt-2 border-t border-border pt-2">
+                      <SubclinicalAtherosclerosisExplainer />
+                    </div>
+                  )}
                 </CollapsibleContent>
+
               </Collapsible>
             );
           })}

@@ -1,0 +1,9 @@
+project_id = "dhwpbfqxypbbljygtlih"
+
+[functions]
+  [functions.auth-email-hook]
+    verify_jwt = false
+  [functions.payment-api]
+    verify_jwt = true
+  [functions.razorpay-webhook]
+    verify_jwt = false

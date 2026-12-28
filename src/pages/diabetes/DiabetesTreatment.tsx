@@ -1,5 +1,6 @@
 import { FrequencyBadge } from "@/components/FrequencyBadge";
 import React, { useState } from "react";
+import { useShowDkaClinicalReferenceCharts } from "@/components/diabetes/dkaClinicalReferenceCharts";
 import { AbbrText } from "@/components/AbbreviationHover";
 import { Link } from "react-router-dom";
 import { Pill, Syringe, ChevronRight, ChevronDown, CheckCircle2, AlertTriangle, Heart, Activity, Scale, Brain, ArrowDown, FileText, BookOpen, Shield, Users, Stethoscope, Info, Footprints, Search, ClipboardList, RotateCcw, XCircle, AlertCircle, Clock, ExternalLink, Image as ImageIcon } from "lucide-react";
@@ -10,7 +11,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
+import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
+import { ExportableTabPanel } from "@/components/ResultExport";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
 
 // Algorithm Step Component
@@ -344,8 +348,10 @@ const TreatmentAlgorithm = () => {
       </CardHeader>
       <CardContent>
         <div className="mb-4 space-y-3">
-          <ImageLink imageId="diabetes-treatment-algorithm" label="View Diabetes Treatment Algorithm →" />
-          <ImageLink imageId="diabetes-treatment-algorithm-v2" label="View Updated Algorithm (with Icodec) →" />
+          <SectionImageLinks
+            heading="Treatment algorithms"
+            images={["diabetes-treatment-algorithm", "diabetes-treatment-algorithm-v2"]}
+          />
           <p className="px-3 py-2 text-xs text-muted-foreground text-center">
             Goal therapy: HbA1c {'<'}7% (individualised) — stepped pharmacotherapy by entry HbA1c
           </p>
@@ -446,6 +452,10 @@ const GLP1AdministrationGuide = () => {
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
+        <SectionImageLinks
+          heading="GLP-1 charts"
+          images={["semaglutide-vs-tirzepatide", "obesity-glp1-checklist"]}
+        />
         <div className="flex flex-wrap gap-2">
           {glp1Options.map((glp1) => (
             <button
@@ -985,7 +995,7 @@ function GeriatricSyndromes() {
         <CardContent>
           <figure className="rounded-lg border border-border bg-card overflow-hidden">
             <div className="w-full overflow-x-auto">
-              <ImageLink imageId="geriatric-syndromes" label="View Geriatric Syndromes Chart →" />
+              <SectionImageLinks heading="Geriatric chart" images={["geriatric-syndromes"]} />
             </div>
             <figcaption className="p-2 text-xs text-muted-foreground text-center border-t border-border">
               Geriatric Syndromes — The Common Disorders of Aging
@@ -1054,7 +1064,7 @@ function GeriatricSyndromes() {
                       ? "border-primary bg-primary/10 ring-1 ring-primary/30"
                       : hasQualifiers
                         ? "border-emerald-500/50 bg-emerald-500/10"
-                        : "bg-muted/30 border-border/50 hover:border-primary/40 hover:bg-muted/50"
+                        : "bg-muted/30 border-border/50 hover:border-pink-300/40 hover:bg-gradient-to-r hover:from-pink-50 hover:to-rose-50"
                   }`}
                 >
                   <span className={s.color}>{s.icon}</span>
@@ -1453,11 +1463,12 @@ function GeriatricSyndromes() {
 // ─── Main Component ────────────────────────────────────────────────────────
 export default function DiabetesTreatment() {
   const [activeTab, setActiveTab] = useState<"algorithm" | "glp1" | "drugs" | "insulin" | "icodec" | "checklist" | "emergency" | "ckd">("algorithm");
+  useShowDkaClinicalReferenceCharts(setActiveTab);
 
   return (
     <div className="space-y-4">
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-2 mb-4">
+      <div className={`${headerTabListClass} mb-4`}>
         {[
           { id: "algorithm", label: "Treatment Algorithm", icon: Brain },
           { id: "glp1", label: "GLP-1 Guide", icon: Syringe },
@@ -1470,12 +1481,10 @@ export default function DiabetesTreatment() {
         ].map((tab) => (
           <button
             key={tab.id}
+            type="button"
             onClick={() => setActiveTab(tab.id as any)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-              activeTab === tab.id
-                ? "bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md"
-                : "bg-muted text-muted-foreground hover:bg-muted/80"
-            }`}
+            data-active={activeTab === tab.id}
+            className={headerTabClass("px-4 py-2")}
           >
             <tab.icon className="h-4 w-4" />
             {tab.label}
@@ -1483,14 +1492,14 @@ export default function DiabetesTreatment() {
         ))}
       </div>
 
-      {activeTab === "algorithm" && <TreatmentAlgorithm />}
-      {activeTab === "glp1" && <GLP1AdministrationGuide />}
-      {activeTab === "insulin" && <InsulinGuide />}
-      {activeTab === "icodec" && <IcodecMiniApp />}
-      {activeTab === "drugs" && <DrugClassesComparison />}
-      {activeTab === "checklist" && <ManagementChecklist />}
-      {activeTab === "emergency" && <HyperglycemicEmergencySection />}
-      {activeTab === "ckd" && <CKDSafeDrugs />}
+      {activeTab === "algorithm" && <ExportableTabPanel title="Treatment Algorithm"><TreatmentAlgorithm /></ExportableTabPanel>}
+      {activeTab === "glp1" && <ExportableTabPanel title="GLP-1 Guide"><GLP1AdministrationGuide /></ExportableTabPanel>}
+      {activeTab === "insulin" && <ExportableTabPanel title="Insulin Guide"><InsulinGuide /></ExportableTabPanel>}
+      {activeTab === "icodec" && <ExportableTabPanel title="Icodec (Weekly)"><IcodecMiniApp /></ExportableTabPanel>}
+      {activeTab === "drugs" && <ExportableTabPanel title="Drug Classes"><DrugClassesComparison /></ExportableTabPanel>}
+      {activeTab === "checklist" && <ExportableTabPanel title="Care Checklist"><ManagementChecklist /></ExportableTabPanel>}
+      {activeTab === "emergency" && <ExportableTabPanel title="DKA/HHS Guide"><HyperglycemicEmergencySection /></ExportableTabPanel>}
+      {activeTab === "ckd" && <ExportableTabPanel title="CKD Safe Drugs"><CKDSafeDrugs /></ExportableTabPanel>}
       <TakeHomeMessage title="Diabetes Management Pearls" variant="info">
         →Metformin remains first-line unless contraindicated (eGFR &lt;30)
 

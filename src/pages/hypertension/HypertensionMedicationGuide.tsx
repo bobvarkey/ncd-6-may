@@ -3,9 +3,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Heart, AlertTriangle, ChevronDown, ChevronRight, Stethoscope, Search, X } from "lucide-react";
 import { FrequencyBadge } from "@/components/FrequencyBadge";
-import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
+import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
+import { ExportableTabPanel } from "@/components/ResultExport";
 import ZoomableImage from "@/components/ZoomableImage";
 import mraPocketCard from "@/assets/mra-pocket-card.jpg.asset.json";
+import BetaBlockerHfrefComparison from "./BetaBlockerHfrefComparison";
 
 /** Extract frequency tag from a dose range string like "8–16 mg OD" -> "OD" */
 function extractCardFreq(dose: string): string {
@@ -443,14 +446,10 @@ export default function HypertensionMedicationGuide() {
 
   return (
     <div className="space-y-6">
-      {/* HTN Rx Image — always visible at top */}
-      <Card className="clinical-card overflow-hidden">
-        <CardContent className="p-0">
-          <div className="p-3">
-            <ImageLink imageId="htn-rx" label="View HTN Medication Guide →" />
-          </div>
-        </CardContent>
-      </Card>
+      <SectionImageLinks
+        heading="Medication charts"
+        images={["htn-rx", "beta-blocker-selection", "mra-pocket-card"]}
+      />
 
       {/* Beta-Blocker Selection Guide */}
       <Card className="clinical-card overflow-hidden">
@@ -500,22 +499,22 @@ export default function HypertensionMedicationGuide() {
         </CardContent>
       </Card>
 
+      <BetaBlockerHfrefComparison />
+
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-2">
+      <div className={headerTabListClass}>
         {[
-          { id: "classes", label: "Drug Classes", icon: Stethoscope, color: "from-pink-500 to-rose-500" },
-          { id: "dosing", label: "Dosing Guide", icon: Stethoscope, color: "from-violet-500 to-purple-500" },
-          { id: "algorithm", label: "By Comorbidity", icon: Heart, color: "from-cyan-500 to-blue-500" },
-          { id: "interactions", label: "Drug Interactions", icon: AlertTriangle, color: "from-amber-500 to-orange-500" },
-        ].map((tab, idx) => (
+          { id: "classes", label: "Drug Classes", icon: Stethoscope },
+          { id: "dosing", label: "Dosing Guide", icon: Stethoscope },
+          { id: "algorithm", label: "By Comorbidity", icon: Heart },
+          { id: "interactions", label: "Drug Interactions", icon: AlertTriangle },
+        ].map((tab) => (
           <button
             key={tab.id}
+            type="button"
             onClick={() => setActiveTab(tab.id as any)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-              activeTab === tab.id
-                ? `bg-gradient-to-r ${tab.color} text-white shadow-lg shadow-primary/25 scale-105`
-                : "bg-muted/60 text-muted-foreground hover:bg-muted/80 hover:scale102"
-            }`}
+            data-active={activeTab === tab.id}
+            className={headerTabClass("px-4 py-2")}
           >
             <tab.icon className="h-4 w-4" />
             {tab.label}
@@ -524,7 +523,7 @@ export default function HypertensionMedicationGuide() {
       </div>
 
       {activeTab === "classes" && (
-        <div className="space-y-4">
+        <ExportableTabPanel title="Drug Classes" className="space-y-4">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
@@ -726,10 +725,11 @@ export default function HypertensionMedicationGuide() {
               </div>
             </CardContent>
           </Card>
-        </div>
+        </ExportableTabPanel>
       )}
 
       {activeTab === "dosing" && (
+        <ExportableTabPanel title="Dosing Guide">
         <Card className="clinical-card">
           <CardHeader className="pb-3">
             <div className="flex items-center gap-2">
@@ -792,9 +792,11 @@ export default function HypertensionMedicationGuide() {
             </div>
           </CardContent>
         </Card>
+        </ExportableTabPanel>
       )}
 
       {activeTab === "algorithm" && (
+        <ExportableTabPanel title="By Comorbidity">
         <Card className="clinical-card">
           <CardHeader className="pb-3">
             <div className="flex items-center gap-2">
@@ -848,9 +850,11 @@ export default function HypertensionMedicationGuide() {
             </div>
           </CardContent>
         </Card>
+        </ExportableTabPanel>
       )}
 
       {activeTab === "interactions" && (
+        <ExportableTabPanel title="Drug Interactions">
         <Card className="clinical-card">
           <CardHeader className="pb-3">
             <div className="flex items-center gap-2">
@@ -891,6 +895,7 @@ export default function HypertensionMedicationGuide() {
               ))}
             </div>          </CardContent>
         </Card>
+        </ExportableTabPanel>
       )}
     </div>
   );

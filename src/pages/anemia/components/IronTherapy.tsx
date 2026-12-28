@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Syringe, ChevronDown, ChevronUp, FlaskConical, Truck, IceCream, Layers, Moon, Droplets, AlertTriangle, Info } from 'lucide-react';
 import ferritinTsatChart from '@/assets/ferritin-tsat-thresholds.png.asset.json';
 import ironTransportImg from '@/assets/iron-transport-hepcidin.jpeg.asset.json';
@@ -6,6 +6,8 @@ import ironIceCreamImg from '@/assets/iron-ice-cream-analogy.jpeg.asset.json';
 import ironStagesImg from '@/assets/iron-deficiency-stages.png.asset.json';
 import rlsAlgo1 from '@/assets/rls-iron-algorithm-1.png.asset.json';
 import rlsAlgo2 from '@/assets/rls-iron-algorithm-2.png.asset.json';
+import FcmHypophosphatemiaReference from './FcmHypophosphatemiaReference';
+import { isFcmHypophosphatemiaReferenceHash } from './fcmHypophosphatemiaReference';
 
 const ivComparison = [
   { feature: 'Max Dose Per Sitting',  is: '200–300 mg',              fcm: 'Up to 1000 mg (single dose)' },
@@ -28,9 +30,9 @@ const ironCutoffs = [
   {
     condition: 'Restless Legs Syndrome',
     subtext: 'RLS',
-    ferritin: '< 75–100 µg/L',
-    tsat: '< 45%',
-    goal: 'Target ferritin > 100 µg/L to alleviate neurological symptoms.',
+    ferritin: '≤ 75 µg/L; 75–100 µg/L favors IV iron',
+    tsat: '< 20% (AASM 2025); < 45% for broader IV use',
+    goal: 'AASM 2025: treat adults if ferritin ≤ 75 ng/mL or TSAT < 20%; IV iron favored at ferritin 75–100 ng/mL. Children: treat if ferritin < 50 ng/mL. Target ferritin > 100 µg/L.',
     severity: 'medium',
   },
   {
@@ -69,6 +71,16 @@ export default function IronTherapy() {
   const [open, setOpen] = useState(false);
   const [paramsOpen, setParamsOpen] = useState(false);
   const [isDosingOpen, setIsDosingOpen] = useState(false);
+
+  useEffect(() => {
+    const openForHash = () => {
+      if (!isFcmHypophosphatemiaReferenceHash(window.location.hash)) return;
+      setOpen(true);
+    };
+    openForHash();
+    window.addEventListener("hashchange", openForHash);
+    return () => window.removeEventListener("hashchange", openForHash);
+  }, []);
 
   return (
     <div className="bg-card rounded-2xl shadow-sm border border-border overflow-hidden">
@@ -147,6 +159,8 @@ export default function IronTherapy() {
               </p>
             </div>
           </div>
+
+          <FcmHypophosphatemiaReference />
 
           {/* Ferric Sucrose Detailed Dosing */}
           <div className="rounded-2xl border border-amber-800/30 bg-amber-900/5 overflow-hidden">
@@ -407,10 +421,46 @@ export default function IronTherapy() {
                     <h3 className="text-sm font-semibold text-foreground">Iron Therapy for Restless Legs Syndrome (RLS)</h3>
                   </div>
                   <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
-                    Iron is central to RLS management. Target ferritin &gt; 100 µg/L and TSAT &lt; 45% to qualify for replacement. Oral iron
-                    is first-line; IV iron (preferably FCM 1000 mg) is reserved for moderate-to-severe RLS with oral failure,
-                    malabsorption, or need for rapid response.
+                    Iron is central to RLS management. AASM 2025 recommends iron supplementation in adults when ferritin
+                    is ≤ 75 ng/mL or TSAT &lt; 20%. Target ferritin &gt; 100 µg/L. Oral iron is first-line; IV iron
+                    (preferably FCM 1000 mg) is reserved for oral failure, malabsorption, or need for rapid response.
                   </p>
+                  <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 mb-3">
+                    <p className="text-xs font-semibold text-foreground mb-1.5">AASM 2025 guideline — iron supplementation thresholds</p>
+                    <ul className="space-y-1 text-xs text-muted-foreground">
+                      <li>
+                        • <strong className="text-foreground">Adults:</strong> oral or intravenous (IV) iron is generally
+                        recommended if serum ferritin is <strong className="text-foreground">≤ 75 ng/mL</strong> or
+                        transferrin saturation (TSAT) is <strong className="text-foreground">&lt; 20%</strong>. If ferritin
+                        is <strong className="text-foreground">75–100 ng/mL</strong>, IV iron is favored over oral iron.
+                      </li>
+                      <li>
+                        • <strong className="text-foreground">Children:</strong> oral or IV iron supplementation is
+                        recommended when serum ferritin is <strong className="text-foreground">&lt; 50 ng/mL</strong>.
+                      </li>
+                      <li>
+                        • <strong className="text-foreground">Broader IV iron thresholds:</strong> an updated RLS
+                        management algorithm notes that IV iron may also be considered with serum ferritin up to
+                        <strong className="text-foreground"> 300 µg/L</strong> (with TSAT <strong className="text-foreground">&lt; 45%</strong>)
+                        in select cases; clinical benefit can appear <strong className="text-foreground">6–8 weeks</strong>
+                        after infusion. (Ferritin ng/mL and µg/L are equivalent.)
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="rounded-xl border border-purple-500/30 bg-purple-500/5 p-3 mb-3">
+                    <p className="text-xs font-semibold text-foreground mb-1.5">Updated RLS Foundation Treatment Algorithm — IV Iron Criteria</p>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      The updated RLS Foundation Treatment Algorithm recommends considering <strong className="text-foreground">intravenous (IV)
+                      iron for chronic, persistent RLS if serum ferritin is up to 300 µg/L and TSAT is below 45%</strong>.
+                      This broadens previous limits because newer studies show patients with ferritin <strong className="text-foreground">100–300 µg/L
+                      respond just as well to IV iron</strong> as those with lower levels.
+                    </p>
+                    <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+                      <li>• <strong className="text-foreground">Testing:</strong> check iron levels (serum ferritin and TSAT) in the <strong className="text-foreground">morning</strong>, at least <strong className="text-foreground">24 hours after stopping iron supplements and food</strong></li>
+                      <li>• <strong className="text-foreground">Oral iron:</strong> often considered first if ferritin is <strong className="text-foreground">below 75 µg/L</strong>, as long as the body can absorb and tolerate it</li>
+                      <li>• <strong className="text-foreground">IV iron:</strong> recommended if ferritin is <strong className="text-foreground">75–300 µg/L and TSAT &lt; 45%</strong>; also used if oral iron fails, causes significant GI side-effects, or a <strong className="text-foreground">very fast response</strong> is needed due to severe symptoms</li>
+                    </ul>
+                  </div>
                   <div className="grid grid-cols-1 gap-3">
                     <div className="rounded-xl border border-border overflow-hidden bg-white">
                       <img
@@ -430,7 +480,8 @@ export default function IronTherapy() {
                     </div>
                   </div>
                   <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                    Source: Allen RP et al., IRLSSG iron therapy consensus algorithms.
+                    Source: Allen RP et al., IRLSSG iron therapy consensus algorithms; Updated RLS Foundation Treatment
+                    Algorithm (IV iron considered for chronic persistent RLS at ferritin ≤300 µg/L, TSAT &lt;45%).
                   </p>
                 </div>
               </div>

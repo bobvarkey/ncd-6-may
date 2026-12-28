@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";;
 import { Badge } from "@/components/ui/badge";
 import { Stethoscope, FlaskConical, Activity, Scan, ClipboardList,
   BookOpen, GitBranch, FileText, Heart, ArrowRight, RotateCcw, CheckCircle2, ChevronDown, ChevronUp, Info, Sparkles
-} from "lucide-react";
-import ImageLink from "@/components/ImageLink";
+, Copy, Download} from "lucide-react";
+import SectionImageLinks from "@/components/SectionImageLinks";
+import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
+import { ExportableTabPanel } from "@/components/ResultExport";
 
 /* ============================ PMOS TAB ============================ */
 
@@ -22,6 +25,37 @@ function PmosTab() {
           Diagnosis, laboratory evaluation, metabolic assessment, and imaging for PMOS (previously PCOS).
         </p>
       </div>
+
+      {/* PMOS at a glance */}
+      <Card className="border-primary/40">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-lg flex items-center gap-2">
+            <Sparkles className="h-5 w-5 text-primary" />
+            PMOS at a Glance
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4 text-sm text-muted-foreground">
+          <p>
+            <strong className="text-foreground">PMOS</strong> = updated PCOS nomenclature; <strong className="text-foreground">reproductive + cardiometabolic + dermatologic + mental health</strong> features.
+          </p>
+          <div>
+            <h3 className="text-sm font-semibold text-foreground mb-1">Suspect with</h3>
+            <p>Hyperandrogenism, irregular cycles, polycystic ovarian morphology, acanthosis nigricans, obesity.</p>
+          </div>
+          <div>
+            <h3 className="text-sm font-semibold text-foreground mb-1">Workup</h3>
+            <p>LH/FSH, testosterone/free androgen index, TSH, prolactin; add 17-OHP, AMH, Cushing/anabolic drug evaluation.</p>
+          </div>
+          <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/30">
+            <p className="text-xs font-semibold text-destructive mb-1">Red flag</p>
+            <p className="text-sm">Total testosterone &gt;5 nmol/L or rapid virilization → <strong className="text-foreground">urgent tumor exclusion</strong>.</p>
+          </div>
+          <div>
+            <h3 className="text-sm font-semibold text-foreground mb-1">Annual cardiometabolic screening</h3>
+            <p>BP, A1c, lipids, LFT/FIB-4, OSA; lifestyle + 5%–10% weight loss beneficial.</p>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Rotterdam Criteria */}
       <Card className="border-border/60">
@@ -263,7 +297,7 @@ function PmosTab() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <ImageLink imageId="pmos-dx-eval" label="View PMOS Diagnostic Evaluation →" />
+          <SectionImageLinks heading="PMOS chart" images={["pmos-dx-eval"]} />
           <p className="text-xs text-muted-foreground mt-2 text-center">
             Ref: 2026 Lancet Consensus on PMOS Diagnostic Framework
           </p>
@@ -871,7 +905,7 @@ function HrtAlgorithm() {
             <button
               key={key}
               onClick={() => handleChoice(key, child)}
-              className="text-left p-4 rounded-lg border border-border/60 bg-card hover:bg-muted/50 hover:border-primary/30 transition-all"
+              className="text-left p-4 rounded-lg border border-border/60 bg-card hover:bg-gradient-to-r hover:from-pink-50 hover:to-rose-50 hover:border-pink-300/30 transition-all"
             >
               <div className="flex items-center gap-2 mb-1">
                 <ArrowRight className="h-4 w-4 text-primary" />
@@ -927,7 +961,7 @@ function HrtAlgorithm() {
       </Card>
 
       {/* HRT algorithm reference image */}
-      <ImageLink imageId="hrt-algorithm" label="View HRT Algorithm →" />
+      <SectionImageLinks heading="HRT chart" images={["hrt-algorithm"]} />
       <p className="text-xs text-muted-foreground text-center mt-1">HRT decision algorithm reference</p>
 
       {/* Side branches */}
@@ -947,7 +981,7 @@ function HrtAlgorithm() {
             {/* GSM */}
             <button
               onClick={() => { setPath([]); setCurrentNode(HRT_TREE.gsm_assessment); }}
-              className="text-left p-4 rounded-lg border border-border/60 bg-card hover:bg-muted/50 hover:border-pink-500/30 transition-all"
+              className="text-left p-4 rounded-lg border border-border/60 bg-card hover:bg-gradient-to-r hover:from-violet-50 hover:to-purple-50 hover:border-violet-300/30 transition-all"
             >
               <p className="text-sm font-semibold mb-1">Genitourinary Syndrome (GSM)</p>
               <p className="text-xs text-muted-foreground">Vaginal dryness, dyspareunia, urinary symptoms</p>
@@ -955,7 +989,7 @@ function HrtAlgorithm() {
             {/* Libido */}
             <button
               onClick={() => { setPath([]); setCurrentNode(HRT_TREE.libido_assessment); }}
-              className="text-left p-4 rounded-lg border border-border/60 bg-card hover:bg-muted/50 hover:border-orange-500/30 transition-all"
+              className="text-left p-4 rounded-lg border border-border/60 bg-card hover:bg-gradient-to-r hover:from-amber-50 hover:to-orange-50 hover:border-amber-300/30 transition-all"
             >
               <p className="text-sm font-semibold mb-1">Low Libido</p>
               <p className="text-xs text-muted-foreground">Testosterone consideration despite optimal HRT</p>
@@ -963,7 +997,7 @@ function HrtAlgorithm() {
             {/* Special populations */}
             <button
               onClick={() => { setPath([]); setCurrentNode(HRT_TREE.special_populations); }}
-              className="text-left p-4 rounded-lg border border-border/60 bg-card hover:bg-muted/50 hover:border-rose-500/30 transition-all"
+              className="text-left p-4 rounded-lg border border-border/60 bg-card hover:bg-gradient-to-r hover:from-rose-50 hover:to-pink-50 hover:border-rose-300/30 transition-all"
             >
               <p className="text-sm font-semibold mb-1">Special Populations</p>
               <p className="text-xs text-muted-foreground">Breast cancer, thromboembolic disease, high-risk</p>
@@ -976,7 +1010,7 @@ function HrtAlgorithm() {
       <div className="space-y-3">
         <button
           onClick={() => { setPath([]); setCurrentNode(HRT_TREE.duration_and_followup); }}
-          className="w-full text-left p-4 rounded-lg border border-border/60 bg-card hover:bg-muted/50 hover:border-indigo-500/30 transition-all"
+          className="w-full text-left p-4 rounded-lg border border-border/60 bg-card hover:bg-gradient-to-r hover:from-indigo-50 hover:to-blue-50 hover:border-indigo-300/30 transition-all"
         >
           <div className="flex items-center gap-2 mb-1">
             <Info className="h-4 w-4 text-indigo-400" />
@@ -1007,37 +1041,37 @@ export default function WomenHealth() {
     <div>
       {/* Tab bar */}
       <div className="sticky top-0 z-40 bg-card/95 backdrop-blur-md border-b border-border">
-        <div className="max-w-4xl mx-auto px-4 flex items-center gap-1">
+        <div className={`${headerTabListClass} max-w-4xl mx-auto px-4 py-2`}>
           <button
+            type="button"
             onClick={() => switchTab("pmos")}
-            className={`px-4 py-3 text-sm font-medium transition-colors border-b-2 ${
-              activeTab === "pmos"
-                ? "border-rose-400 text-rose-400"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            }`}
+            data-active={activeTab === "pmos"}
+            className={headerTabClass("px-4 py-2 text-sm")}
           >
-            <span className="flex items-center gap-2">
-              <FlaskConical className="h-4 w-4" />
-              PMOS / PCOS
-            </span>
+            <FlaskConical className="h-4 w-4" />
+            PMOS / PCOS
           </button>
           <button
+            type="button"
             onClick={() => switchTab("hrt")}
-            className={`px-4 py-3 text-sm font-medium transition-colors border-b-2 ${
-              activeTab === "hrt"
-                ? "border-pink-400 text-pink-400"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            }`}
+            data-active={activeTab === "hrt"}
+            className={headerTabClass("px-4 py-2 text-sm")}
           >
-            <span className="flex items-center gap-2">
-              <Heart className="h-4 w-4" />
-              HRT Algorithm
-            </span>
+            <Heart className="h-4 w-4" />
+            HRT Algorithm
           </button>
         </div>
       </div>
 
-      {activeTab === "pmos" ? <PmosTab /> : <HrtAlgorithm />}
+      {activeTab === "pmos" ? (
+        <ExportableTabPanel title="PMOS / PCOS">
+          <PmosTab />
+        </ExportableTabPanel>
+      ) : (
+        <ExportableTabPanel title="HRT Algorithm">
+          <HrtAlgorithm />
+        </ExportableTabPanel>
+      )}
     </div>
   );
 }

@@ -59,19 +59,20 @@ export const osteoporosisAlgorithm =
     ],
     "very_high": {
       "any_of": [
-        "At least 2 vertebral fractures",
-        "Coexisting vertebral and hip fracture",
-        "T-score < -3.5",
-        "Hip or vertebral fracture with T-score < -3.0"
+        "T-score < -3.0",
+        "Recent fracture (within 12 months)",
+        "Multiple fractures",
+        "Fracture while on osteoporosis therapy or on bone-harmful drugs (e.g., long-term glucocorticoids)",
+        "High fall risk",
+        "FRAX hip > 4.5% or MOF > 30%"
       ]
     },
     "high": {
       "condition": "No baseline very-high-risk criterion and at least one high-risk criterion",
       "any_of": [
-        "Other fragility fracture, including humeral or pelvic fracture",
-        "Hip or vertebral fracture not meeting very-high-risk criteria",
-        "T-score <= -2.5",
-        "FRAX above applicable national treatment threshold"
+        "T-score <= -2.5 at spine/total hip/femoral neck",
+        "Prior hip or vertebral fragility fracture",
+        "FRAX hip >= 3% or MOF >= 20%"
       ]
     },
     "threshold_note": "Strict < -3.5 retained from supplied table. NOGG separately uses <= -3.5 as a very-high-risk indicator. Do not silently substitute thresholds across guidelines.",

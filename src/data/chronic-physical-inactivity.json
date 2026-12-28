@@ -1,0 +1,29 @@
+{
+  "title": "Chronic Physical Inactivity",
+  "source": "User-provided text",
+  "definitions": {
+    "physical_inactivity": {
+      "description": "Failure to meet the minimum WHO weekly physical activity recommendation for adults.",
+      "weekly_aerobic_activity_minimum_minutes": {"moderate_intensity": 150, "vigorous_intensity": 75},
+      "threshold_logic": "Either intensity target or an equivalent combination of moderate- and vigorous-intensity activity can meet the minimum."
+    },
+    "sedentary_behavior": {
+      "description": "Waking behavior with low energy expenditure while sitting, reclining, or lying down.",
+      "energy_expenditure_met": {"operator": "<=", "value": 1.5},
+      "postures": ["sitting", "reclining", "lying down"],
+      "coexistence": "An adult can meet weekly activity recommendations and still spend long periods sitting at work.",
+      "health_relevance": "Sedentary behavior can affect health across different levels of exercise."
+    }
+  },
+  "proposed_clinical_assessment": {
+    "scope": "The classification debate concerns chronic physical inactivity and its associated deconditioning phenotype.",
+    "persistent_exposure": {
+      "documentation": "Repeated measurements showing activity below the weekly recommendation.",
+      "objective_monitoring": ["accelerometry", "ambulatory step counts"],
+      "proposed_step_count_marker": {"operator": "<", "value": 5000, "unit": "steps/day", "role": "supporting marker of low ambulatory activity"}
+    },
+    "physical_fitness": {
+      "proposed_primary_marker": {"measure": "VO₂peak", "operator": "<", "value": 20, "unit": "percentile", "reference_population": "age- and sex-specific norms"}
+    }
+  }
+}

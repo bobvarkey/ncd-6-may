@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import {
   Settings as SettingsIcon,
-  LayoutDashboard, User, UtensilsCrossed, Pizza, Pill, CalendarDays, TrendingDown, FileText, Syringe, ShieldAlert, FlaskConical, HeartPulse, Bean, Droplet, BookOpen, TableProperties, Activity, BookMarked, TriangleAlert, ArrowLeftRight, MessageSquare, AlertTriangle, Brain, Scale, Shield as ShieldIcon, AlertTriangle as WarningTriangle, Trash2, Search, ChevronDown, X, ChevronsDownUp, ChevronsUpDown, Images, Stethoscope, Eye, Calculator, Bone,
+  LayoutDashboard, User, UtensilsCrossed, Pizza, Pill, CalendarDays, TrendingDown, FileText, Syringe, ShieldAlert, FlaskConical, HeartPulse, Bean, Droplet, BookOpen, TableProperties, Activity, BookMarked, TriangleAlert, ArrowLeftRight, MessageSquare, AlertTriangle, Brain, Scale, Shield as ShieldIcon, AlertTriangle as WarningTriangle, Trash2, Search, ChevronDown, X, ChevronsDownUp, ChevronsUpDown, Images, Stethoscope, Eye, Calculator, Bone, AppWindow,
   type LucideIcon,
 } from "lucide-react";
 
@@ -14,6 +15,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { isSideTabActive } from "@/data/side-nav";
 
 type Item = { title: string; url: string; icon: LucideIcon; keywords?: string };
 type Section = { id: string; label: string; color: string; items: Item[] };
@@ -24,12 +26,14 @@ const SECTIONS: Section[] = [
     label: "Overview",
     color: "text-[#ff6b35]",
     items: [
-      { title: "Dashboard", url: "/", icon: LayoutDashboard },
+      { title: "Dashboard", url: "/db/dashboard", icon: LayoutDashboard },
       { title: "Patient", url: "/patient", icon: User },
       { title: "Summary", url: "/summary", icon: FileText },
       { title: "Progress", url: "/progress", icon: TrendingDown },
       { title: "Image Gallery", url: "/images", icon: Images, keywords: "figures diagrams algorithms" },
-      { title: "Settings", url: "/settings", icon: SettingsIcon, keywords: "offline mode theme dark light text size accessibility sync" },
+      { title: "Clinical Apps", url: "/clinical-apps", icon: AppWindow, keywords: "external companion apps dementia endocrine diabetes epilepsy gait falls ms multiple sclerosis myositis myopathy neuropathy oncology oncology meds radiology rheumatology rheum stroke" },
+       { title: "Settings", url: "/settings", icon: SettingsIcon, keywords: "offline mode theme dark light text size accessibility sync" },
+       { title: "Account & Subscription", url: "/subscription", icon: User, keywords: "login sign in pro plan trial payment" },
     ],
   },
   {
@@ -51,7 +55,7 @@ const SECTIONS: Section[] = [
       { title: "Insulin Titration", url: "/insulin-titration", icon: Syringe, keywords: "basal bolus" },
       { title: "Sliding Scale Insulin", url: "/sliding-scale", icon: TableProperties },
       { title: "Iron Calculator", url: "/anemia?tab=iron", icon: Syringe, keywords: "ferritin tsat ganzoni iron deficit" },
-      { title: "GLP-1 Administration", url: "/glp1-administration", icon: Droplet, keywords: "semaglutide tirzepatide" },
+      { title: "GLP-1 Administration", url: "/obesity/glp1-dosing", icon: Droplet, keywords: "semaglutide tirzepatide" },
       { title: "Drug Schedule", url: "/drug-schedule", icon: CalendarDays, keywords: "schedule dates injection sites side effects semaglutide tirzepatide" },
       { title: "Drug Calculator", url: "/drug-calculator", icon: Calculator, keywords: "glp1 dose weight bmi titration injection sites semaglutide tirzepatide" },
 
@@ -68,7 +72,9 @@ const SECTIONS: Section[] = [
       { title: "Prediabetes", url: "/prediabetes", icon: HeartPulse },
       { title: "Hypo Risk Score", url: "/hypo-risk", icon: ShieldAlert },
       { title: "Renal Dosing", url: "/renal-dosing", icon: FlaskConical, keywords: "egfr ckd mehran pci cin" },
+      { title: "KDIGO eGFR", url: "/gfr-calculator", icon: Calculator, keywords: "ckd-epi bsa kidney function" },
       { title: "CKD Guideline", url: "/ckd-guideline", icon: Bean, keywords: "kdigo" },
+      { title: "Bone health / Osteoporosis", url: "/osteoporosis", icon: Bone, keywords: "dxa frax t-score bone seiomm nogg fracture" },
       { title: "Bone Health", url: "/bone-health", icon: Bone, keywords: "osteoporosis fracture risk assessment romosozumab teriparatide denosumab bisphosphonate" },
     ],
   },
@@ -91,8 +97,8 @@ const SECTIONS: Section[] = [
     label: "Perioperative & Acute",
     color: "text-[#00b894]",
     items: [
-      { title: "Perioperative Tools", url: "/perioperative-calculators", icon: Stethoscope, keywords: "rcri asa mallampati caprini apgar med management" },
-      { title: "cSDH Risk", url: "/perioperative-calculators#csdh", icon: Brain, keywords: "chronic subdural hematoma neurosurgery neuro assessment" },
+      { title: "Perioperative Scores", url: "/perioperative-calculators", icon: Stethoscope, keywords: "rcri asa mallampati caprini apgar stop-bang" },
+      { title: "cSDH", url: "/perioperative-calculators#csdh", icon: Brain, keywords: "chronic subdural hematoma perioperative plan neurosurgery" },
       { title: "AKI / AKD Criteria", url: "/aki-criteria", icon: Activity, keywords: "acute kidney injury renal kdigo rifle akd" },
     ],
   },
@@ -154,17 +160,35 @@ function matches(item: Item, q: string) {
   );
 }
 
+function sectionMatchesRoute(section: Section, pathname: string, search: string, hash: string) {
+  return section.items.some((item) => isSideTabActive(item.url, pathname, search, hash));
+}
+
 export function AppSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
+  const location = useLocation();
+  const activeSectionId =
+    SECTIONS.find((section) => sectionMatchesRoute(section, location.pathname, location.search, location.hash))?.id ??
+    null;
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState<Record<string, boolean>>(() => {
     const stored = loadState();
-    // default: everything open unless persisted
+    // Major sections start closed. A saved choice is kept; the active route's group is opened below.
     const initial: Record<string, boolean> = {};
-    SECTIONS.forEach((s) => (initial[s.id] = stored[s.id] ?? true));
+    SECTIONS.forEach((s) => (initial[s.id] = stored[s.id] ?? false));
+    if (activeSectionId) initial[activeSectionId] = true;
     return initial;
   });
+  const seenRoute = useRef<string | null>(null);
+
+  useEffect(() => {
+    const routeKey = `${location.pathname}${location.search}${location.hash}`;
+    if (seenRoute.current === routeKey) return;
+    seenRoute.current = routeKey;
+    if (!activeSectionId) return;
+    setOpen((prev) => (prev[activeSectionId] ? prev : { ...prev, [activeSectionId]: true }));
+  }, [location.pathname, location.search, location.hash, activeSectionId]);
 
   useEffect(() => {
     saveState(open);
@@ -252,7 +276,7 @@ export function AppSidebar() {
 
         {filtered.map((section) => {
           // While searching, force sections open so matches are visible.
-          const isOpen = query ? true : open[section.id] ?? true;
+          const isOpen = query ? true : open[section.id] ?? false;
           return (
             <SidebarGroup key={section.id} className="py-1">
               {collapsed ? (

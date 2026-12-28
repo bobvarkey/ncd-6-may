@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { AbbrText } from "@/components/AbbreviationHover";
+import { METANEPHRINE_SAMPLING_CLAUSE } from "@/lib/secondary-htn-sampling";
+import { PPGL_LABEL } from "@/lib/ppgl";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,6 +21,7 @@ import {
   Stethoscope,
   Info,
 } from "lucide-react";
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 // Category colors for hypertension (orange theme)
 const categoryColors = {
@@ -264,13 +267,13 @@ const secondaryHtnChecklist: SecondaryHtnItem[] = [
     id: "adrenal_mass",
     category: "Radiology",
     feature: "Adrenal incidentaloma",
-    workup: "Hormonal workup for pheochromocytoma, aldosteronism, Cushing's",
+    workup: `Hormonal workup for ${PPGL_LABEL}, aldosteronism, Cushing's`,
   },
   {
     id: "episodic_htn",
     category: "Symptoms",
     feature: "Episodic hypertension with sweating, palpitations, headache",
-    workup: "Plasma free or urinary fractionated metanephrines",
+    workup: `Screen for ${PPGL_LABEL}: plasma free or urinary fractionated metanephrines — ${METANEPHRINE_SAMPLING_CLAUSE}`,
   },
   {
     id: "cushing_features",
@@ -402,6 +405,10 @@ export default function HypertensionAssessment() {
 
   return (
     <div className="space-y-6">
+      <SectionImageLinks
+        heading="Hypertension charts"
+        images={["htn-algorithm-steps", "htn-comorbidity-matrix", "haaland-mnemonic"]}
+      />
       {/* GFR Calculator */}
       <Card className="border-2 border-warning/20">
         <CardHeader className="pb-3">

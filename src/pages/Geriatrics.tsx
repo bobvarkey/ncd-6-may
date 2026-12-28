@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -26,11 +26,13 @@ import {
   AlertCircle,
   ExternalLink,
   Image as ImageIcon
-} from "lucide-react";
+, Copy, Download} from "lucide-react";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
-import { ClinicalFrailtyScale } from "@/components/ClinicalFrailtyScale";
+import { FrailtySection } from "@/components/FrailtySection";
+import { CHRONIC_PHYSICAL_INACTIVITY_ID } from "@/components/ChronicPhysicalInactivityReference";
 
 // ── Risk Flag Checklist ──
 const RISK_FLAGS = [
@@ -590,10 +592,25 @@ function FragilityFractures() {
               to="/osteoporosis"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:text-primary/80 underline decoration-dotted underline-offset-2"
             >
-              Open interactive bone-health algorithm →
+              Open interactive v3 algorithm →
             </Link>
-            <ImageLink imageId="structured-hypercortisolism-screen" label="View Structured Hypercortisolism Screen →" />
+            <Link
+              to="/bone-health"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:text-primary/80 underline decoration-dotted underline-offset-2"
+            >
+              Open Bone Health page →
+            </Link>
           </div>
+          <SectionImageLinks
+            heading="Fracture and bone charts"
+            images={[
+              "osteoporosis-treatment-approach",
+              "osteoporosis-algorithm",
+              "osteoporosis-algorithm-flowchart-v3",
+              "fragility-fracture-management-guide",
+              "structured-hypercortisolism-screen",
+            ]}
+          />
         </CardContent>
       </Card>
     </div>
@@ -611,6 +628,16 @@ export default function Geriatrics() {
     if (tab === "fractures") setActiveTab("fractures");
     if (tab === "frailty") setActiveTab("frailty");
   });
+
+  useEffect(() => {
+    const hash = window.location.hash.replace("#", "");
+    if (hash !== CHRONIC_PHYSICAL_INACTIVITY_ID) return;
+    setActiveTab("frailty");
+    const timer = window.setTimeout(() => {
+      document.getElementById(hash)?.scrollIntoView({ block: "start" });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <div className="space-y-6 p-4 md:p-6 max-w-4xl">
@@ -654,7 +681,7 @@ export default function Geriatrics() {
         </TabsContent>
 
         <TabsContent value="frailty" className="mt-6">
-          <ClinicalFrailtyScale />
+          <FrailtySection />
         </TabsContent>
 
         <TabsContent value="fractures" className="mt-6">

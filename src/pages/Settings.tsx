@@ -26,6 +26,7 @@ import { listConflicts, resolveConflict, type OfflineRecord } from "@/lib/offlin
 import { downloadBackup, importBackupFromFile, type ImportMode } from "@/lib/offline/backup";
 import { useToast } from "@/hooks/use-toast";
 import Seo from "@/components/Seo";
+import AiKeySettings from "@/components/AiKeySettings";
 
 const TEXT_SCALE_KEY = "ncd-text-scale";
 const SCALES = [
@@ -142,6 +143,8 @@ export default function Settings() {
           <p className="text-muted-foreground">Offline availability, appearance and accessibility.</p>
         </header>
 
+        <AiKeySettings />
+
         {/* Connection status */}
         <Card>
           <CardHeader className="pb-3">
@@ -154,8 +157,8 @@ export default function Settings() {
             </CardTitle>
             <CardDescription>
               {pending > 0
-                ? `${pending} change${pending === 1 ? "" : "s"} waiting to sync.`
-                : "All local changes are synced."}
+                ? `${pending} local change${pending === 1 ? "" : "s"} waiting to be stored.`
+                : "All clinical data is stored on this device."}
               {lastSyncAt ? ` Last sync ${new Date(lastSyncAt).toLocaleString()}.` : ""}
             </CardDescription>
           </CardHeader>
@@ -215,7 +218,7 @@ export default function Settings() {
                 </li>
                 <li>
                   <Badge variant="outline" className="mr-1">Cloud</Badge>
-                  Subscription / purchase checks
+                   Sign-in, subscription, renewal, and purchase checks
                 </li>
                 <li>
                   <Badge variant="outline" className="mr-1">Cloud</Badge>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,23 @@ import {
   GitBranch, ChevronRight, ChevronDown, RotateCcw, Gauge, CheckCircle, Brain, Baby,
 } from "lucide-react";
 import HtnAlgorithmFlowchart from "@/components/hypertension/HtnAlgorithmFlowchart";
+import { METANEPHRINE_SAMPLING_CLAUSE } from "@/lib/secondary-htn-sampling";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
+import ZoomableImage from "@/components/ZoomableImage";
+import resistantHtnStepwise from "@/assets/resistant-htn-stepwise.webp";
+import resistantHtnAddOn from "@/assets/resistant-htn-add-on-algorithm.webp";
+import {
+  RESISTANT_HTN_STEPWISE_ALT,
+  RESISTANT_HTN_STEPWISE_HEADING,
+  RESISTANT_HTN_STEPWISE_ID,
+} from "./resistantHtnStepwise";
+import {
+  RESISTANT_HTN_ADD_ON_ALT,
+  RESISTANT_HTN_ADD_ON_HEADING,
+  RESISTANT_HTN_ADD_ON_ID,
+} from "./resistantHtnAddOn";
+import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import { AbbreviationHover } from "@/components/AbbreviationHover";
 const AbbrText = ({ text }: { text: string }) => <AbbreviationHover term={text}>{text}</AbbreviationHover>;
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -435,7 +451,7 @@ const checklistItems: ChecklistItem[] = [
   {
     id: 'pheochromocytoma',
     condition: 'Pheochromocytoma / Paraganglioma',
-    tests: ['Plasma free metanephrines', '24-hour urinary metanephrines', 'Adrenal CT/MRI', 'Genetic testing if indicated'],
+    tests: [`Plasma free metanephrines — ${METANEPHRINE_SAMPLING_CLAUSE}`, '24-hour urinary fractionated metanephrines', 'Adrenal CT/MRI', 'Genetic testing if indicated'],
     icon: <Syringe className="h-5 w-5" />,
     category: 'endocrine'
   },
@@ -779,26 +795,37 @@ export default function HypertensionTreatment() {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  useEffect(() => {
+    const hash = window.location.hash.replace("#", "");
+    if (hash !== RESISTANT_HTN_STEPWISE_ID && hash !== RESISTANT_HTN_ADD_ON_ID) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(hash)?.scrollIntoView({ block: "start" });
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <div className="space-y-6">
       {/* Quick Navigation Tabs */}
       <div className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 pb-2 pt-2 w-full min-w-0">
-        <div className="flex flex-wrap gap-1.5">
+        <div className={headerTabListClass}>
           {sections.map((s) => (
             <button
               key={s.id}
+              type="button"
               onClick={() => scrollToSection(s.id)}
-              className={`px-3 py-1.5 text-xs rounded-full border transition-all whitespace-nowrap ${
-                activeSection === s.id
-                  ? "bg-gradient-to-r from-pink-500 to-rose-500 text-white border-transparent shadow-md"
-                  : "bg-muted/50 text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
-              }`}
+              data-active={activeSection === s.id}
+              className={headerTabClass("rounded-full")}
             >
               {s.icon} {s.label}
             </button>
           ))}
         </div>
       </div>
+      <SectionImageLinks
+        heading="Treatment charts"
+        images={["tamp-dcmi", "htn-algorithm-steps", "htn-comorbidity-matrix"]}
+      />
       {/* TAMP-DCMI: Resistant HTN */}
       <Card id="htn-section-tamp-dcmi" className="border-2 border-warning/20 overflow-hidden">
         <CardHeader className="pb-3">
@@ -808,8 +835,38 @@ export default function HypertensionTreatment() {
           </div>
           <p className="text-xs text-muted-foreground">Mnemonic-based escalation guide (tap to open full size)</p>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-4">
           <ImageLink imageId="tamp-dcmi" label="View TAMP-DCMI Resistant HTN Guide →" />
+          <section
+            id={RESISTANT_HTN_STEPWISE_ID}
+            aria-labelledby={`${RESISTANT_HTN_STEPWISE_ID}-heading`}
+            className="scroll-mt-28 space-y-3"
+          >
+            <h2 id={`${RESISTANT_HTN_STEPWISE_ID}-heading`} className="text-base font-semibold text-foreground">
+              {RESISTANT_HTN_STEPWISE_HEADING}
+            </h2>
+            <ZoomableImage
+              src={resistantHtnStepwise}
+              alt={RESISTANT_HTN_STEPWISE_ALT}
+              className="w-full rounded-lg border border-border object-contain"
+              wrapperClassName="mx-auto max-w-4xl"
+            />
+          </section>
+          <section
+            id={RESISTANT_HTN_ADD_ON_ID}
+            aria-labelledby={`${RESISTANT_HTN_ADD_ON_ID}-heading`}
+            className="scroll-mt-28 space-y-3"
+          >
+            <h2 id={`${RESISTANT_HTN_ADD_ON_ID}-heading`} className="text-base font-semibold text-foreground">
+              {RESISTANT_HTN_ADD_ON_HEADING}
+            </h2>
+            <ZoomableImage
+              src={resistantHtnAddOn}
+              alt={RESISTANT_HTN_ADD_ON_ALT}
+              className="w-full rounded-lg border border-border object-contain"
+              wrapperClassName="mx-auto max-w-4xl"
+            />
+          </section>
         </CardContent>
       </Card>
 
@@ -988,7 +1045,7 @@ export default function HypertensionTreatment() {
               </TableHeader>
               <TableBody>
                 {drugData.map((row, index) => (
-                  <TableRow key={index} className="hover:bg-muted/50">
+                  <TableRow key={index} className="hover:bg-gradient-to-r hover:from-pink-50 hover:to-rose-50 transition-all">
                     <TableCell>
                       <Badge variant="outline" className={getPotencyColor(row.potency)}>
                         {row.potency}

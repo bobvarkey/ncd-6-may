@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Calculator, Copy, Syringe, AlertTriangle } from "lucide-react";
+import { Calculator, Copy, Download, Syringe, AlertTriangle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { toast } from "@/hooks/use-toast";
 import { GLP1_PRODUCTS, SITE_ROTATION } from "@/data/glp1-schedules";
@@ -117,6 +117,25 @@ const DrugCalculator = () => {
     toast({ title: "Recommendation copied" });
   };
 
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    await copy();
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleDownload = () => {
+    const text = "GLP-1 Drug Calculator - Clinical Reference";
+    const blob = new Blob([text], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `drug-calculator-${new Date().toISOString().split("T")[0]}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-6 space-y-6">
       <Seo
@@ -125,6 +144,15 @@ const DrugCalculator = () => {
       />
 
       <header className="space-y-1">
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={handleCopy}>
+              <Copy className="h-4 w-4 mr-1" />
+              {copied ? "Copied!" : "Copy"}
+            </Button>
+            <Button variant="outline" size="sm" onClick={handleDownload}>
+              <Download className="h-4 w-4 mr-1" />
+            </Button>
+          </div>
         <h1 className="flex items-center gap-2 text-2xl font-semibold">
           <Calculator className="h-6 w-6 text-primary" />
           Drug Calculator

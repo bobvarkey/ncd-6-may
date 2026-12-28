@@ -4,10 +4,8 @@ import {
   Activity, Droplet, Droplets, Heart, Scale, Syringe, Dna, FileText, Info,
   ChevronDown, Upload, Sparkles, Calculator, Stethoscope, FileSearch, UtensilsCrossed,
   Scan, CheckCircle2, X, AlertTriangle, Weight, AirVent, Filter, Moon, Bug, Shield,
-  Zap, Sun, Microscope, ArrowRight, FlaskConical, User, Scissors, Brain, Bone,
-  Settings as SettingsIcon, LayoutDashboard, Pizza, Pill, CalendarDays, TrendingDown,
-  ShieldAlert, HeartPulse, Bean, BookOpen, TableProperties, BookMarked, TriangleAlert as WarningTriangle,
-  MessageSquare, Trash2, Images, Eye, ArrowLeft,
+  Zap, Sun, Microscope, ArrowRight, User, Scissors, Brain, Bone, TrendingDown, ArrowLeft,
+  Images, AppWindow, ExternalLink,
 } from "lucide-react";
 import ZoomableImage from "@/components/ZoomableImage";
 import ImageUploadAnalyzer from "@/components/ImageUploadAnalyzer";
@@ -29,8 +27,8 @@ import {
 import Seo from "@/components/Seo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import OfflineStatusBadge from "@/components/OfflineStatusBadge";
-import { CollapsibleHomeSections } from "@/components/CollapsibleHomeSections";
-import { PrimaryNavGrid } from "@/components/PrimaryNavGrid";
+import { AllNavigation } from "@/components/AllNavigation";
+import { ClinicalAppsGrid } from "@/components/ClinicalAppsGrid";
 import { ENTRY_TONES, type EntryTone } from "@/lib/entry-tones";
 import { cn } from "@/lib/utils";
 
@@ -293,158 +291,6 @@ function OCRUpload({ onValuesExtracted }: OCRUploadProps) {
         </CollapsibleContent>
       </Card>
     </Collapsible>
-  );
-}
-
-
-// ── Sidebar Navigation sections, moved to the homepage after sidebar removal ──
-
-type SidebarNavItem = { title: string; url: string; icon: React.ComponentType<{ className?: string }>; tone: EntryTone; keywords?: string };
-type SidebarNavSection = { id: string; label: string; tone: EntryTone; icon: React.ComponentType<{ className?: string }>; items: SidebarNavItem[] };
-
-const SIDEBAR_NAV_SECTIONS: SidebarNavSection[] = [
-  {
-    id: "overview",
-    label: "Overview",
-    tone: "orange",
-    icon: LayoutDashboard,
-    items: [
-      { title: "Dashboard", url: "/", icon: LayoutDashboard, tone: "orange" },
-      { title: "Patient", url: "/patient", icon: User, tone: "sky" },
-      { title: "Summary", url: "/summary", icon: FileText, tone: "violet" },
-      { title: "Progress", url: "/progress", icon: TrendingDown, tone: "teal" },
-      { title: "Image Gallery", url: "/images", icon: Images, tone: "fuchsia", keywords: "figures diagrams algorithms" },
-      { title: "Settings", url: "/settings", icon: SettingsIcon, tone: "slate", keywords: "offline mode theme dark light text size accessibility sync" },
-    ],
-  },
-  {
-    id: "diet",
-    label: "Diet & Lifestyle",
-    tone: "amber",
-    icon: UtensilsCrossed,
-    items: [
-      { title: "Foods", url: "/foods", icon: UtensilsCrossed, tone: "amber" },
-      { title: "Plate Method", url: "/plate", icon: Pizza, tone: "lime" },
-      { title: "Diet Plan", url: "/diet-plan", icon: CalendarDays, tone: "orange" },
-    ],
-  },
-  {
-    id: "medications",
-    label: "Medications & Insulin",
-    tone: "fuchsia",
-    icon: Pill,
-    items: [
-      { title: "Medications", url: "/medications", icon: Pill, tone: "fuchsia" },
-      { title: "Insulin Titration", url: "/insulin-titration", icon: Syringe, tone: "rose", keywords: "basal bolus" },
-      { title: "Sliding Scale Insulin", url: "/sliding-scale", icon: TableProperties, tone: "orange" },
-      { title: "Iron Calculator", url: "/anemia?tab=iron", icon: Syringe, tone: "amber", keywords: "ferritin tsat ganzoni iron deficit" },
-      { title: "Steroid Taper", url: "/steroid-taper", icon: TrendingDown, tone: "orange", keywords: "glucocorticoid prednisolone adrenal insufficiency hpa cortisol" },
-      { title: "GLP-1 Administration", url: "/glp1-administration", icon: Droplet, tone: "indigo", keywords: "semaglutide tirzepatide" },
-      { title: "Drug Schedule", url: "/drug-schedule", icon: CalendarDays, tone: "violet", keywords: "schedule dates injection sites side effects semaglutide tirzepatide" },
-      { title: "Drug Calculator", url: "/drug-calculator", icon: Calculator, tone: "sky", keywords: "glp1 dose weight bmi titration injection sites semaglutide tirzepatide" },
-      { title: "GLP-1 Screening", url: "/glp1-screening", icon: Eye, tone: "cyan", keywords: "prescreen pre-screen eligibility contraindication naion optic nerve glaucoma retinopathy semaglutide tirzepatide" },
-      { title: "GLP-1 Pre-Initiation Screener", url: "/glp1-prescreen", icon: Syringe, tone: "emerald", keywords: "glp1 prescreening pre-initiation wizard mtc men2 pancreatitis scoff eating disorder dpp4 hypoglycaemia sarcopenia referral" },
-      { title: "Insulin Therapy", url: "/insulin-therapy", icon: BookMarked, tone: "rose" },
-    ],
-  },
-  {
-    id: "risk",
-    label: "Risk & Renal",
-    tone: "indigo",
-    icon: ShieldAlert,
-    items: [
-      { title: "Prediabetes", url: "/prediabetes", icon: HeartPulse, tone: "amber" },
-      { title: "Hypo Risk Score", url: "/hypo-risk", icon: ShieldAlert, tone: "rose" },
-      { title: "Renal Dosing", url: "/renal-dosing", icon: FlaskConical, tone: "orange", keywords: "egfr ckd mehran pci cin" },
-      { title: "CKD Guideline", url: "/ckd-guideline", icon: Bean, tone: "cyan", keywords: "kdigo" },
-    ],
-  },
-  {
-    id: "algorithms",
-    label: "Algorithms & Guides",
-    tone: "orange",
-    icon: BookOpen,
-    items: [
-      { title: "Daily Management", url: "/daily-management", icon: BookOpen, tone: "orange" },
-      { title: "Type 1 DM", url: "/type1-management", icon: Activity, tone: "teal" },
-      { title: "T1D Pitfalls", url: "/type1-pitfalls", icon: WarningTriangle, tone: "rose" },
-      { title: "T2D Transition", url: "/type2-transition", icon: ArrowRight, tone: "violet" },
-      { title: "T1D Treatment Algorithm", url: "/type1-treatment-algorithm", icon: Brain, tone: "indigo" },
-      { title: "T2D Treatment Algorithm", url: "/type2-treatment-algorithm", icon: Brain, tone: "sky" },
-      { title: "Hyperglycemic Emergency", url: "/hyperglycemic-emergency", icon: AlertTriangle, tone: "fuchsia", keywords: "dka hhs" },
-    ],
-  },
-  {
-    id: "perioperative",
-    label: "Perioperative & Acute",
-    tone: "teal",
-    icon: Stethoscope,
-    items: [
-      { title: "Perioperative Tools", url: "/perioperative-calculators", icon: Stethoscope, tone: "indigo", keywords: "rcri asa mallampati caprini apgar med management" },
-      { title: "cSDH Risk", url: "/perioperative-calculators#csdh", icon: Brain, tone: "violet", keywords: "chronic subdural hematoma neurosurgery neuro assessment" },
-      { title: "AKI / AKD Criteria", url: "/aki-criteria", icon: Activity, tone: "orange", keywords: "acute kidney injury renal kdigo rifle akd" },
-    ],
-  },
-  {
-    id: "legal",
-    label: "Legal & Support",
-    tone: "slate",
-    icon: Shield,
-    items: [
-      { title: "Feedback & Tips", url: "/feedback", icon: MessageSquare, tone: "sky" },
-      { title: "Disclaimer", url: "/disclaimer", icon: WarningTriangle, tone: "amber" },
-      { title: "Privacy Policy", url: "/privacy", icon: Shield, tone: "indigo" },
-      { title: "Terms of Service", url: "/terms", icon: Scale, tone: "slate" },
-      { title: "Delete My Data", url: "/delete-account", icon: Trash2, tone: "rose" },
-    ],
-  },
-];
-
-const FULL_NAV_SECTIONS_STORAGE_KEY = "ncd_home_full_nav_sections_open";
-
-function SidebarNavGrid() {
-  return (
-    <section aria-labelledby="full-navigation-heading" className="space-y-8">
-      <div className="flex items-center gap-2">
-        <LayoutDashboard className="h-5 w-5 text-primary" />
-        <h2 id="full-navigation-heading" className="text-lg font-semibold">Full App Navigation</h2>
-      </div>
-      <CollapsibleHomeSections
-        storageKey={FULL_NAV_SECTIONS_STORAGE_KEY}
-        sections={SIDEBAR_NAV_SECTIONS}
-        renderItems={(section) => (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-            {section.items.map((item) => {
-              const Icon = item.icon;
-              const tone = ENTRY_TONES[item.tone];
-              return (
-                <Link key={item.url + item.title} to={item.url} className="group block">
-                  <div
-                    className={cn(
-                      "relative h-full p-3.5 rounded-xl border transition-all duration-200 overflow-hidden",
-                      tone.card,
-                    )}
-                  >
-                    <div className={cn("absolute top-0 left-0 right-0 h-0.5", tone.bar)} />
-                    <div className="flex items-start gap-3">
-                      <div className={cn("w-8 h-8 rounded-lg flex items-center justify-center shrink-0", tone.iconWrap)}>
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <h3 className={cn("text-sm font-medium text-foreground transition-colors truncate", tone.titleHover)}>{item.title}</h3>
-                        {item.keywords && (
-                          <p className="text-[10px] text-muted-foreground mt-0.5 line-clamp-1">{item.keywords}</p>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        )}
-      />
-    </section>
   );
 }
 
@@ -758,6 +604,58 @@ const DiseaseCard = React.memo(function DiseaseCard({ title, description, icon, 
   );
 });
 
+/**
+ * Same tile as DiseaseCard, for a destination outside this app.
+ * No description line — the label is the whole card.
+ */
+const ExternalDiseaseCard = React.memo(function ExternalDiseaseCard({
+  title,
+  icon,
+  href,
+  tone,
+}: {
+  title: string;
+  icon: React.ReactNode;
+  href: string;
+  tone: EntryTone;
+}) {
+  const t = ENTRY_TONES[tone];
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+    >
+      <div
+        className={cn(
+          "relative h-full p-4 rounded-xl border transition-all duration-200 cursor-pointer overflow-hidden",
+          t.card,
+        )}
+      >
+        <div className={cn("absolute top-0 left-0 right-0 h-1", t.bar)} />
+        <div className="relative flex items-start gap-3">
+          <div
+            className={cn(
+              "w-10 h-10 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform",
+              t.iconWrap,
+            )}
+          >
+            <span className="[&_svg]:text-white">{icon}</span>
+          </div>
+          <div className="min-w-0 flex-1">
+            <h3 className={cn("text-sm font-semibold text-foreground transition-colors", t.titleHover)}>
+              {title}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </h3>
+          </div>
+          <ExternalLink className="h-3.5 w-3.5 text-muted-foreground/50 shrink-0 mt-0.5" aria-hidden="true" />
+        </div>
+      </div>
+    </a>
+  );
+});
+
 // ── Section Group ──
 interface DiseaseGroupProps {
   title: string;
@@ -821,13 +719,25 @@ const QuickAction = React.memo(function QuickAction({ title, description, icon, 
   );
 });
 
+// Homepage topic tabs. Radix Tabs keeps role=tablist and arrow-key navigation.
+const HOME_TABS = [
+  { value: "quick-actions",      label: "Quick Actions",           Icon: Calculator },
+  { value: "common-calculators", label: "Common Calculators",      Icon: Calculator },
+  { value: "cardiometabolic",    label: "Cardiometabolic & Renal", Icon: Heart },
+  { value: "specialty",          label: "Specialty Medicine",      Icon: Dna },
+  { value: "infections",         label: "Infections & General",    Icon: Bug },
+  { value: "clinical-apps",      label: "Clinical Apps",           Icon: AppWindow },
+] as const;
+
 const QUICK_ACCESS: { to: string; label: string; desc: string; Icon: typeof Droplets; tone: EntryTone }[] = [
   { to: "/diabetes",     label: "Diabetes",     desc: "ADA 2026 algorithms & meds",  Icon: Droplets, tone: "teal" },
   { to: "/hypertension", label: "Hypertension", desc: "ESC/ESH assessment & Rx",     Icon: Heart, tone: "rose" },
   { to: "/lipids",       label: "Lipids",       desc: "ASCVD risk & LDL targets",    Icon: Droplet, tone: "amber" },
-  { to: "/infections?tab=csdh", label: "cSDH Risk", desc: "Neuro-perioperative plan",  Icon: Brain, tone: "indigo" },
-  { to: "/renal-dosing#egfr", label: "Renal eGFR", desc: "KDIGO eGFR + UACR",        Icon: Calculator, tone: "orange" },
+  { to: "/obesity/bmi-calculator", label: "Body weight issues", desc: "BMI, obesity & GLP-1 tools", Icon: Weight, tone: "violet" },
+  { to: "/anemia?tab=iron", label: "Iron Calculator", desc: "Iron deficit & replacement", Icon: Syringe, tone: "orange" },
   { to: "/gfr-calculator",    label: "eGFR + BSA",  desc: "CKD-EPI with optional BSA", Icon: Activity, tone: "cyan" },
+  { to: "/images",         label: "Image Gallery", desc: "Figures, diagrams & algorithms", Icon: Images, tone: "emerald" },
+  { to: "/clinical-apps",  label: "Clinical Apps", desc: "Companion apps, A–Z", Icon: AppWindow, tone: "cyan" },
 ];
 
 function QuickAccessPanel() {
@@ -840,7 +750,7 @@ function QuickAccessPanel() {
         <span className="text-xs text-muted-foreground hidden sm:inline">One-click jumps</span>
       </div>
       <nav aria-label="Quick access shortcuts">
-        <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <ul className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-2.5">
           {QUICK_ACCESS.map(({ to, label, desc, Icon, tone }) => {
             const t = ENTRY_TONES[tone];
             return (
@@ -891,7 +801,7 @@ export default function Home() {
       title: "cSDH Risk Assessment",
       description: "Structured perioperative assessment for chronic subdural hematoma",
       icon: <Brain className="h-4 w-4" />,
-      to: "/infections?tab=csdh",
+      to: "/perioperative-calculators#csdh",
       tone: "violet",
     },
     {
@@ -986,8 +896,6 @@ export default function Home() {
         {/* Quick Access — one-click jumps to core sections */}
         <QuickAccessPanel />
 
-        <PrimaryNavGrid />
-
         {/* Image Upload + Analyzer — prominent at top */}
         <ImageUploadAnalyzer />
 
@@ -996,19 +904,20 @@ export default function Home() {
 
         {/* ── Tabbed topic navigation ── */}
         <Tabs defaultValue="quick-actions">
-          <TabsList className="w-full max-w-full min-w-0 h-auto flex flex-wrap justify-start gap-1.5 p-1.5 bg-muted/40">
-            <TabsTrigger value="quick-actions" className={cn("flex-1 min-w-0 h-auto py-2 whitespace-normal", ENTRY_TONES.violet.tab)}>
-              <Calculator className="h-4 w-4 mr-1.5 shrink-0" /> Quick Actions
-            </TabsTrigger>
-            <TabsTrigger value="cardiometabolic" className={cn("flex-1 min-w-0 h-auto py-2 whitespace-normal", ENTRY_TONES.rose.tab)}>
-              <Heart className="h-4 w-4 mr-1.5 shrink-0" /> Cardiometabolic & Renal
-            </TabsTrigger>
-            <TabsTrigger value="specialty" className={cn("flex-1 min-w-0 h-auto py-2 whitespace-normal", ENTRY_TONES.emerald.tab)}>
-              <Dna className="h-4 w-4 mr-1.5 shrink-0" /> Specialty Medicine
-            </TabsTrigger>
-            <TabsTrigger value="infections" className={cn("flex-1 min-w-0 h-auto py-2 whitespace-normal", ENTRY_TONES.amber.tab)}>
-              <Bug className="h-4 w-4 mr-1.5 shrink-0" /> Infections & General
-            </TabsTrigger>
+          <TabsList
+            aria-label="Home page topics"
+            className="grid w-full grid-cols-2 gap-2 p-2 sm:grid-cols-3 xl:grid-cols-6"
+          >
+            {HOME_TABS.map(({ value, label, Icon }) => (
+              <TabsTrigger
+                key={value}
+                value={value}
+                className="h-auto min-h-[3.5rem] w-full justify-start gap-2 whitespace-normal rounded-xl border px-3 py-2 text-left text-xs leading-snug md:text-sm"
+              >
+                <Icon className="h-4 w-4 shrink-0" />
+                <span className="min-w-0">{label}</span>
+              </TabsTrigger>
+            ))}
           </TabsList>
 
           {/* Quick Actions tab */}
@@ -1024,6 +933,86 @@ export default function Home() {
                 ))}
               </div>
             </section>
+          </TabsContent>
+
+          {/* Common Calculators tab */}
+          <TabsContent value="common-calculators" className="mt-4">
+            <DiseaseGroup title="Common Calculators" icon={<Calculator className="h-3.5 w-3.5 text-cyan-500" />}>
+              <DiseaseCard
+                title="CTS Grading (Bland)"
+                description="Guided Bland grading for carpal tunnel syndrome with an NCS report impression"
+                icon={<Activity className="h-5 w-5" />}
+                to="/calculators"
+                tone="cyan"
+                badge="NCS"
+              />
+              <DiseaseCard
+                title="House–Brackmann"
+                description="Facial nerve grading for facial palsy, grades I–VI with a clinical impression"
+                icon={<Activity className="h-5 w-5" />}
+                to="/calculators?tab=house-brackmann"
+                tone="indigo"
+                badge="Facial"
+              />
+              <DiseaseCard
+                title="ABI Calculator"
+                description="Ankle–brachial index with PAD categories and a report impression"
+                icon={<Activity className="h-5 w-5" />}
+                to="/calculators?tab=abi"
+                tone="rose"
+                badge="Vascular"
+              />
+              <DiseaseCard
+                title="CEAP Classification"
+                description="Chronic venous disease grading with photo-based clinical classes and a report"
+                icon={<Activity className="h-5 w-5" />}
+                to="/calculators?tab=ceap"
+                tone="violet"
+                badge="Venous"
+              />
+              <DiseaseCard
+                title="BMI Calculator"
+                description="Body mass index with WHO, Asian-Pacific and Indian thresholds"
+                icon={<Weight className="h-5 w-5" />}
+                to="/obesity/bmi-calculator"
+                tone="violet"
+              />
+              <DiseaseCard
+                title="eGFR + KDIGO Staging"
+                description="CKD-EPI 2021 eGFR with optional BSA and KDIGO staging"
+                icon={<Activity className="h-5 w-5" />}
+                to="/gfr-calculator"
+                tone="orange"
+                badge="KDIGO"
+              />
+              <DiseaseCard
+                title="ASCVD Risk"
+                description="10-year atherosclerotic cardiovascular disease risk estimate"
+                icon={<Heart className="h-5 w-5" />}
+                to="/ascvd-risk"
+                tone="fuchsia"
+              />
+              <DiseaseCard
+                title="Iron Calculator"
+                description="Iron deficit and replacement dosing (Ganzoni)"
+                icon={<Syringe className="h-5 w-5" />}
+                to="/anemia?tab=iron"
+                tone="amber"
+              />
+              <DiseaseCard
+                title="Steroid Taper"
+                description="Glucocorticoid withdrawal and dose-band taper schedules"
+                icon={<TrendingDown className="h-5 w-5" />}
+                to="/steroid-taper"
+                tone="emerald"
+              />
+              <ExternalDiseaseCard
+                title="MDCalc"
+                icon={<Calculator className="h-5 w-5" />}
+                href="https://www.mdcalc.com/"
+                tone="sky"
+              />
+            </DiseaseGroup>
           </TabsContent>
 
           {/* Cardiometabolic & Renal tab */}
@@ -1161,12 +1150,27 @@ export default function Home() {
               />
             </DiseaseGroup>
           </TabsContent>
+
+          {/* Clinical Apps tab — alphabetical directory of companion apps.
+              Rendered outside DiseaseGroup because its own grid would otherwise be
+              squeezed into one column of the card grid. */}
+          <TabsContent value="clinical-apps" className="mt-4">
+            <section>
+              <div className="flex items-center gap-2 mb-3">
+                <div className="w-6 h-6 rounded-md bg-muted flex items-center justify-center">
+                  <AppWindow className="h-3.5 w-3.5 text-cyan-400" />
+                </div>
+                <h2 className="text-sm font-semibold text-foreground/80 uppercase tracking-wider">Clinical Apps</h2>
+                <div className="flex-1 h-px bg-border/60" />
+              </div>
+              <ClinicalAppsGrid />
+            </section>
+          </TabsContent>
         </Tabs>
 
-        {/* Quick Actions */}
-        <SidebarNavGrid />
+        {/* Every destination in one place, at the bottom of the page */}
+        <AllNavigation />
 
-        {/* Quick Actions */}
         <section className="pt-4 border-t border-border">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">

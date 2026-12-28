@@ -1,11 +1,22 @@
 import { FrequencyBadge } from "@/components/FrequencyBadge";
-import { useState } from "react";
-import { Card } from "@/components/ui/card";
+import { useEffect, useState } from "react";
+import { Glp1DailyChecklist } from "@/components/Glp1DailyChecklist";
+import { Glp1MuscleNutrition } from "@/components/Glp1MuscleNutrition";
+import { GLP1_DAILY_CHECKLIST_ID } from "@/data/glp1-daily-checklist";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";;
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Syringe } from "lucide-react";
+import { Syringe , Copy, Download} from "lucide-react";
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 const GLP1Administration = () => {
   const [expandedMed, setExpandedMed] = useState<string | null>("tirzepatide");
+
+  useEffect(() => {
+    if (window.location.hash === `#${GLP1_DAILY_CHECKLIST_ID}`) {
+      document.getElementById(GLP1_DAILY_CHECKLIST_ID)?.scrollIntoView();
+    }
+  }, []);
 
   const glp1Medications = [
     {
@@ -200,6 +211,27 @@ const GLP1Administration = () => {
         </p>
       </div>
 
+      <SectionImageLinks
+        heading="GLP-1 charts"
+        images={["semaglutide-vs-tirzepatide"]}
+      />
+
+      {/* Obesity GLP-1 Checklist */}
+      <Card className="clinical-card overflow-hidden">
+        <CardContent className="p-0">
+          <img 
+            src="/obesity-glp1-checklist.jpg" 
+            alt="Obesity GLP-1 Treatment Checklist" 
+            className="w-full h-auto rounded-lg"
+          />
+        </CardContent>
+      </Card>
+
+      <Glp1DailyChecklist />
+
+      {/* GLP-1 muscle and nutrition recommendations */}
+      <Glp1MuscleNutrition />
+
       {/* Quick Overview */}
       <Card className="p-6 bg-card border-2 border-primary/30">
         <h2 className="font-bold mb-3 text-xl text-foreground">Quick Reference</h2>
@@ -247,7 +279,7 @@ const GLP1Administration = () => {
           {glp1Medications.map((med) => (
             <div
               key={med.id}
-              className="border-2 border-border rounded-lg p-4 cursor-pointer hover:bg-muted/50 transition-colors bg-card"
+              className="border-2 border-border rounded-lg p-4 cursor-pointer hover:bg-gradient-to-r hover:from-pink-50 hover:to-rose-50 transition-all bg-card"
               onClick={() => setExpandedMed(expandedMed === med.id ? null : med.id)}
             >
               <div className="flex items-center justify-between mb-2">

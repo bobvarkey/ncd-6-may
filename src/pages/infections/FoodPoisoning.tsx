@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { downloadTextFile } from "@/lib/clinical-utils";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import { toast } from "sonner";
 
 /* ── Hand-drawn style helpers ──────────────────────────────────── */
@@ -260,6 +261,10 @@ function handlePrint() {
 export default function FoodPoisoning() {
   return (
     <div className="mx-auto max-w-3xl space-y-4 px-0.5 py-4 sm:px-1">
+      <SectionImageLinks
+        heading="Food poisoning charts"
+        images={["food-poisoning-poster", "food-poisoning-poster-2", "food-poisoning-algorithm"]}
+      />
 
       {/* Title + export bar */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">

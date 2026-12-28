@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,6 +20,12 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { toast } from "@/hooks/use-toast";
+import SubclinicalAtherosclerosisExplainer from "@/components/lipids/SubclinicalAtherosclerosisExplainer";
+import CarotidFemoralPlaqueUltrasound, {
+  CAROTID_FEMORAL_PLAQUE_ULTRASOUND_ID,
+  CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SCREENING_ID,
+} from "@/components/lipids/CarotidFemoralPlaqueUltrasound";
+
 import {
   Activity,
   Target,
@@ -63,6 +70,7 @@ type DmAscvd = "no" | "yes";
 type DmModifiers = "none" | "tod_or_2rf";
 type CacRange = "" | "0" | "1-99_lt75" | "1-99_ge75" | "100-299" | ">=300";
 type SecondaryType = "stroke" | "pad" | "ascvd";
+type Ethnicity = "" | "south-asian" | "south-east-asian" | "other";
 
 type Inputs = {
   scenario: Scenario | "";
@@ -86,6 +94,7 @@ type Inputs = {
   lpaHigh: boolean;
   metSyn: boolean;
   naflFibrosis: boolean;
+  ethnicity: Ethnicity;
   southAsian: boolean;
   polyvascular: boolean;
   // ACS specifics
@@ -122,6 +131,7 @@ const EMPTY: Inputs = {
   lpaHigh: false,
   metSyn: false,
   naflFibrosis: false,
+  ethnicity: "",
   southAsian: false,
   polyvascular: false,
   acsGroup: "",
@@ -258,6 +268,34 @@ const LAI_MODIFIER_GROUPS = [
       { id: "enh_pcos", label: "Premature menopause / PMOS / Pre-eclampsia", qualifier: "Premature menopause: natural ovarian failure before age 40; surgical/iatrogenic menopause before age 45" },
     ],
   },
+  {
+    title: "Subclinical Atherosclerosis (LAI 2023 imaging)",
+    icon: <ScanLine className="h-4 w-4" />,
+    items: [
+      { id: "laiSub_cacs_ge100", label: "CACS ≥100", qualifier: "Very High Risk — target LDL-C <50 mg/dL (LAI 2023)" },
+      { id: "laiSub_cacs_1_99_ge75", label: "CACS 1–99 and ≥75th percentile", qualifier: "For age, sex and race — Very High Risk, LDL-C <50 mg/dL" },
+      { id: "laiSub_plaque_nonstenotic_coronary", label: "Non-stenotic coronary plaque", qualifier: "Imaging-detected, no luminal narrowing >50% — Very High Risk, LDL-C <50 mg/dL" },
+      { id: "laiSub_plaque_nonstenotic_carotid", label: "Non-stenotic carotid plaque", qualifier: "Ultrasound/CCTA-detected carotid plaque — Very High Risk, LDL-C <50 mg/dL" },
+      { id: "laiSub_plaque_nonstenotic_femoral", label: "Non-stenotic femoral plaque", qualifier: "Femoral ultrasound plaque — Very High Risk, LDL-C <50 mg/dL" },
+      { id: "laiSub_cacs_1_99_lt75", label: "CACS 1–99, <75th percentile", qualifier: "High-Risk feature — target LDL-C <70 mg/dL" },
+      { id: "laiSub_cacs_gte300", label: "CACS ≥300 (Extreme risk, category A)", qualifier: "Extreme Risk category A — LDL-C <50 mg/dL, optional ≤30 mg/dL" },
+      { id: "laiSub_plaque_stenotic_coronary", label: "Stenotic (>50%) coronary plaque", qualifier: "Constitutes ASCVD per LAI 2016 → classify as established disease" },
+      { id: "laiSub_plaque_stenotic_carotid", label: "Stenotic (>50%) carotid plaque", qualifier: "Constitutes ASCVD per LAI 2016 → classify as established disease" },
+      { id: "laiSub_plaque_stenotic_femoral", label: "Stenotic (>50%) femoral plaque", qualifier: "Constitutes ASCVD per LAI 2016 → classify as established disease" },
+      { id: "laiSub_low_abi", label: "Low ABI (<0.9)", qualifier: "With stenotic plaque constitutes ASCVD per LAI 2016" },
+    ],
+  },
+  {
+    title: "Screening for Subclinical Atherosclerosis — Who to Image (age ≥30)",
+    icon: <ScanLine className="h-4 w-4" />,
+    items: [
+      { id: "laiScreen_mod_or_higher", label: "Moderate/High risk per LAI algorithm", qualifier: "Assessment recommended when treatment decisions remain uncertain after risk scoring" },
+      { id: "laiScreen_fhx_uncertain", label: "Family history of premature ASCVD / uncertain FHx", qualifier: "Screening for subclinical atherosclerosis reasonable (CACS, carotid/femoral US)" },
+      { id: "laiScreen_fh_suspected", label: "Suspected or diagnosed familial hypercholesterolemia", qualifier: "Imaging aids risk stratification in FH" },
+      { id: "laiSub_multiRF", label: "Multiple ASCVD risk factors", qualifier: "≥2 risk factors — imaging may reclassify risk upward" },
+      { id: "laiSub_statin_reluctant", label: "Reluctance for / intolerance to statin therapy", qualifier: "Plaque imaging can resolve statin-decision uncertainty" },
+    ],
+  },
 ];
 
 function classifyLAI(
@@ -270,12 +308,39 @@ function classifyLAI(
   const sa = !!southAsian;
   const dm = !!hasDiabetes;
 
-  const hasASCVD = h("ascvd_cad") || h("ascvd_cva") || h("ascvd_pad");
-  const hasPolyvascular = h("ascvd_polyvascular");
+  const hasCKD = h("ckd_3b") || h("ckd_4") || h("ckd_albuminuria");
+
+  // ── LAI 2023 subclinical atherosclerosis imaging criteria ──
+  // Per LAI 2023 consensus: because no validated clinical risk score exists for Indians,
+  // the following imaging abnormalities designate VERY HIGH ASCVD risk (LDL-C <50 mg/dL):
+  //   • CACS ≥100
+  //   • CACS 1–99 and >75th percentile for age, sex, race
+  //   • Non-stenotic coronary, carotid or femoral arterial plaque
+  // Stenotic (>50%) plaque or ABI <0.9 already constitutes ASCVD (2016 LAI) →
+  // classified as established disease here.
+  // CACS 1–99 <75th %ile → High Risk (LDL <70). CACS ≥300 → Extreme Risk, cat A.
+  const sub = (id: string) => !!checked["laiSub_" + id];
+  const subVhr =
+    sub("cacs_ge100") ||
+    sub("cacs_1_99_ge75") ||
+    sub("plaque_nonstenotic_coronary") ||
+    sub("plaque_nonstenotic_carotid") ||
+    sub("plaque_nonstenotic_femoral");
+
+  const subClinicalASCVD =
+    sub("plaque_stenotic_coronary") ||
+    sub("plaque_stenotic_carotid") ||
+    sub("plaque_stenotic_femoral") ||
+    sub("low_abi");
+
+  const cacLt75 = sub("cacs_1_99_lt75");
+  const cacExtreme = sub("cacs_gte300");
+  const hasFH = h("fh_clinical") || h("fh_genetic") || h("fh_xanthoma");
+
+  const hasASCVD = subClinicalASCVD || h("ascvd_cad") || h("ascvd_cva") || h("ascvd_pad");
+  const hasPolyvascular = h("ascvd_polyvascular") || (subClinicalASCVD && subVhr);
   const hasRecurrentLowLdl = h("ascvd_recurrent_lowldl");
   const hasDMTOD = h("dmtod_retinopathy") || h("dmtod_nephropathy") || h("dmtod_neuropathy");
-  const hasCKD = h("ckd_3b") || h("ckd_4") || h("ckd_albuminuria");
-  const hasFH = h("fh_clinical") || h("fh_genetic") || h("fh_xanthoma");
 
   const ldlVhr = sa ? 160 : 190;
   const ldlHr = sa ? 130 : 160;
@@ -283,6 +348,9 @@ function classifyLAI(
 
   const hrfCount = ["hrf_lpa", "hrf_apob", "hrf_mets", "hrf_cac", "hrf_nafld", "hrf_extreme"].filter(k => h(k)).length + (sa ? 1 : 0);
   const enhCount = ["enh_fhx", "enh_hscrp", "enh_lpa_minor", "enh_autoimmune", "enh_hiv", "enh_pcos"].filter(k => h(k)).length;
+
+  // LAI 2023: CACS ≥300 → Extreme Risk, category A (LDL <50, optional ≤30)
+  if (cacExtreme) return { cat: "EHR", sub: "A", label: "Extreme High Risk A (CACS ≥300)" };
 
   if (hasASCVD) {
     if (hasRecurrentLowLdl || hrfCount >= 2) return { cat: "EHR", sub: "C", label: "Extreme High Risk C" };
@@ -293,7 +361,12 @@ function classifyLAI(
   if (hasDMTOD && (hrfCount >= 1 || enhCount >= 2)) return { cat: "VHR", sub: "C", label: "Very High Risk C" };
   if (hasDMTOD) return { cat: "VHR", sub: "B", label: "Very High Risk B" };
   if (hasCKD || hasFH || ldl >= ldlVhr) return { cat: "VHR", sub: "C", label: "Very High Risk C" };
+  // LAI 2023: subclinical atherosclerosis (CACS ≥100, CACS 1–99 ≥75th %ile, or
+  // non-stenotic coronary/carotid/femoral plaque) → Very High Risk, target LDL <50 mg/dL
+  if (subVhr) return { cat: "VHR", sub: "A", label: "Very High Risk A (subclinical atherosclerosis)" };
   if (sa && dm) return { cat: "VHR", sub: "B", label: "Very High Risk B (South Asian + Diabetes)" };
+  // LAI 2023: CACS 1–99 <75th %ile → High Risk, target LDL <70 mg/dL
+  if (cacLt75) return { cat: "HR", sub: "", label: "High Risk (CACS 1–99, <75th %ile)" };
   if (enhCount >= 3) return { cat: "HR", sub: "", label: "High Risk" };
   if (h("enh_fhx") && (enhCount >= 2 || hrfCount >= 1)) return { cat: "HR", sub: "", label: "High Risk" };
   if (age >= 40 && (enhCount >= 2 || hrfCount >= 1)) return { cat: "HR", sub: "", label: "High Risk" };
@@ -407,7 +480,7 @@ function classifyDm(i: Inputs): RiskGroup {
   return "HR";
 }
 
-function buildResult(i: Inputs): Result | null {
+function buildResult(i: Inputs, checked: Record<string, boolean>): Result | null {
   if (!i.scenario) return null;
 
   // Recurrent override
@@ -675,6 +748,18 @@ function buildResult(i: Inputs): Result | null {
     notes: [
       "Aim to reach LDL, non-HDL, and Apo-B targets at the earliest.",
       ...(i.southAsian ? ["LAI 2023: South Asian ethnicity increases ASCVD risk ~2×. Consider lower LDL threshold for therapy initiation (≥100 mg/dL) and more aggressive targets."] : []),
+      ...([i.southAsian && "LAI 2023: South Asians — screen for subclinical atherosclerosis (CACS, carotid/femoral US) from age 30 when treatment decisions are uncertain; no validated clinical risk score exists for Indians."].filter(Boolean) as string[]),
+      ...(checked["laiSub_cacs_ge100"] || checked["laiSub_cacs_1_99_ge75"] || checked["laiSub_plaque_nonstenotic_coronary"] || checked["laiSub_plaque_nonstenotic_carotid"] || checked["laiSub_plaque_nonstenotic_femoral"]
+        ? ["LAI 2023: Subclinical atherosclerosis detected on imaging → Very High Risk. Intensive LDL-C lowering to <50 mg/dL warranted. If CACS ≥100: add antiplatelets and guideline-directed therapy for comorbidities."]
+        : []),
+      ...(checked["laiSub_cacs_gte300"] ? ["LAI 2023: CACS ≥300 → Extreme Risk category A. Target LDL-C <50 mg/dL, optional ≤30 mg/dL."] : []),
+      ...(checked["laiSub_cacs_1_99_lt75"] ? ["LAI 2023: CACS 1–99 <75th percentile → High-Risk feature. Target LDL-C <70 mg/dL."] : []),
+      ...((checked["laiSub_plaque_stenotic_coronary"] || checked["laiSub_plaque_stenotic_carotid"] || checked["laiSub_plaque_stenotic_femoral"] || checked["laiSub_low_abi"])
+        ? ["LAI 2023/2016: Stenotic (>50%) plaque or low ABI (<0.9) constitutes established ASCVD → secondary-prevention intensity therapy."]
+        : []),
+      ...(checked["laiScreen_mod_or_higher"] || checked["laiScreen_fhx_uncertain"] || checked["laiScreen_fh_suspected"] || checked["laiSub_multiRF"] || checked["laiSub_statin_reluctant"]
+        ? ["LAI 2023: Recommend assessing subclinical atherosclerosis (age ≥30) when treatment decisions are uncertain after risk scoring — CACS first; carotid/femoral plaque US if CACS unavailable (ESC class IIa-B)."]
+        : []),
     ],
   };
 }
@@ -787,11 +872,8 @@ function Chip({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full border px-3 py-1 text-xs font-medium transition-all ${
-        active
-          ? "border-primary bg-primary/15 text-primary"
-          : "border-border bg-card text-muted-foreground hover:bg-muted/40"
-      }`}
+      aria-pressed={active}
+      className="lipid-color-chip rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {children}
     </button>
@@ -804,43 +886,64 @@ function ScenarioCard({
   icon,
   title,
   subtitle,
+  tone,
 }: {
   active: boolean;
   onClick: () => void;
   icon: React.ReactNode;
   title: string;
   subtitle: string;
+  tone: "danger" | "success" | "warning" | "info" | "accent" | "primary";
 }) {
+  const tones = {
+    danger: "border-destructive/45 bg-destructive/10 text-destructive hover:border-destructive/80 hover:bg-destructive/15",
+    success: "border-success/45 bg-success/10 text-success hover:border-success/80 hover:bg-success/15",
+    warning: "border-warning/45 bg-warning/10 text-warning hover:border-warning/80 hover:bg-warning/15",
+    info: "border-info/45 bg-info/10 text-info hover:border-info/80 hover:bg-info/15",
+    accent: "border-accent/45 bg-accent/10 text-accent hover:border-accent/80 hover:bg-accent/15",
+    primary: "border-primary/45 bg-primary/10 text-primary hover:border-primary/80 hover:bg-primary/15",
+  };
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`text-left rounded-xl border p-3 transition-all ${
-        active
-          ? "border-primary bg-primary/[0.08] shadow-sm"
-          : "border-border bg-card hover:bg-muted/30"
-      }`}
+      aria-pressed={active}
+      className={cn(
+        "group relative overflow-hidden rounded-xl border-2 p-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        tones[tone],
+        active && "ring-2 ring-current ring-offset-2 ring-offset-background shadow-md"
+      )}
     >
       <div className="flex items-center gap-2 mb-1">
-        <span
-          className={`flex h-7 w-7 items-center justify-center rounded-lg ${
-            active ? "bg-primary/20 text-primary" : "bg-muted text-foreground"
-          }`}
-        >
+        <span className={cn("flex h-8 w-8 items-center justify-center rounded-lg bg-current/15", active && "bg-current/25")}>
           {icon}
         </span>
-        <span className="text-sm font-semibold text-foreground">{title}</span>
+        <span className="text-sm font-bold text-foreground">{title}</span>
       </div>
-      <p className="text-xs text-muted-foreground leading-snug">{subtitle}</p>
+      <p className="text-xs font-medium text-muted-foreground leading-snug">{subtitle}</p>
     </button>
   );
 }
 
 /* ---------- main component ---------- */
+const SUBCLINICAL_IMAGING_GROUP = "Subclinical Atherosclerosis (LAI 2023 imaging)";
+const SUBCLINICAL_SCREENING_GROUP = "Screening for Subclinical Atherosclerosis — Who to Image (age ≥30)";
+
 export default function LipidMiniApp() {
+  const location = useLocation();
   const [i, setI] = useState<Inputs>(EMPTY);
   const set = <K extends keyof Inputs>(k: K, v: Inputs[K]) =>
     setI((p) => ({ ...p, [k]: v }));
+  const setEthnicity = (ethnicity: Ethnicity) =>
+    setI((p) => ({
+      ...p,
+      ethnicity,
+      southAsian: ethnicity === "south-asian" || ethnicity === "south-east-asian",
+    }));
+  const ethnicityLabel =
+    i.ethnicity === "south-asian" ? "South Asian" :
+    i.ethnicity === "south-east-asian" ? "South East Asian" :
+    i.ethnicity === "other" ? "Other ethnicity" : "Not selected";
 
   // ── LAI Risk Modifier group checkboxes (full LAI 2023 groups) ──
   const [checked, setChecked] = useState<Record<string, boolean>>({});
@@ -896,7 +999,7 @@ export default function LipidMiniApp() {
   const preventPct = preventResult?.valid ? parseFloat(preventResult.riskPct) : null;
   const aha = ahaRec(preventPct, diabetes, l);
 
-  const result = useMemo(() => buildResult(i), [i]);
+  const result = useMemo(() => buildResult(i, checked), [i, checked]);
   const showLabs = i.scenario !== "";
   const showGeneralRF = i.scenario === "general" || i.scenario === "htg";
   const showHighRiskFeatures =
@@ -927,6 +1030,7 @@ export default function LipidMiniApp() {
       `Generated: ${date}`,
       ``,
       `Scenario: ${i.scenario.toUpperCase()}`,
+      `Ethnicity: ${ethnicityLabel}`,
       `Risk classification: ${result.groupLabel} [${result.group}]`,
       ``,
       `LABS (selected ranges):`,
@@ -1014,6 +1118,7 @@ export default function LipidMiniApp() {
             icon={<AlertTriangle className="h-3.5 w-3.5" />}
             title="ACS"
             subtitle="Acute coronary syndrome / post-ACS"
+            tone="danger"
           />
           <ScenarioCard
             active={i.scenario === "dm"}
@@ -1021,6 +1126,7 @@ export default function LipidMiniApp() {
             icon={<Droplet className="h-3.5 w-3.5" />}
             title="Diabetes"
             subtitle="DM ± ASCVD"
+            tone="success"
           />
           <ScenarioCard
             active={i.scenario === "htg"}
@@ -1028,6 +1134,7 @@ export default function LipidMiniApp() {
             icon={<Activity className="h-3.5 w-3.5" />}
             title="Hypertriglyceridemia"
             subtitle="TG-driven track"
+            tone="warning"
           />
           <ScenarioCard
             active={i.scenario === "general"}
@@ -1035,6 +1142,7 @@ export default function LipidMiniApp() {
             icon={<Stethoscope className="h-3.5 w-3.5" />}
             title="Primary prevention"
             subtitle="LAI risk stratification"
+            tone="info"
           />
           <ScenarioCard
             active={i.scenario === "secondary"}
@@ -1042,6 +1150,7 @@ export default function LipidMiniApp() {
             icon={<Heart className="h-3.5 w-3.5" />}
             title="Secondary prevention"
             subtitle="Stroke, PAD, or established ASCVD"
+            tone="accent"
           />
           <ScenarioCard
             active={i.scenario === "recurrent"}
@@ -1049,19 +1158,43 @@ export default function LipidMiniApp() {
             icon={<RotateCcw className="h-3.5 w-3.5" />}
             title="Recurrent event"
             subtitle="Event despite LDL ~30"
+            tone="primary"
           />
         </div>
 
         {/* Labs — only after scenario chosen */}
         {showLabs && (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-            <RangeField label="LDL-C" fieldKey="ldl" value={i.ldl} onChange={(v) => set("ldl", v)} />
-            <RangeField label="HDL-C" fieldKey="hdl" value={i.hdl} onChange={(v) => set("hdl", v)} />
-            <RangeField label="Triglycerides" fieldKey="tg" value={i.tg} onChange={(v) => set("tg", v)} />
-            <RangeField label="Total cholesterol" fieldKey="totalChol" value={i.totalChol} onChange={(v) => set("totalChol", v)} />
-            <RangeField label="Apo-B" fieldKey="apoB" value={i.apoB} onChange={(v) => set("apoB", v)} />
-            <RangeField label="Lp(a)" fieldKey="lpa" value={i.lpa} onChange={(v) => set("lpa", v)} />
-            <RangeField label="hsCRP" fieldKey="hsCrp" value={i.hsCrp} onChange={(v) => set("hsCrp", v)} />
+          <div className="mb-4 space-y-3">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <RangeField label="LDL-C" fieldKey="ldl" value={i.ldl} onChange={(v) => set("ldl", v)} />
+              <RangeField label="HDL-C" fieldKey="hdl" value={i.hdl} onChange={(v) => set("hdl", v)} />
+              <RangeField label="Triglycerides" fieldKey="tg" value={i.tg} onChange={(v) => set("tg", v)} />
+              <RangeField label="Total cholesterol" fieldKey="totalChol" value={i.totalChol} onChange={(v) => set("totalChol", v)} />
+              <RangeField label="Apo-B" fieldKey="apoB" value={i.apoB} onChange={(v) => set("apoB", v)} />
+              <RangeField label="Lp(a)" fieldKey="lpa" value={i.lpa} onChange={(v) => set("lpa", v)} />
+              <RangeField label="hsCRP" fieldKey="hsCrp" value={i.hsCrp} onChange={(v) => set("hsCrp", v)} />
+            </div>
+            <div className="max-w-sm space-y-1.5">
+              <Label className="text-xs text-muted-foreground">Ethnicity</Label>
+              <Select value={i.ethnicity} onValueChange={(value) => setEthnicity(value as Ethnicity)}>
+                <SelectTrigger className="h-10">
+                  <SelectValue placeholder="Select ethnicity" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="south-asian">South Asian / Indian subcontinent</SelectItem>
+                  <SelectItem value="south-east-asian">South East Asian</SelectItem>
+                  <SelectItem value="other">Other ethnicity</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            {i.southAsian && (
+              <div className="rounded-lg border border-warning/30 bg-warning/5 p-3">
+                <p className="text-sm font-semibold text-foreground">LAI 2023 recommendations active</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {ethnicityLabel} ethnicity applies the LAI risk-enhanced pathway, including earlier treatment thresholds, LAI LDL-C targets, and imaging guidance.
+                </p>
+              </div>
+            )}
           </div>
         )}
 
@@ -1071,7 +1204,7 @@ export default function LipidMiniApp() {
             <Label className="text-xs text-muted-foreground mb-1.5 block">
               Pre-admission statin status
             </Label>
-            <div className="flex flex-wrap gap-2">
+            <div className="lipid-color-choices flex flex-wrap gap-2">
               <Chip active={i.acsGroup === "naive"} onClick={() => set("acsGroup", "naive")}>
                 Group 1 — Statin-naive
               </Chip>
@@ -1127,11 +1260,23 @@ export default function LipidMiniApp() {
                         <p className="text-xs text-muted-foreground mt-1">Carotid artery disease (&gt;50% stenosis), aortic aneurysm, or prior carotid revascularization</p>
                       </div>
                       <p className="text-xs text-muted-foreground italic">Per LAI 2023: DM + ASCVD = Extreme Risk (EHR-A or EHR-B depending on additional features)</p>
+                      <div className="rounded-lg border border-border bg-muted/20 p-3">
+                        <p className="font-semibold text-foreground">Plaque on imaging but no event?</p>
+                        <p className="text-xs text-muted-foreground mt-1">
+                          That is <strong>subclinical atherosclerosis</strong>, not established ASCVD. Open the explainer for
+                          the full definition, decision algorithm, territory criteria and flowchart.
+                        </p>
+                        <div className="mt-2">
+                          <SubclinicalAtherosclerosisExplainer />
+                        </div>
+                      </div>
                     </div>
                   </DialogContent>
                 </Dialog>
+                <SubclinicalAtherosclerosisExplainer compact />
               </div>
-              <div className="flex gap-2">
+
+              <div className="lipid-color-choices flex gap-2">
                 <Chip active={i.dmAscvd === "no"} onClick={() => set("dmAscvd", "no")}>No</Chip>
                 <Chip active={i.dmAscvd === "yes"} onClick={() => set("dmAscvd", "yes")}>Yes</Chip>
               </div>
@@ -1201,7 +1346,7 @@ export default function LipidMiniApp() {
                   </DialogContent>
                 </Dialog>
               </div>
-              <div className="flex gap-2">
+              <div className="lipid-color-choices flex gap-2">
                 <Chip active={i.dmMods === "none"} onClick={() => set("dmMods", "none")}>None / 0–1 RF</Chip>
                 <Chip active={i.dmMods === "tod_or_2rf"} onClick={() => set("dmMods", "tod_or_2rf")}>TOD or ≥2 RF</Chip>
               </div>
@@ -1216,7 +1361,7 @@ export default function LipidMiniApp() {
               <Label className="text-sm font-semibold text-foreground mb-2 block">
                 Established atherosclerotic condition
               </Label>
-              <div className="flex flex-wrap gap-2">
+              <div className="lipid-color-choices flex flex-wrap gap-2">
                 <Chip active={i.secondaryType === "stroke"} onClick={() => set("secondaryType", "stroke")}>
                   Ischemic stroke / TIA
                 </Chip>
@@ -1228,15 +1373,12 @@ export default function LipidMiniApp() {
                 </Chip>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="lipid-color-choices flex flex-wrap gap-2">
               <Chip active={i.secondaryPolyvascular} onClick={() => set("secondaryPolyvascular", !i.secondaryPolyvascular)}>
                 Polyvascular disease (≥2 vascular beds)
               </Chip>
               <Chip active={i.secondaryRecurrent} onClick={() => set("secondaryRecurrent", !i.secondaryRecurrent)}>
                 Recurrent event despite therapy
-              </Chip>
-              <Chip active={i.southAsian} onClick={() => set("southAsian", !i.southAsian)}>
-                South Asian ethnicity
               </Chip>
             </div>
           </div>
@@ -1290,7 +1432,7 @@ export default function LipidMiniApp() {
                 </DialogContent>
               </Dialog>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="lipid-color-choices flex flex-wrap gap-2">
               <Chip active={i.ageMale45OrFemale55} onClick={() => set("ageMale45OrFemale55", !i.ageMale45OrFemale55)}>
                 Age ≥45 ♂ / ≥55 ♀
               </Chip>
@@ -1356,7 +1498,7 @@ export default function LipidMiniApp() {
                 </DialogContent>
               </Dialog>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="lipid-color-choices flex flex-wrap gap-2">
               <Chip active={i.famHxPremature} onClick={() => set("famHxPremature", !i.famHxPremature)}>
                 FHx premature ASCVD
               </Chip>
@@ -1379,49 +1521,13 @@ export default function LipidMiniApp() {
           </div>
         )}
 
-        {/* LAI 2023 South Asian Risk Modifier — prominent callout */}
-        {showHighRiskFeatures && i.southAsian && (
-          <div className="mb-4 p-3 rounded-lg border-2 border-orange-500/30 bg-gradient-to-r from-orange-500/10 to-amber-500/5">
-            <div className="flex items-center gap-2 mb-2">
-              <AlertTriangle className="h-4 w-4 text-orange-400" />
-              <span className="text-xs font-bold text-orange-600 dark:text-orange-400 uppercase tracking-wider">
-                LAI 2023 — South Asian Risk Modifier
-              </span>
-            </div>
-            <p className="text-xs text-foreground leading-relaxed mb-2">
-              South Asian ethnicity is an independent risk modifier per LAI 2023. It <strong>increases ASCVD risk by ~2×</strong> compared to non-South Asians at the same LDL level. This means:
-            </p>
-            <ul className="space-y-1 text-xs text-foreground">
-              <li className="flex items-start gap-1.5">
-                <span className="text-orange-400 mt-0.5">•</span>
-                <span>Lower LDL thresholds for initiating therapy (LDL ≥100 mg/dL may warrant statin in South Asians vs ≥130 in others)</span>
-              </li>
-              <li className="flex items-start gap-1.5">
-                <span className="text-orange-400 mt-0.5">•</span>
-                <span>More aggressive targets: South Asians with ASCVD are automatically EHR-A even without other high-risk features</span>
-              </li>
-              <li className="flex items-start gap-1.5">
-                <span className="text-orange-400 mt-0.5">•</span>
-                <span>Earlier screening recommended (from age 20 vs 40 in general population)</span>
-              </li>
-              <li className="flex items-start gap-1.5">
-                <span className="text-orange-400 mt-0.5">•</span>
-                <span>Higher prevalence of metabolic syndrome, low HDL, high TG, and Lp(a) elevation</span>
-              </li>
-            </ul>
-            <p className="text-[10px] text-muted-foreground mt-1.5 italic">
-              Source: Lipid Association of India (LAI) 2023 Expert Consensus Statement
-            </p>
-          </div>
-        )}
-
         {/* Polyvascular disease — direct EHR-B criterion */}
         {showHighRiskFeatures && (
           <div className="mb-4">
             <Label className="text-xs text-muted-foreground mb-1.5 block">
               Polyvascular disease (≥2 beds) — <span className="text-destructive font-semibold">direct EHR-B</span>
             </Label>
-            <div className="flex flex-wrap gap-2">
+            <div className="lipid-color-choices flex flex-wrap gap-2">
               <Chip active={i.polyvascular} onClick={() => set("polyvascular", !i.polyvascular)}>
                 Polyvascular disease (≥2 beds)
               </Chip>
@@ -1435,7 +1541,7 @@ export default function LipidMiniApp() {
             <Label className="text-xs text-muted-foreground mb-1.5 block">
               CAC score (if available)
             </Label>
-            <div className="flex flex-wrap gap-2">
+            <div className="lipid-color-choices flex flex-wrap gap-2">
               <Chip active={i.cac === ""} onClick={() => set("cac", "")}>Not done</Chip>
               <Chip active={i.cac === "0"} onClick={() => set("cac", "0")}>0</Chip>
               <Chip active={i.cac === "1-99_lt75"} onClick={() => set("cac", "1-99_lt75")}>
@@ -1478,36 +1584,69 @@ export default function LipidMiniApp() {
             Select applicable LAI 2023 risk modifiers for full risk classification.
           </p>
           <div className="space-y-2">
-            {LAI_MODIFIER_GROUPS.map((group) => {
+            {LAI_MODIFIER_GROUPS.map((group, groupIndex) => {
               const count = modifierCounts[group.title];
+              const openForAnchor =
+                (group.title === SUBCLINICAL_IMAGING_GROUP && location.hash === `#${CAROTID_FEMORAL_PLAQUE_ULTRASOUND_ID}`) ||
+                (group.title === SUBCLINICAL_SCREENING_GROUP && location.hash === `#${CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SCREENING_ID}`);
+              const modifierTones = [
+                "border-destructive/60 bg-destructive/10 text-destructive",
+                "border-success/60 bg-success/10 text-success",
+                "border-info/60 bg-info/10 text-info",
+                "border-accent/60 bg-accent/10 text-accent",
+                "border-warning/60 bg-warning/10 text-warning",
+                "border-primary/60 bg-primary/10 text-primary",
+              ];
+              const modifierTone = modifierTones[groupIndex % modifierTones.length];
               return (
-                <Collapsible key={group.title} defaultOpen={count > 0 || group.title === "Established ASCVD"}>
+                <Collapsible key={openForAnchor ? `${group.title}-anchor` : group.title} defaultOpen={count > 0 || group.title === "Established ASCVD" || openForAnchor} className="group/modifier">
                   <CollapsibleTrigger asChild>
-                    <button className="flex w-full items-center justify-between rounded-lg border border-border bg-muted/30 px-4 py-2.5 hover:bg-muted/50 transition-colors">
+                    <button className={cn("flex w-full items-center justify-between rounded-lg border-l-4 border-y border-r px-4 py-2.5 transition-all hover:brightness-125 data-[state=open]:rounded-b-none data-[state=open]:shadow-sm", modifierTone)}>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-foreground">{group.title}</span>
+                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-current/15">{group.icon}</span>
+                        <span className="text-sm font-bold text-foreground">{group.title}</span>
                         {count > 0 && <Badge variant="secondary" className="text-xs">{count}/{group.items.length}</Badge>}
                       </div>
-                      <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                      <ChevronDown className="h-4 w-4 transition-transform group-data-[state=open]/modifier:rotate-180" />
                     </button>
                   </CollapsibleTrigger>
-                  <CollapsibleContent className="space-y-1 border-x border-b border-border rounded-b-lg bg-card p-3">
+                  <CollapsibleContent className="lipid-color-checklist space-y-1 border-x border-b border-border rounded-b-lg bg-card p-3">
                     {group.items.map((item) => (
-                      <label key={item.id} className={cn("flex cursor-pointer items-start gap-2.5 rounded-md px-3 py-2 transition-colors", checked[item.id] ? "bg-danger/5 ring-1 ring-danger/20" : "hover:bg-muted/50")}>
-                        <Checkbox checked={!!checked[item.id]} onCheckedChange={() => toggleChecked(item.id)} className="mt-0.5" />
+                      <label key={item.id} className="lipid-color-check flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2 transition-all">
+                        <Checkbox checked={!!checked[item.id]} onCheckedChange={() => toggleChecked(item.id)} className="mt-0.5 border-current data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground" />
                         <div>
                           <span className="text-sm text-foreground font-medium">{item.label}</span>
                           <p className="text-xs text-muted-foreground">{item.qualifier}</p>
                         </div>
                       </label>
                     ))}
+                    {group.title === "Established ASCVD" && (
+                      <div className="mt-2 border-t border-border pt-2">
+                        <SubclinicalAtherosclerosisExplainer />
+                      </div>
+                    )}
+                    {group.title === SUBCLINICAL_IMAGING_GROUP && (
+                      <div className="mt-2 border-t border-border pt-2">
+                        <CarotidFemoralPlaqueUltrasound id={CAROTID_FEMORAL_PLAQUE_ULTRASOUND_ID} />
+                      </div>
+                    )}
+                    {group.title === SUBCLINICAL_SCREENING_GROUP && (
+                      <div className="mt-2 border-t border-border pt-2">
+                        <CarotidFemoralPlaqueUltrasound
+                          id={CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SCREENING_ID}
+                          collapsible
+                          defaultOpen={location.hash === `#${CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SCREENING_ID}`}
+                        />
+                      </div>
+                    )}
                   </CollapsibleContent>
+
                 </Collapsible>
               );
             })}
           </div>
 
-          {laiClass && totalChecked > 0 && (
+          {laiClass && (totalChecked > 0 || i.southAsian) && (
             <div className="mt-4 rounded-lg border p-3 border-warning/30 bg-warning/5">
               <p className="text-xs font-semibold text-warning mb-1">LAI 2023 Classification</p>
               <p className="text-sm font-bold text-foreground">
@@ -1518,53 +1657,6 @@ export default function LipidMiniApp() {
           )}
         </div>
       </SectionCard>
-
-      {/* AHA PREVENT 10-year risk + AHA recommendation */}
-      {i.scenario !== "" && (
-        <SectionCard
-          title="AHA PREVENT 10-Year Risk"
-          icon={<TrendingUp className="h-4 w-4" />}
-          tone="primary"
-        >
-          <p className="text-xs text-muted-foreground mb-3">
-            Age 30–79, TC, HDL, SBP, BMI, eGFR required.
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <div><Label className="text-xs">Age</Label><Input type="number" value={age} onChange={(e) => setAge(e.target.value)} className="h-9 text-xs" /></div>
-            <div><Label className="text-xs">Sex</Label>
-              <Select value={sex} onValueChange={setSex}>
-                <SelectTrigger className="h-9 text-xs"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="male">Male</SelectItem>
-                  <SelectItem value="female">Female</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div><Label className="text-xs">Total Chol</Label><Input type="number" value={tcInput} onChange={(e) => setTcInput(e.target.value)} className="h-9 text-xs" /></div>
-            <div><Label className="text-xs">HDL</Label><Input type="number" value={hdlInput} onChange={(e) => setHdlInput(e.target.value)} className="h-9 text-xs" /></div>
-            <div><Label className="text-xs">SBP</Label><Input type="number" value={sbpInput} onChange={(e) => setSbpInput(e.target.value)} className="h-9 text-xs" /></div>
-            <div><Label className="text-xs">BMI</Label><Input type="number" step="0.1" value={bmiInput} onChange={(e) => setBmiInput(e.target.value)} className="h-9 text-xs" /></div>
-            <div><Label className="text-xs">eGFR</Label><Input type="number" value={egfrInput} onChange={(e) => setEgfrInput(e.target.value)} className="h-9 text-xs" /></div>
-          </div>
-          <div className="flex flex-wrap gap-3 mt-2">
-            <label className="flex items-center gap-2 cursor-pointer text-xs"><input type="checkbox" checked={bpMed} onChange={(e) => setBpMed(e.target.checked)} className="rounded" /> BP Meds</label>
-            <label className="flex items-center gap-2 cursor-pointer text-xs"><input type="checkbox" checked={onStatin} onChange={(e) => setOnStatin(e.target.checked)} className="rounded" /> On Statin</label>
-            <label className="flex items-center gap-2 cursor-pointer text-xs"><input type="checkbox" checked={diabetes} onChange={(e) => setDiabetes(e.target.checked)} className="rounded" /> Diabetes</label>
-            <label className="flex items-center gap-2 cursor-pointer text-xs"><input type="checkbox" checked={smoking} onChange={(e) => setSmoking(e.target.checked)} className="rounded" /> Smoker</label>
-          </div>
-          {preventResult?.valid ? (
-            <div className="mt-3 p-3 rounded-lg border border-primary/30 bg-primary/5">
-              <span className="font-semibold text-lg">{preventResult.riskPct}%</span>
-              <span className="ml-2 text-xs font-semibold">({preventResult.category}) 10-yr ASCVD</span>
-              <p className="text-xs text-muted-foreground mt-1">{aha.note}</p>
-            </div>
-          ) : (
-            <div className="mt-3 text-xs text-muted-foreground">
-              {preventResult?.warnings?.length ? preventResult.warnings.join("; ") : "Enter values to compute AHA PREVENT risk."}
-            </div>
-          )}
-        </SectionCard>
-      )}
 
       {/* Result */}
       {result && (
@@ -1617,7 +1709,7 @@ export default function LipidMiniApp() {
             </div>
 
             {/* Dual AHA + LAI recommendations */}
-            {(totalChecked > 0 || preventResult?.valid) && (
+            {(totalChecked > 0 || i.southAsian || preventResult?.valid) && (
               <div className="rounded-xl border border-border overflow-hidden">
                 <div className="px-4 py-2 bg-muted/40 border-b border-border flex items-center gap-2">
                   <Info className="h-4 w-4 text-primary" />
@@ -1640,7 +1732,7 @@ export default function LipidMiniApp() {
                       <BookOpen className="h-3.5 w-3.5 text-warning" />
                       <p className="text-xs font-bold text-warning">LAI 2023 {i.southAsian && <span className="ml-1 text-[10px] font-semibold text-muted-foreground">(preferred)</span>}</p>
                     </div>
-                    {totalChecked > 0 ? (
+                    {totalChecked > 0 || i.southAsian ? (
                       <>
                         <p className="text-sm font-semibold text-foreground">{laiRec.title}</p>
                         <p className="text-xs text-muted-foreground">LDL target: {laiDetails.ldl} mg/dL</p>
@@ -1713,9 +1805,142 @@ export default function LipidMiniApp() {
                 ))}
               </div>
             )}
+
+            {i.southAsian && (
+              <aside className="rounded-lg border border-warning/40 bg-warning/5 p-3" aria-label="LAI 2023 South Asian risk modifier note">
+                <div className="mb-2 flex items-center gap-2">
+                  <AlertTriangle className="h-4 w-4 text-warning" />
+                  <p className="text-xs font-bold uppercase tracking-wider text-warning">
+                    LAI 2023 — South Asian Risk Modifier
+                  </p>
+                </div>
+                <p className="mb-2 text-xs leading-relaxed text-foreground">
+                  South Asian ethnicity is an independent risk modifier per LAI 2023. It increases ASCVD risk by ~2× compared to non-South Asians at the same LDL level. This means:
+                </p>
+                <ul className="list-disc space-y-1 pl-4 text-xs text-foreground">
+                  <li>Lower LDL thresholds for initiating therapy (LDL ≥100 mg/dL may warrant statin in South Asians vs ≥130 in others)</li>
+                  <li>More aggressive targets: South Asians with ASCVD are automatically EHR-A even without other high-risk features</li>
+                  <li>Earlier screening recommended (from age 20 vs 40 in general population)</li>
+                  <li>Higher prevalence of metabolic syndrome, low HDL, high TG, and Lp(a) elevation</li>
+                </ul>
+                <p className="mt-2 text-[10px] italic text-muted-foreground">
+                  Source: Lipid Association of India (LAI) 2023 Expert Consensus Statement
+                </p>
+              </aside>
+            )}
           </div>
         </SectionCard>
       )}
+
+      {/* AHA PREVENT 10-year risk + AHA recommendation */}
+      {i.scenario !== "" && (
+        <SectionCard
+          title="AHA PREVENT 10-Year Risk"
+          icon={<TrendingUp className="h-4 w-4" />}
+          tone="primary"
+        >
+          <p className="text-xs text-muted-foreground mb-3">
+            Age 30–79, TC, HDL, SBP, BMI, eGFR required.
+          </p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div><Label className="text-xs">Age</Label><Input type="number" value={age} onChange={(e) => setAge(e.target.value)} className="h-9 text-xs" /></div>
+            <div><Label className="text-xs">Sex</Label>
+              <Select value={sex} onValueChange={setSex}>
+                <SelectTrigger className="h-9 text-xs"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="male">Male</SelectItem>
+                  <SelectItem value="female">Female</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div><Label className="text-xs">Total Chol</Label><Input type="number" value={tcInput} onChange={(e) => setTcInput(e.target.value)} className="h-9 text-xs" /></div>
+            <div><Label className="text-xs">HDL</Label><Input type="number" value={hdlInput} onChange={(e) => setHdlInput(e.target.value)} className="h-9 text-xs" /></div>
+            <div><Label className="text-xs">SBP</Label><Input type="number" value={sbpInput} onChange={(e) => setSbpInput(e.target.value)} className="h-9 text-xs" /></div>
+            <div><Label className="text-xs">BMI</Label><Input type="number" step="0.1" value={bmiInput} onChange={(e) => setBmiInput(e.target.value)} className="h-9 text-xs" /></div>
+            <div><Label className="text-xs">eGFR</Label><Input type="number" value={egfrInput} onChange={(e) => setEgfrInput(e.target.value)} className="h-9 text-xs" /></div>
+          </div>
+          <div className="flex flex-wrap gap-3 mt-2">
+            <label className="flex items-center gap-2 cursor-pointer text-xs"><input type="checkbox" checked={bpMed} onChange={(e) => setBpMed(e.target.checked)} className="rounded" /> BP Meds</label>
+            <label className="flex items-center gap-2 cursor-pointer text-xs"><input type="checkbox" checked={onStatin} onChange={(e) => setOnStatin(e.target.checked)} className="rounded" /> On Statin</label>
+            <label className="flex items-center gap-2 cursor-pointer text-xs"><input type="checkbox" checked={diabetes} onChange={(e) => setDiabetes(e.target.checked)} className="rounded" /> Diabetes</label>
+            <label className="flex items-center gap-2 cursor-pointer text-xs"><input type="checkbox" checked={smoking} onChange={(e) => setSmoking(e.target.checked)} className="rounded" /> Smoker</label>
+          </div>
+          {preventResult?.valid ? (
+            <div className="mt-3 p-3 rounded-lg border border-primary/30 bg-primary/5">
+              <span className="font-semibold text-lg">{preventResult.riskPct}%</span>
+              <span className="ml-2 text-xs font-semibold">({preventResult.category}) 10-yr ASCVD</span>
+              <p className="text-xs text-muted-foreground mt-1">{aha.note}</p>
+            </div>
+          ) : (
+            <div className="mt-3 text-xs text-muted-foreground">
+              {preventResult?.warnings?.length ? preventResult.warnings.join("; ") : "Enter values to compute AHA PREVENT risk."}
+            </div>
+          )}
+        </SectionCard>
+      )}
+
+      {/* CAC Management — LAI 2023 coronary artery calcium management pathway */}
+      <SectionCard
+        title="CAC Management"
+        icon={<ScanLine className="h-4 w-4" />}
+        tone="accent"
+        collapsible={true}
+        badge={
+          <Badge variant="outline" className="ml-2 border-accent/40 text-accent">
+            LAI 2023
+          </Badge>
+        }
+      >
+        <div className="space-y-3">
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Coronary artery calcium (CACS) stratifies risk when treatment decisions are
+            uncertain — assessed from age ≥30, CACS first, carotid/femoral plaque
+            ultrasound if CACS unavailable (ESC class IIa-B). Stenotic (&gt;50%) plaque
+            or ABI &lt;0.9 = established ASCVD (very-high risk per LAI 2016).
+          </p>
+          {[
+            {
+              tier: "CACS 0",
+              tone: "border-success/40 bg-success/[0.05]",
+              title: "Low plaque burden",
+              body: "No statin justified by CAC alone; manage by standard risk scoring. Repeat in 5–10 years if risk factors persist.",
+            },
+            {
+              tier: "CACS 1–99, <75th percentile",
+              tone: "border-warning/40 bg-warning/[0.05]",
+              title: "High-Risk feature — target LDL-C <70 mg/dL",
+              body: "CACS 1–99 below the 75th percentile for age, sex and race is a high-risk feature: statin + risk-factor management to LDL-C <70 mg/dL (LAI 2023).",
+            },
+            {
+              tier: "CACS ≥100, or 1–99 at ≥75th percentile",
+              tone: "border-destructive/40 bg-destructive/[0.05]",
+              title: "Very High Risk — target LDL-C <50 mg/dL",
+              body: "LAI 2023 designates CACS ≥100, or CACS 1–99 above the 75th percentile for age/sex/race, or non-stenotic coronary/carotid/femoral plaque as very high ASCVD risk: intensive LDL-C lowering to <50 mg/dL; add antiplatelet + guideline-directed therapy for comorbidities when CACS ≥100.",
+            },
+            {
+              tier: "CACS ≥300",
+              tone: "border-destructive/60 bg-destructive/[0.08]",
+              title: "Extreme Risk, category A — LDL-C <50 mg/dL, optional ≤30",
+              body: "CACS ≥300 = extreme risk group (category A): target <50 mg/dL, optionally ≤30 mg/dL. Consider PCSK9i if CACS ≥1000 (ACC approach after moderate-to-high intensity statin ± ezetimibe).",
+            },
+          ].map((t) => (
+            <div key={t.tier} className={`rounded-lg border p-3 ${t.tone}`}>
+              <div className="font-semibold text-sm text-foreground">
+                {t.tier} <span className="font-normal text-foreground/80">— {t.title}</span>
+              </div>
+              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{t.body}</p>
+            </div>
+          ))}
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Indians develop ASCVD younger, so Western thresholds are less applicable —
+            aggressive early intervention is advocated, and LDL-C &lt;50 mg/dL is
+            reasonable for plaque regression/stabilization. Some experts treat any
+            CACS &gt;0 as very-high risk in young patients (personal opinion,
+            unvalidated — clinical judgment + shared decision-making). Statins are
+            widely available, inexpensive, and have excellent safety data in India.
+          </p>
+        </div>
+      </SectionCard>
     </div>
   );
 }

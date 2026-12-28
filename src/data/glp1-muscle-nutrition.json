@@ -1,0 +1,15 @@
+{
+  "title": "Preserving muscle and nutrition during GLP-1 therapy",
+  "goals": "Preserve strength, mobility, and nutritional intake on GLP-1 or dual GIP/GLP-1 agonists, especially in adults aged 65+ and those with frailty, weakness, or poor appetite.",
+  "functional_monitoring": "Screen for malnutrition at baseline and follow-up. Repeat handgrip and usual gait speed using the same method. Consider five-times sit-to-stand, SPPB, or Timed Up and Go. Investigate worsening function, more falls, or persistently poor intake and reassess the current dose and any planned increase.",
+  "protein_and_exercise": "Start near 1.2 g protein/kg/day in older adults. Consider 1.2–1.6 g/kg/day during active weight loss when appropriate. Agree on a reference weight in obesity and individualize in CKD. Spread protein across meals, involve a dietitian if intake is poor, and add progressive resistance training 2–3 days/week, with walking as tolerated.",
+  "body_composition": "Use DXA or BIA to estimate lean mass. Consider MRI or CT for muscle size and fat infiltration if results would change management. Interpret changes alongside strength and mobility.",
+  "hypoglycaemia": "Review insulin and sulfonylureas and monitor glucose when starting or increasing therapy, especially if intake falls. The prescriber may need to reduce doses.",
+  "multivitamin": "Consider a daily multivitamin–mineral supplement if substantially reduced intake makes it difficult to meet nutritional needs.",
+  "targeted_testing": {
+    "vitamin_B12": "Consider testing with long-term metformin or PPI use, especially with anaemia or neuropathy.",
+    "iron": "If anaemia or iron deficiency is suspected, check CBC, ferritin, and transferrin saturation. Treat confirmed deficiency and investigate its cause.",
+    "vitamin_D_and_calcium": "Assess intake, deficiency risk, and bone health. Test or supplement as indicated.",
+    "folate_and_magnesium": "Test selectively based on diet, symptoms, and medications."
+  }
+}

@@ -8,6 +8,7 @@ import SeriousInfections from "./infections/SeriousInfections";
 import { CsdhRiskCalculator } from "@/calculators/perioperative/CsdhRiskCalculator";
 import { ANTIBIOTICS_DATA } from "@/calculators/diabetes/antibiotics-data";
 import ZoomableImage from "@/components/ZoomableImage";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import antibioticsSpectrum from "@/assets/antibiotics-spectrum.jpeg.asset.json";
 
 function egfrBand(egfr: number): "normal" | "eGFR60_89" | "eGFR45_59" | "eGFR30_44" | "eGFR15_29" | "eGFRBelow15" {
@@ -430,13 +431,10 @@ export default function Infections() {
           <p className="text-sm text-muted-foreground">
             Decision-support for primary-care and serious/nosocomial infections.
           </p>
-          <a
-            href="/images?search=antibiotic+spectrum"
-            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline"
-          >
-            <ImageIcon className="h-3.5 w-3.5" />
-            View Antibiotic Spectrum Map →
-          </a>
+          <SectionImageLinks
+            heading="Infection charts"
+            images={["antibiotic-spectrum-map", "antibiotics-spectrum"]}
+          />
         </header>
 
         {/* Tabs */}

@@ -1,5 +1,15 @@
+import { useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
+import ZoomableImage from "@/components/ZoomableImage";
+import lpaTherapiesChart from "@/assets/lipid-lowering-therapies-lpa.webp";
+import cctaCalciumScoring from "@/assets/ccta-calcium-scoring.webp";
+import {
+  CORONARY_CALCIUM_SCORING_ALT,
+  CORONARY_CALCIUM_SCORING_HEADING,
+  CORONARY_CALCIUM_SCORING_ID,
+} from "./coronaryCalciumScoring";
 import {
   Heart,
   TrendingUp,
@@ -150,8 +160,20 @@ const PRIMARY_PREVENTION_TIERS = [
 ];
 
 export default function LipidsOverview() {
+  useEffect(() => {
+    if (window.location.hash !== `#${CORONARY_CALCIUM_SCORING_ID}`) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(CORONARY_CALCIUM_SCORING_ID)?.scrollIntoView({ block: "start" });
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <div className="space-y-6">
+      <SectionImageLinks
+        heading="Lipid charts"
+        images={["lipids-infographic", "lipid-panel-decoded", "lipid-target-guide"]}
+      />
       {/* 2026 AHA/ACC Guidelines At-a-Glance */}
       <Card className="border-blue-500/30 bg-blue-500/5 p-5">
         <div className="flex items-center gap-2 mb-4">
@@ -508,6 +530,15 @@ export default function LipidsOverview() {
           Lp(a) confers a genetic risk — it represents a specific, highly
           inherited subset of particles that are particularly dangerous.
         </p>
+
+        <div className="mt-4 overflow-hidden rounded-lg border border-border bg-white">
+          <ZoomableImage
+            src={lpaTherapiesChart}
+            alt="Lipid-Lowering Therapies Effects on Lipoprotein(a)"
+            className="block h-auto w-full"
+            wrapperClassName="block w-full"
+          />
+        </div>
       </Card>
 
       {/* Familial Hypercholesterolemia (FH) Diagnosis Section */}
@@ -649,6 +680,25 @@ export default function LipidsOverview() {
       </Card>
 
       {/* CAC Score Management */}
+      <section
+        id={CORONARY_CALCIUM_SCORING_ID}
+        aria-labelledby={`${CORONARY_CALCIUM_SCORING_ID}-heading`}
+        className="scroll-mt-28 space-y-4"
+      >
+        <h2
+          id={`${CORONARY_CALCIUM_SCORING_ID}-heading`}
+          className="font-display text-lg font-bold text-foreground"
+        >
+          {CORONARY_CALCIUM_SCORING_HEADING}
+        </h2>
+        <div className="overflow-hidden rounded-lg border border-border bg-white">
+          <ZoomableImage
+            src={cctaCalciumScoring}
+            alt={CORONARY_CALCIUM_SCORING_ALT}
+            className="block h-auto w-full"
+            wrapperClassName="block w-full"
+          />
+        </div>
       <SectionCard
         title="Subclinical Atherosclerosis — CAC Score Management"
         tone="indigo"
@@ -705,6 +755,7 @@ export default function LipidsOverview() {
           </table>
         </div>
       </SectionCard>
+      </section>
 
       {/* Lipid Panel Decoded — Image */}
       <Card className="border-emerald-500/30 bg-gradient-to-br from-emerald-500/5 to-muted/5 p-5">

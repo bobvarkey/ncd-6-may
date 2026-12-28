@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -32,6 +33,7 @@ import {
   Image as ImageIcon
 } from "lucide-react";
 import ImageLink from "@/components/ImageLink";
+import { ExportableTabPanel } from "@/components/ResultExport";
 
 interface GLP1Drug {
   name: string;
@@ -232,16 +234,14 @@ export default function GLP1ObesityAlgorithm() {
               </Button>
             </div>
           </div>
-          <div className="flex gap-0.5 pb-2 overflow-x-auto no-print">
+          <div className={`${headerTabListClass} pb-2 overflow-x-auto no-print`}>
             {TABS.map((tab) => (
               <button
                 key={tab.key}
+                type="button"
                 onClick={() => setActiveTab(tab.key)}
-                className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
-                  activeTab === tab.key
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
+                data-active={activeTab === tab.key}
+                className={headerTabClass()}
               >
                 {tab.icon}
                 {tab.label}
@@ -253,7 +253,7 @@ export default function GLP1ObesityAlgorithm() {
 
       <main className="mx-auto max-w-4xl px-4 py-5 space-y-6">
         {activeTab === "algorithm" && (
-        <>
+        <ExportableTabPanel title="Algorithm">
         {/* Patient Profile Input */}
         <Card className="clinical-card border-primary/20">
           <CardHeader>
@@ -554,11 +554,11 @@ export default function GLP1ObesityAlgorithm() {
             </ul>
           </CardContent>
         </Card>
-        </>
+        </ExportableTabPanel>
         )}
 
         {activeTab === "drugs" && (
-          <div className="space-y-6">
+          <ExportableTabPanel title="Drug Comparison" className="space-y-6">
             <Card className="clinical-card">
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
@@ -645,11 +645,11 @@ export default function GLP1ObesityAlgorithm() {
                 </div>
               </CardContent>
             </Card>
-          </div>
+          </ExportableTabPanel>
         )}
 
         {activeTab === "monitoring" && (
-          <div className="space-y-6">
+          <ExportableTabPanel title="Monitoring" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Card className="clinical-card">
                 <CardHeader>
@@ -734,7 +734,7 @@ export default function GLP1ObesityAlgorithm() {
                 </div>
               </CardContent>
             </Card>
-          </div>
+          </ExportableTabPanel>
         )}
       </main>
 

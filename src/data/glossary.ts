@@ -1,6 +1,7 @@
 // Central glossary for clinical acronyms used across the app.
 // Keep entries short — the Acronym component shows the definition
 // on hover; long-form info belongs on the relevant page.
+import { METANEPHRINE_SAMPLING_CLAUSE } from "@/lib/secondary-htn-sampling";
 export interface GlossaryEntry {
   term: string;
   full: string;
@@ -19,6 +20,29 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   KDIGO: { term: "KDIGO", full: "Kidney Disease Improving Global Outcomes", description: "CKD staging by eGFR (G) and albuminuria (A)." },
   CKD: { term: "CKD", full: "Chronic Kidney Disease" },
   AKI: { term: "AKI", full: "Acute Kidney Injury" },
+  "Fractionated metanephrines": {
+    term: "Fractionated metanephrines",
+    full: "Plasma free metanephrine + normetanephrine",
+    description: `PPGL screening test: ${METANEPHRINE_SAMPLING_CLAUSE}.`,
+    synonyms: ["Plasma free metanephrines", "Urinary fractionated metanephrines"],
+  },
+  PPGL: {
+    term: "PPGL",
+    full: "Pheochromocytoma and paraganglioma",
+    description:
+      `Umbrella term covering pheochromocytomas (PCC) and paragangliomas (PGL). Screen with fractionated metanephrines: ${METANEPHRINE_SAMPLING_CLAUSE}.`,
+    synonyms: ["Pheochromocytoma / paraganglioma", "PCC", "PGL"],
+  },
+  PCC: {
+    term: "PCC",
+    full: "Pheochromocytoma",
+    description: "Catecholamine-secreting tumor of the adrenal medulla; part of the PPGL group.",
+  },
+  PGL: {
+    term: "PGL",
+    full: "Paraganglioma",
+    description: "Catecholamine-secreting tumor arising outside the adrenal gland; part of the PPGL group.",
+  },
   "FIB-4": { term: "FIB-4", full: "Fibrosis-4 Index", description: "Non-invasive liver fibrosis triage score." },
   APRI: { term: "APRI", full: "AST-to-Platelet Ratio Index" },
   NFS: { term: "NFS", full: "NAFLD Fibrosis Score" },
@@ -65,6 +89,18 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   RVS: { term: "RVS", full: "Renal Vein Sampling" },
   JG: { term: "JG", full: "Juxtaglomerular", description: "Refers to the renin-producing cells of the kidney." },
   CFS: { term: "CFS", full: "Clinical Frailty Scale", description: "9-point Rockwood scale classifying frailty by function and dependence.", synonyms: ["Rockwood Clinical Frailty Scale"] },
+  mRS: {
+    term: "mRS",
+    full: "Modified Rankin Scale",
+    description: "7-point scale of disability from no symptoms (0) to death (6).",
+    synonyms: ["MRS", "Modified Rankin Scale"],
+  },
+  "F2–F3 fibrosis": {
+    term: "F2–F3 fibrosis",
+    full: "Non-Invasive Elastography Criteria (FibroScan / Liver Stiffness)",
+    description: "Vibration-controlled transient elastography (FibroScan) measures liver stiffness in kilopascals (kPa). Stage F2: typically 7.5–10 kPa (moderate scarring). Stage F3: typically 10–14 kPa (severe/advanced scarring).",
+    synonyms: ["Significant fibrosis", "FibroScan F2 F3"],
+  },
 };
 
 export function lookupGlossary(term: string): GlossaryEntry | undefined {

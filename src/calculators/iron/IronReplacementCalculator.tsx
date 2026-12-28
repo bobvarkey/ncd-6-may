@@ -34,6 +34,11 @@ import {
 } from "lucide-react";
 import { copyToClipboard, formatClinicalNote, downloadTextFile, parseClinicalValue, roundClinical } from "@/lib/clinical-utils";
 import { cn } from "@/lib/utils";
+import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
+import { ExportableTabPanel, usePageReset } from "@/components/ResultExport";
+import { IronCbcAssessment } from "@/calculators/iron/IronCbcTab";
+import { EMPTY_IRON_CBC, type IronCbcInputs } from "@/lib/iron-cbc";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
 
 // ── Types ──────────────────────────────────────────────────────
 type TabKey = "calculator" | "reference";
@@ -527,6 +532,7 @@ function IronParametersLive({
 export default function IronReplacementCalculator() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<TabKey>("calculator");
+  const [cbcInputs, setCbcInputs] = useLocalStorage<IronCbcInputs>("ncd_inputs_iron_replacement_cbc", EMPTY_IRON_CBC);
   
   // Initialize from localStorage if available
   const [inputs, setInputs] = useState<PatientInputs>(() => {
@@ -627,12 +633,15 @@ export default function IronReplacementCalculator() {
   }
 
   function handleReset() {
+    setCbcInputs(EMPTY_IRON_CBC);
     setInputs(EMPTY_INPUTS);
     setFlags(DEFAULT_FLAGS);
     setCalcResult(null);
     localStorage.removeItem("ncd_inputs_iron");
     localStorage.removeItem("ncd_flags_iron");
   }
+
+  usePageReset(handleReset);
 
   const colors = calcResult ? dxColors[calcResult.dx.label] ?? dxColors.unknown : dxColors.unknown;
 
@@ -662,17 +671,14 @@ export default function IronReplacementCalculator() {
               </Button>
             </div>
           </div>
-          <div className="flex gap-0.5 pb-2 overflow-x-auto no-print min-w-0 max-w-full overscroll-x-contain">
+          <div className={cn(headerTabListClass, "pb-2 overflow-x-auto no-print overscroll-x-contain")}>
             {TABS.map((tab) => (
               <button
                 key={tab.key}
+                type="button"
                 onClick={() => setActiveTab(tab.key)}
-                className={cn(
-                  "flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition-colors",
-                  activeTab === tab.key
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                )}
+                data-active={activeTab === tab.key}
+                className={headerTabClass()}
               >
                 {tab.icon}
                 {tab.label}
@@ -684,7 +690,7 @@ export default function IronReplacementCalculator() {
 
       <main className="mx-auto max-w-4xl px-4 py-4 space-y-4">
         {activeTab === "calculator" && (
-          <>
+          <ExportableTabPanel title="Calculator">
             {/* Disclaimer */}
             <div className="flex items-start gap-3 bg-amber-900/20 border border-amber-800/50 rounded-xl px-4 py-3 text-sm text-amber-300">
               <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0 text-amber-500" />
@@ -808,6 +814,10 @@ export default function IronReplacementCalculator() {
                 })()}
               </CardContent>
             </Card>
+
+            <div className="border-t border-border py-5">
+              <IronCbcAssessment inputs={{ ...cbcInputs, hemoglobin: inputs.hemoglobin }} sharedHemoglobin onChange={(key, value) => setCbcInputs(previous => ({ ...previous, [key]: value }))} />
+            </div>
 
             {/* Clinical Flags */}
             <Card className="clinical-card">
@@ -1150,12 +1160,12 @@ export default function IronReplacementCalculator() {
                 )}
               </div>
             )}
-          </>
+          </ExportableTabPanel>
         )}
 
         {/* ── Reference Tab ──────────────────────────────── */}
         {activeTab === "reference" && (
-          <div className="space-y-4">
+          <ExportableTabPanel title="Reference" className="space-y-4">
             <Card className="clinical-card">
               <CardHeader>
                 <CardTitle className="text-base flex items-center gap-2">
@@ -1207,7 +1217,7 @@ export default function IronReplacementCalculator() {
                     </thead>
                     <tbody>
                       {[
-                        ["Restless Legs Syndrome (RLS)", "Target > 75–100", "< 45%", "Treat even without anemia. Target ferritin > 100 µg/L to alleviate neurological symptoms."],
+                        ["Restless Legs Syndrome (RLS)", "≤ 75; 75–100 favors IV iron", "< 20% (AASM 2025); < 45% broader IV", "AASM 2025: treat adults if ferritin ≤ 75 ng/mL or TSAT < 20%; IV iron favored at 75–100 ng/mL. Children: < 50 ng/mL. Target ferritin > 100 µg/L."],
                         ["Chronic Heart Failure", "< 100, or 100–299 if TSAT low", "< 20%", "IV iron recommended regardless of anemia status (ESC Guidelines). Improves QoL and exercise capacity."],
                         ["CKD (Non-Dialysis)", "< 100–500", "< 30%", "Higher cutoffs used — inflammation impairs normal iron usage."],
                         ["CKD on Hemodialysis", "< 200", "< 30%", "Aggressively maintained to support RBC production."],
@@ -1387,7 +1397,7 @@ export default function IronReplacementCalculator() {
                 </div>
               </CardContent>
             </Card>
-          </div>
+          </ExportableTabPanel>
         )}
       </main>
     </div>

@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  Activity, AirVent, Bandage, BookOpen, Bone, Bug, Calculator, Dna, Droplet, Droplets,
-  Eye, Filter, Flame, Gem, Heart, Image, Microscope, Moon, Pill, Search, Shield,
+  Activity, AirVent, Bandage, BookOpen, Bone, Brain, Bug, Calculator, Dna, Droplet, Droplets,
+  Eye, Filter, Flame, Gem, Heart, Image, Microscope, Moon, Pill, Ruler, Search, Shield,
   Stethoscope, Sun, Syringe, Thermometer, Timer, TrendingDown, User, UtensilsCrossed, Weight, Zap,
 } from "lucide-react";
 import type { EntryTone } from "@/lib/entry-tones";
@@ -18,6 +18,8 @@ export type PrimaryNavSection = {
   id: string;
   label: string;
   tone: EntryTone;
+  /** Optional header icon, rendered by CollapsibleHomeSections. */
+  icon?: LucideIcon;
   items: PrimaryNavItem[];
 };
 
@@ -32,6 +34,7 @@ export const PRIMARY_NAV_SECTIONS: PrimaryNavSection[] = [
       { path: "/hypertension", label: "Hypertension", icon: Heart, tone: "rose", keywords: "bp esc" },
       { path: "/hypertension/secondary-htn", label: "Secondary HTN", icon: Search, tone: "fuchsia", keywords: "workup" },
       { path: "/lipids", label: "Lipids", icon: Droplet, tone: "amber", keywords: "ascvd ldl" },
+      { path: "/metabolic-syndrome", label: "Metabolic Syndrome", icon: Ruler, tone: "orange", keywords: "mets ncep atp iii idf waist triglycerides hdl glucose criteria" },
       { path: "/liver", label: "Liver", icon: Dna, tone: "lime", keywords: "masld nafld fib-4 meld child-pugh auto-calc" },
       { path: "/thyroid", label: "Thyroid", icon: Microscope, tone: "orange", keywords: "tsh" },
       { path: "/steroid-taper", label: "Steroid Taper", icon: TrendingDown, tone: "amber", keywords: "glucocorticoid prednisolone adrenal hpa" },
@@ -47,14 +50,16 @@ export const PRIMARY_NAV_SECTIONS: PrimaryNavSection[] = [
     items: [
       { path: "/aki-criteria", label: "AKI / AKD Criteria", icon: Activity, tone: "orange", keywords: "kdigo rifle" },
       { path: "/renal-dosing", label: "Renal", icon: Filter, tone: "amber", keywords: "egfr dosing" },
-      { path: "/gfr-calculator", label: "eGFR Calculator", icon: Calculator, tone: "cyan", keywords: "ckd-epi bsa" },
+      { path: "/gfr-calculator", label: "KDIGO eGFR", icon: Calculator, tone: "cyan", keywords: "ckd-epi bsa kidney function" },
       { path: "/anemia", label: "Blood", icon: Droplet, tone: "rose", keywords: "anemia iron" },
       { path: "/anemia?tab=anemia", label: "Anemia Evaluator", icon: Droplet, tone: "fuchsia" },
       { path: "/anemia?tab=thrombocytopenia", label: "Thrombocytopenia", icon: Bandage, tone: "violet" },
       { path: "/anemia?tab=bleeding-clotting", label: "Bleeding / Clotting", icon: Bandage, tone: "orange" },
       { path: "/anemia?tab=iron", label: "Iron Calculator", icon: Syringe, tone: "amber", keywords: "ferritin tsat ganzoni" },
       { path: "/anemia?tab=esr", label: "ESR", icon: Timer, tone: "slate" },
-      { path: "/anemia?tab=erythrocytosis", label: "Erythrocytosis / PV", icon: Droplet, tone: "rose" },
+      { path: "/anemia?tab=erythrocytosis", label: "Erythrocytosis / PV", icon: Droplet, tone: "rose", keywords: "polycythemia polycythaemia erythrocytosis JAK2 EPO" },
+      { path: "/anemia?tab=eosinophilia", label: "Eosinophilia", icon: Microscope, tone: "fuchsia", keywords: "eosinophil hypereosinophilic HES EGPA tryptase IgE" },
+      { path: "/anemia?tab=tma", label: "Thrombotic microangiopathy", icon: Droplet, tone: "rose", keywords: "TMA TTP HUS aHUS ADAMTS13 eculizumab MAHA" },
       { path: "/anemia?tab=anticoagulants", label: "Anticoagulants", icon: Pill, tone: "indigo" },
       { path: "/electrolytes", label: "Electrolytes", icon: Zap, tone: "violet" },
       { path: "/hyponatremia", label: "Hyponatremia", icon: Droplet, tone: "sky" },
@@ -67,6 +72,7 @@ export const PRIMARY_NAV_SECTIONS: PrimaryNavSection[] = [
       { path: "/hypermagnesemia", label: "Hypermagnesemia", icon: Gem, tone: "indigo" },
       { path: "/hypophosphatemia", label: "Hypophosphatemia", icon: Bone, tone: "lime" },
       { path: "/hyperphosphatemia", label: "Hyperphosphatemia", icon: Gem, tone: "fuchsia" },
+      { path: "/bladder-urology", label: "Bladder & Urology", icon: Droplets, tone: "violet", keywords: "bladder overactive retention bph luts mirabegron oxybutynin bethanechol tamsulosin incontinence" },
     ],
   },
   {
@@ -94,7 +100,8 @@ export const PRIMARY_NAV_SECTIONS: PrimaryNavSection[] = [
       { path: "/geriatrics", label: "Geriatrics", icon: User, tone: "violet" },
       { path: "/frailty-calculator", label: "Frailty Calculator", icon: User, tone: "fuchsia" },
       { path: "/vaccine-calculator", label: "Vaccine Calculator", icon: Syringe, tone: "emerald" },
-      { path: "/perioperative-calculators", label: "Perioperative Tools", icon: Stethoscope, tone: "indigo", keywords: "rcri asa mallampati" },
+      { path: "/perioperative-calculators", label: "Perioperative Scores", icon: Stethoscope, tone: "indigo", keywords: "rcri asa mallampati caprini apgar stop-bang" },
+      { path: "/perioperative-calculators#csdh", label: "cSDH", icon: Brain, tone: "violet", keywords: "chronic subdural hematoma perioperative plan neurosurgery" },
     ],
   },
   {
@@ -111,6 +118,7 @@ export const PRIMARY_NAV_SECTIONS: PrimaryNavSection[] = [
     label: "Reference",
     tone: "slate",
     items: [
+      { path: "/calculators", label: "Common Calculators", icon: Calculator, tone: "cyan", keywords: "bland cts carpal tunnel nerve conduction grading apb cmap house brackmann facial palsy abi ankle brachial index pad ceap chronic venous disease varicose veins" },
       { path: "/images", label: "Images", icon: Image, tone: "sky", keywords: "figures diagrams" },
       { path: "/glossary", label: "Clinical Glossary", icon: BookOpen, tone: "slate" },
     ],

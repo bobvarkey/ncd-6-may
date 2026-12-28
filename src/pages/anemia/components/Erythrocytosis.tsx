@@ -3,6 +3,10 @@ import {
   Droplet, AlertTriangle, ChevronDown, ChevronUp, Dna, Microscope,
   Stethoscope, TestTube, Pill, Info, ArrowDown, FlaskConical, Activity,
 } from "lucide-react";
+import PolycythemiaEvaluation from "./PolycythemiaEvaluation";
+import Sglt2Erythrocytosis from "./Sglt2Erythrocytosis";
+import Sglt2SynergisticErythrocytosis from "./Sglt2SynergisticErythrocytosis";
+import { SGLT2_ERYTHROCYTOSIS_DIFFERENTIAL_ITEM } from "./sglt2Erythrocytosis";
 
 /* ─────────────────────────────────────────────────────────────
    Erythrocytosis / Polycythemia Vera — educational reference
@@ -136,6 +140,8 @@ export default function Erythrocytosis() {
           Click any image to view full size.
         </p>
       </div>
+
+      <PolycythemiaEvaluation />
 
       {/* 1. Approach */}
       <SectionCard title="1. Approach to Erythrocytosis" icon={Stethoscope}>
@@ -328,6 +334,7 @@ export default function Erythrocytosis() {
             <li><strong>Chronic hypoxia:</strong> COPD, obstructive sleep apnea, high altitude, congenital heart disease</li>
             <li><strong>Increased EPO production:</strong> renal cell carcinoma, hepatocellular carcinoma, cerebellar hemangioblastoma, polycystic kidney disease</li>
             <li><strong>Exogenous androgens:</strong> testosterone therapy, anabolic steroids</li>
+            <li><strong>{SGLT2_ERYTHROCYTOSIS_DIFFERENTIAL_ITEM}</strong></li>
             <li><strong>Other:</strong> post-renal transplant, smoking (carboxyhemoglobinemia), chronic carbon monoxide exposure</li>
           </ul>
         </div>
@@ -369,6 +376,10 @@ export default function Erythrocytosis() {
           </span>
         </Pearl>
       </SectionCard>
+
+      <Sglt2Erythrocytosis />
+
+      <Sglt2SynergisticErythrocytosis />
 
       {/* 6. Management */}
       <SectionCard title="6. Management & Key Points in PV" icon={Pill}>

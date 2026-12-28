@@ -1,10 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";;
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { ArrowRight, AlertCircle, Stethoscope, FileSearch } from "lucide-react";
-import ImageLink from "@/components/ImageLink";
-
-const flowchartPath = "/fatigue-flowchart.jpg";
+import { ArrowRight, AlertCircle, Stethoscope, FileSearch , Copy, Download} from "lucide-react";
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 export default function Fatigue() {
   return (
@@ -30,7 +29,7 @@ export default function Fatigue() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <ImageLink imageId="fatigue-flowchart" label="View Fatigue Flowchart →" />
+          <SectionImageLinks heading="Fatigue chart" images={["fatigue-flowchart"]} />
         </CardContent>
       </Card>
 
@@ -236,6 +235,40 @@ export default function Fatigue() {
               </ul>
             </div>
           </div>
+
+          <section
+            id="me-cfs-metagenomic-testing"
+            aria-labelledby="me-cfs-metagenomic-heading"
+            className="mt-5 rounded-xl border-2 border-teal-500/30 bg-teal-500/5 p-4 scroll-mt-24"
+          >
+            <h3 id="me-cfs-metagenomic-heading" className="font-semibold text-base text-teal-700 dark:text-teal-300">
+              ME/CFS — interpreting blood metagenomic testing
+            </h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Chronic fatigue syndrome (myalgic encephalomyelitis/chronic fatigue syndrome)
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Consider a blood metagenomic study. For individual patients, a negative metagenomic result
+              can miss low-level infection, and a positive DNA result alone leaves its relationship to
+              symptoms uncertain.
+            </p>
+            <div className="mt-3 space-y-2 text-sm leading-relaxed">
+              <p>
+                <strong className="text-foreground">If acute babesiosis is clinically suspected:</strong>{" "}
+                IDSA recommends a peripheral blood smear or targeted PCR.
+              </p>
+              <p>
+                <strong className="text-foreground">Other infections:</strong>{" "}
+                Plasma microbial cell-free DNA sequencing has detected invasive <em>Bartonella</em>,
+                including in endocarditis.
+              </p>
+            </div>
+            <p className="mt-3 border-t border-teal-500/20 pt-3 text-sm font-medium leading-relaxed text-foreground">
+              The diagnostic performance of plasma microbial cell-free DNA sequencing in ME/CFS remains
+              unestablished; a positive or negative result does not, by itself, establish or exclude an
+              infectious cause of symptoms.
+            </p>
+          </section>
         </CardContent>
       </Card>
 

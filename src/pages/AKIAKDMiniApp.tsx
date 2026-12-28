@@ -9,10 +9,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import BackToHome from "@/components/BackToHome";
 import Seo from "@/components/Seo";
-import { AlertTriangle, Activity, Download, Copy, Image, Printer } from "lucide-react";
+import { AlertTriangle, Activity, Download, Copy, Printer } from "lucide-react";
 import { downloadTextFile, copyToClipboard } from "@/lib/clinical-utils";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { TakeHomeMessage } from "@/components/ui/take-home-message";
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 type BaselineSource = "known" | "estimated" | "provisional" | "unknown";
 type BaselineMethod =
@@ -327,13 +328,10 @@ export default function AKIAKDMiniApp() {
               <p className="text-sm text-muted-foreground">Baseline-aware detection & staging — KDIGO 2026</p>
             </div>
           </div>
-          <a
-            href="/images?search=KDIGO%202026%20AKI%20%26%20AKD"
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-primary hover:bg-muted transition-colors"
-          >
-            <Image className="h-4 w-4" />
-            View KDIGO 2026 guideline
-          </a>
+          <SectionImageLinks
+            heading="Kidney charts"
+            images={["kdigo-2026-aki-akd-guideline", "kdigo-staging-reference", "fst-infographic"]}
+          />
         </div>
 
         <TakeHomeMessage title="AKI Detection Pearl" variant="warning">

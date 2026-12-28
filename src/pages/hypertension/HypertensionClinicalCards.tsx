@@ -1,9 +1,8 @@
 import { useState } from "react";
+import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
+import { ExportableTabPanel } from "@/components/ResultExport";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-
-
 import {
   Table,
   TableBody,
@@ -12,7 +11,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import HypertensiveEmergencyAlgorithm from "@/pages/hypertension/HypertensiveEmergencyAlgorithm";
 import DstInterpretationPanel from "@/components/hypertension/DstInterpretationPanel";
+import { METANEPHRINE_SAMPLING_CLAUSE } from "@/lib/secondary-htn-sampling";
+import { PPGL_LABEL } from "@/lib/ppgl";
 import {
   Activity,
   AlertTriangle,
@@ -20,12 +22,10 @@ import {
   Brain,
   Heart,
   Gauge,
-  Info,
   Search,
   Stethoscope,
   CheckCircle2,
   XCircle,
-  Ban,
 } from "lucide-react";
 
 // ─── Color tokens ───
@@ -59,7 +59,7 @@ const RED_FLAGS: { flag: string; icon: React.ReactNode; detail?: string }[] = [
   { flag: "Severe / malignant HTN (≥180/120)", icon: <AlertCircle className="h-3 w-3" />, detail: "With end-organ damage" },
   { flag: "Unprovoked or severe hypokalemia", icon: <Stethoscope className="h-3 w-3" />, detail: "K+ <3.5 without diuretic use → think Conn's" },
   { flag: "Abdominal bruit", icon: <Stethoscope className="h-3 w-3" />, detail: "Suggests renal artery stenosis (especially young female → FMD)" },
-  { flag: "Episodic symptoms (palpitations, sweating, headache)", icon: <Brain className="h-3 w-3" />, detail: "Triad = pheochromocytoma" },
+  { flag: "Episodic symptoms (palpitations, sweating, headache)", icon: <Brain className="h-3 w-3" />, detail: "Triad = PPGL (pheochromocytoma / paraganglioma)" },
   { flag: "Cushingoid appearance", icon: <Search className="h-3 w-3" />, detail: "Moon facies, buffalo hump, striae, central obesity" },
   { flag: "Asymmetric kidney size (>1.5 cm)", icon: <Stethoscope className="h-3 w-3" />, detail: "Suggests renovascular disease" },
   { flag: "Discrepant limb BP (>20 mmHg)", icon: <Activity className="h-3 w-3" />, detail: "Upper > lower → coarctation of aorta" },
@@ -189,11 +189,11 @@ const SECONDARY_WORKUP: WorkupCategory[] = [
     ],
   },
   {
-    category: "Pheochromocytoma",
+    category: PPGL_LABEL,
     group: "Endocrine",
     tests: [
-      { name: "24-hour urine metanephrines", tag: "screening", reference: "Metanephrines >400 µg/24h", detail: "High sensitivity screening test" },
-      { name: "Plasma metanephrines", tag: "screening", reference: "Normetanephrines >0.9 nmol/L", detail: "Preferred if high clinical suspicion" },
+      { name: "24-hour urine metanephrines", tag: "screening", reference: "Metanephrines >400 µg/24h", detail: "High sensitivity screening test — fractionated (metanephrine + normetanephrine)" },
+      { name: "Plasma metanephrines", tag: "screening", reference: "Normetanephrines >0.9 nmol/L", detail: `Preferred if high clinical suspicion; ${METANEPHRINE_SAMPLING_CLAUSE}` },
       { name: "CT/MRI adrenal glands", tag: "localization", detail: "MRI preferred; 10% rule (extra-adrenal, bilateral)" },
       { name: "MIBG scan if positive", tag: "localization", detail: "Localize catecholamine-secreting tissue" },
     ],
@@ -234,86 +234,6 @@ const IV_AGENTS: DrugProfile[] = [
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 3. HYPERTENSIVE EMERGENCIES
-// ═══════════════════════════════════════════════════════════════════════════
-
-interface EmergencyProtocol {
-  scenario: string;
-  target: string;
-  timeline: string;
-  preferred: string[];
-  avoid: string[];
-  notes: string;
-}
-
-const EMERGENCIES: EmergencyProtocol[] = [
-  {
-    scenario: "Aortic Dissection",
-    target: "SBP <120 mmHg",
-    timeline: "0–10 min",
-    preferred: ["Esmolol IV", "Labetalol IV", "Nitroprusside (+ BB)"],
-    avoid: ["Hydralazine (reflex tachycardia)"],
-    notes: "Rate control BEFORE vasodilation. β-blockade first to reduce dP/dt, then add vasodilator if needed.",
-  },
-  {
-    scenario: "Acute Pulmonary Edema",
-    target: "MAP ↓ 25%",
-    timeline: "Minutes–1 h",
-    preferred: ["Nitroglycerin IV", "Nitroprusside", "Loop diuretics"],
-    avoid: ["β-blockers (decompensated HF)"],
-    notes: "Preload + afterload reduction. Avoid negative inotropes in acute decompensated HF.",
-  },
-  {
-    scenario: "Acute MI / ACS",
-    target: "SBP <140 mmHg",
-    timeline: "~1 h",
-    preferred: ["Nitroglycerin IV", "Esmolol"],
-    avoid: ["Nitroprusside", "Nifedipine"],
-    notes: "Prevent reflex tachycardia which increases myocardial O₂ demand. Nifedipine increases mortality in ACS.",
-  },
-  {
-    scenario: "Hypertensive Encephalopathy",
-    target: "MAP ↓ 20–25%",
-    timeline: "1 h, then gradual",
-    preferred: ["Labetalol IV", "Nicardipine IV", "Nitroprusside"],
-    avoid: ["Clonidine (sedation)", "Methyldopa"],
-    notes: "Reduce MAP by max 25% in first hour. Over-aggressive reduction → cerebral ischemia.",
-  },
-  {
-    scenario: "Eclampsia / Pre-eclampsia",
-    target: "SBP <160, DBP <110",
-    timeline: "30–60 min",
-    preferred: ["Labetalol IV", "Hydralazine IV", "MgSO₄"],
-    avoid: ["ACEi/ARBs (teratogenic)", "Nitroprusside (fetal cyanide)"],
-    notes: "MgSO₄ for seizure prophylaxis regardless of BP. Delivery definitive treatment.",
-  },
-  {
-    scenario: "Pheochromocytoma Crisis",
-    target: "Normalize BP",
-    timeline: "Minutes",
-    preferred: ["Phentolamine IV", "Nicardipine IV"],
-    avoid: ["β-blockers ALONE (unopposed α-stimulation)"],
-    notes: "α-blockade FIRST, then add β-blocker if needed. Phentolamine 5-10 mg IV push.",
-  },
-  {
-    scenario: "Acute Stroke (Ischemic)",
-    target: "<185/110 (tPA) / <220/120",
-    timeline: "~1 h",
-    preferred: ["Labetalol IV", "Nicardipine IV"],
-    avoid: ["Aggressive lowering (maintain perfusion)"],
-    notes: "If tPA candidate → lower to <185/110. If no tPA → only lower if >220/120 or MAP >130.",
-  },
-  {
-    scenario: "Acute Kidney Injury",
-    target: "MAP ↓ 20–25%",
-    timeline: "Hours",
-    preferred: ["Fenoldopam", "Nicardipine IV", "Clevidipine"],
-    avoid: ["ACEi/ARBs acutely", "Nitroprusside (thiocyanate)"],
-    notes: "Fenoldopam has renoprotective effects (dopamine-1 agonist). Avoid volume depletion.",
-  },
-];
-
-// ═══════════════════════════════════════════════════════════════════════════
 // COMPONENT
 // ═══════════════════════════════════════════════════════════════════════════
 
@@ -347,16 +267,14 @@ export default function HypertensionClinicalCards() {
       </div>
 
       {/* Tab navigation */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className={headerTabListClass}>
         {CARD_TABS.map((tab) => (
           <button
             key={tab.id}
+            type="button"
             onClick={() => setActiveCard(tab.id)}
-            className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
-              activeCard === tab.id
-                ? "bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md"
-                : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
-            }`}
+            data-active={activeCard === tab.id}
+            className={headerTabClass("px-4 py-2")}
           >
             {tab.label}
           </button>
@@ -365,7 +283,7 @@ export default function HypertensionClinicalCards() {
 
       {/* ───── CARD 1: SECONDARY HTN ───── */}
       {activeCard === "secondary" && (
-        <div className="space-y-5">
+        <ExportableTabPanel title="Secondary HTN Workup" className="space-y-5">
           {/* BP Classification */}
           <Card className="border-border/50">
             <CardHeader className="pb-2">
@@ -490,12 +408,12 @@ export default function HypertensionClinicalCards() {
 
           {/* Cushing's — 1 mg overnight DST interpretation */}
           <DstInterpretationPanel />
-        </div>
+        </ExportableTabPanel>
       )}
 
       {/* ───── CARD 2: TREATMENT GUIDE ───── */}
       {activeCard === "treatment" && (
-        <div className="space-y-5">
+        <ExportableTabPanel title="Treatment Guide" className="space-y-5">
           {/* Combination Therapy */}
           <Card className="border-border/50">
             <CardHeader className="pb-2">
@@ -608,75 +526,14 @@ export default function HypertensionClinicalCards() {
               </Table>
             </CardContent>
           </Card>
-        </div>
+        </ExportableTabPanel>
       )}
 
       {/* ───── CARD 3: HYPERTENSIVE EMERGENCIES ───── */}
       {activeCard === "emergencies" && (
-        <div className="space-y-5">
-          <p className="text-xs text-muted-foreground">
-            Scenario-specific management algorithms for acute hypertensive crises with timelines, BP targets, preferred drugs, and agents to avoid.
-          </p>
-
-          <div className="space-y-4">
-            {EMERGENCIES.map((em) => (
-              <Card key={em.scenario} className={`border-l-4 ${
-                em.scenario.includes("Aortic Dissection") || em.scenario.includes("Eclampsia")
-                  ? "border-rose-500" 
-                  : em.scenario.includes("Encephalopathy") || em.scenario.includes("Stroke")
-                  ? "border-amber-500"
-                  : "border-primary"
-              }`}>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-sm flex items-center gap-2">
-                    <Activity className="h-4 w-4 shrink-0" />
-                    {em.scenario}
-                    <Badge className="ml-auto shrink-0 text-xs" variant="outline">
-                      {em.timeline}
-                    </Badge>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2 text-sm">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs text-muted-foreground">Target:</span>
-                    <Badge variant="secondary" className="text-xs">{em.target}</Badge>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="text-xs font-medium flex items-center gap-1">
-                      <CheckCircle2 className="h-3 w-3 text-emerald-400" /> Preferred
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {em.preferred.map((d) => (
-                        <Badge key={d} className="text-xs bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
-                          {d}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="text-xs font-medium flex items-center gap-1">
-                      <Ban className="h-3 w-3 text-destructive" /> Avoid
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {em.avoid.map((d) => (
-                        <Badge key={d} variant="destructive" className="text-xs">
-                          {d}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-
-                  <Alert className="bg-muted/30 border-border/50">
-                    <Info className="h-3 w-3" />
-                    <AlertDescription className="text-xs">{em.notes}</AlertDescription>
-                  </Alert>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
+        <ExportableTabPanel title="Hypertensive Emergencies" className="space-y-5">
+          <HypertensiveEmergencyAlgorithm />
+        </ExportableTabPanel>
       )}
     </div>
   );

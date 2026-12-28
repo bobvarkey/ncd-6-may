@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Search, Pill, X, FileText } from "lucide-react";
 import { RENAL_DATA } from "@/calculators/diabetes/RenalDosing";
 import { ANTIBIOTICS_DATA } from "@/calculators/diabetes/antibiotics-data";
@@ -10,6 +10,27 @@ import { ALL_MEDICATIONS } from "@/calculators/obesity/medication-database";
 const OBESITY_MEDS = Object.values(ALL_MEDICATIONS).flat();
 import { drugDoseDetails as HTN_MEDS } from "@/pages/hypertension/HypertensionMedicationGuide";
 import { GLOSSARY } from "@/data/glossary";
+import { POLYCYTHEMIA_SEARCH } from "@/pages/anemia/components/polycythemiaPathway";
+import { SGLT2_ERYTHROCYTOSIS_SEARCH } from "@/pages/anemia/components/sglt2Erythrocytosis";
+import { SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_SEARCH } from "@/pages/anemia/components/sglt2SynergisticErythrocytosis";
+import { HYPERFERRITINEMIA_APPROACH_SEARCH } from "@/pages/anemia/components/hyperferritinemiaApproach";
+import { EOSINOPHILIA_SEARCH } from "@/pages/anemia/components/eosinophiliaAlgorithm";
+import { TMA_SEARCH } from "@/pages/anemia/components/tmaAlgorithm";
+import { COAGULATION_PATTERNS_SEARCH } from "@/pages/anemia/components/coagulationPatternsData";
+import { CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH } from "@/components/lipids/CarotidFemoralPlaqueUltrasound";
+import { CORONARY_CALCIUM_SCORING_SEARCH } from "@/pages/lipids/coronaryCalciumScoring";
+import { RESISTANT_HTN_STEPWISE_SEARCH } from "@/pages/hypertension/resistantHtnStepwise";
+import { RESISTANT_HTN_ADD_ON_SEARCH } from "@/pages/hypertension/resistantHtnAddOn";
+import {
+  HYPONATREMIA_ADH_DEPENDENT_SEARCH,
+  HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH,
+} from "@/pages/hyponatremiaFigures";
+import { PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH } from "@/components/hypertension/primaryAldosteronismReference";
+import { DKA_CLINICAL_REFERENCE_CHART_SEARCH } from "@/components/diabetes/dkaClinicalReferenceCharts";
+import { BLADDER_PHARMACOLOGY_REFERENCE_SEARCH } from "@/components/bladder/bladderPharmacologyReference";
+import { VACCINES_BEFORE_BIOLOGIC_SEARCH } from "@/components/vaccines/vaccinesBeforeBiologicReference";
+import { FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH } from "@/pages/anemia/components/fcmHypophosphatemiaReference";
+import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
 
 // Normalize HTN meds into the same shape used by the search (drug/drugClass/normalDose).
 const HTN_MEDS_NORMALIZED = HTN_MEDS.map((m) => ({
@@ -90,6 +111,7 @@ const CLINICAL_TOPICS = [
   { id: "type1-treatment-algorithm", label: "Type 1 Treatment Algorithm", path: "/type1-treatment-algorithm", keywords: ["type 1 algorithm", "t1dm algorithm", "insulin algorithm"] },
   { id: "type2-treatment-algorithm", label: "Type 2 Treatment Algorithm", path: "/type2-treatment-algorithm", keywords: ["type 2 algorithm", "t2dm algorithm", "treatment algorithm"] },
   { id: "hyperglycemic-emergency", label: "Hyperglycemic Emergency", path: "/hyperglycemic-emergency", keywords: ["hyperglycemic emergency", "dka", "hhs", "hyperglycemia"] },
+  ...DKA_CLINICAL_REFERENCE_CHART_SEARCH.map((entry) => ({ id: entry.id, label: entry.label, path: entry.path, keywords: [...entry.keywords] })),
 
   // ── Diabetes Calculators ──
   { id: "insulin-titration", label: "Insulin Titration Calculator", path: "/insulin-titration", keywords: ["insulin titration", "insulin dosing", "basal insulin"] },
@@ -104,13 +126,16 @@ const CLINICAL_TOPICS = [
   { id: "htn-overview", label: "Hypertension Overview (Detailed)", path: "/hypertension/overview", keywords: ["hypertension overview", "bp overview"] },
   { id: "htn-tab", label: "Hypertension Tab View", path: "/hypertension/tab", keywords: ["hypertension tab", "htn sections"] },
   { id: "htn-treatment", label: "Hypertension Treatment", path: "/hypertension/treatment", keywords: ["hypertension treatment", "antihypertensive", "bp medication"] },
+  { id: RESISTANT_HTN_STEPWISE_SEARCH.id, label: RESISTANT_HTN_STEPWISE_SEARCH.label, path: RESISTANT_HTN_STEPWISE_SEARCH.path, keywords: [...RESISTANT_HTN_STEPWISE_SEARCH.keywords] },
+  { id: RESISTANT_HTN_ADD_ON_SEARCH.id, label: RESISTANT_HTN_ADD_ON_SEARCH.label, path: RESISTANT_HTN_ADD_ON_SEARCH.path, keywords: [...RESISTANT_HTN_ADD_ON_SEARCH.keywords] },
   { id: "htn-medication-guide", label: "Hypertension Medication Guide", path: "/hypertension/medication-guide", keywords: ["htn medication", "antihypertensive guide", "bp drugs", "cilnidipine", "cilacar", "ccb", "calcium channel blocker", "eplerenone", "inspra", "spironolactone", "aldactone", "mra", "finerenone", "kerendia"] },
   { id: "htn-clinical-cards", label: "Hypertension Clinical Cards", path: "/hypertension/clinical-cards", keywords: ["htn clinical cards", "hypertension cards", "clinical pearls"] },
   { id: "htn-treatment-algorithm", label: "Antihypertensive Treatment Algorithm", path: "/htn/treatment-algorithm", keywords: ["antihypertensive algorithm", "htn algorithm", "step therapy"] },
   { id: "htn-potency-table", label: "Antihypertensive Potency Table", path: "/htn/potency-table", keywords: ["potency table", "antihypertensive potency", "bp drug comparison"] },
   { id: "reninoma", label: "Reninoma (JG Cell Tumor)", path: "/hypertension/secondary-htn", keywords: ["reninoma", "juxtaglomerular", "renal vein renin", "high renin hypertension", "secondary hypertension"] },
   { id: "primary-aldosteronism", label: "Primary Aldosteronism", path: "/hypertension/secondary-htn", keywords: ["aldosteronism", "conn syndrome", "arr", "aldosterone renin ratio", "hypokalemia", "adrenal"] },
-  { id: "pheochromocytoma", label: "Pheochromocytoma", path: "/hypertension/secondary-htn", keywords: ["pheochromocytoma", "metanephrines", "catecholamine", "adrenal tumor"] },
+  { id: PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.id, label: PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.label, path: PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.path, keywords: [...PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH.keywords] },
+  { id: "pheochromocytoma", label: "Pheochromocytoma / paraganglioma (PPGL)", path: "/hypertension/secondary-htn", keywords: ["pheochromocytoma", "paraganglioma", "ppgl", "pcc", "pgl", "metanephrines", "catecholamine", "adrenal tumor"] },
   { id: "cushings", label: "Cushing's Syndrome", path: "/hypertension/secondary-htn", keywords: ["cushing", "cortisol", "dexamethasone suppression", "acth", "pituitary adrenal"] },
   { id: "macs", label: "MACS (Mild Autonomous Cortisol Secretion)", path: "/hypertension/secondary-htn", keywords: ["macs", "mild autonomous cortisol secretion", "subclinical cushing", "subclinical hypercortisolism", "dst", "cortisol", "adrenal incidentaloma"] },
   { id: "sleep-apnea", label: "Sleep Apnea Screening", path: "/hypertension/secondary-htn", keywords: ["sleep apnea", "osa", "polysomnography", "cpap", "snoring"] },
@@ -125,6 +150,8 @@ const CLINICAL_TOPICS = [
   { id: "lipids-treatment", label: "Lipids Treatment", path: "/lipids/treatment", keywords: ["lipids treatment", "statin", "ezetimibe", "pcsk9", "lipid lowering"] },
   { id: "statins", label: "Statin Therapy", path: "/lipids", keywords: ["statins", "atorvastatin", "rosuvastatin", "simvastatin", "cholesterol"] },
   { id: "familial-hypercholesterolemia", label: "Familial Hypercholesterolemia", path: "/lipids", keywords: ["familial hypercholesterolemia", "fh", "ldl", "atherosclerosis"] },
+  { id: CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH.id, label: CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH.label, path: CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH.path, keywords: [...CAROTID_FEMORAL_PLAQUE_ULTRASOUND_SEARCH.keywords] },
+  { id: CORONARY_CALCIUM_SCORING_SEARCH.id, label: CORONARY_CALCIUM_SCORING_SEARCH.label, path: CORONARY_CALCIUM_SCORING_SEARCH.path, keywords: [...CORONARY_CALCIUM_SCORING_SEARCH.keywords] },
   { id: "ascvd-risk", label: "ASCVD Risk Calculator", path: "/ascvd-risk", keywords: ["ascvd", "cardiovascular risk", "heart risk", "pooled cohort"] },
   { id: "lipid-panel", label: "Lipid Panel Analysis", path: "/lipid-panel", keywords: ["lipid panel", "lipid profile", "cholesterol panel"] },
 
@@ -139,8 +166,16 @@ const CLINICAL_TOPICS = [
   { id: "anemia-chronic-disease", label: "Anemia of Chronic Disease", path: "/anemia", keywords: ["anemia chronic disease", "anemia inflammation", "normocytic anemia"] },
   { id: "thrombocytopenia", label: "Thrombocytopenia", path: "/anemia?tab=thrombocytopenia", keywords: ["thrombocytopenia", "low platelets", "itp", "platelet"] },
   { id: "bleeding-clotting", label: "Bleeding / Clotting Disorders", path: "/anemia?tab=bleeding-clotting", keywords: ["bleeding", "clotting", "coagulation", "hemophilia", "dvt"] },
+  { id: COAGULATION_PATTERNS_SEARCH.id, label: COAGULATION_PATTERNS_SEARCH.label, path: COAGULATION_PATTERNS_SEARCH.path, keywords: [...COAGULATION_PATTERNS_SEARCH.keywords] },
   { id: "iron-calculator", label: "Iron Calculator", path: "/anemia?tab=iron", keywords: ["iron", "ferritin", "transferrin", "tsat", "iron studies", "ganzoni", "iron deficit", "iron replacement", "iron dosing", "iron infusion", "ferric"] },
+  { id: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.id, label: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.label, path: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.path, keywords: [...FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.keywords] },
+  { id: HYPERFERRITINEMIA_APPROACH_SEARCH.id, label: HYPERFERRITINEMIA_APPROACH_SEARCH.label, path: HYPERFERRITINEMIA_APPROACH_SEARCH.path, keywords: [...HYPERFERRITINEMIA_APPROACH_SEARCH.keywords] },
   { id: "esr", label: "ESR (Erythrocyte Sedimentation Rate)", path: "/anemia?tab=esr", keywords: ["esr", "sed rate", "inflammation marker"] },
+  { id: POLYCYTHEMIA_SEARCH.id, label: POLYCYTHEMIA_SEARCH.label, path: POLYCYTHEMIA_SEARCH.path, keywords: [...POLYCYTHEMIA_SEARCH.keywords] },
+  { id: SGLT2_ERYTHROCYTOSIS_SEARCH.id, label: SGLT2_ERYTHROCYTOSIS_SEARCH.label, path: SGLT2_ERYTHROCYTOSIS_SEARCH.path, keywords: [...SGLT2_ERYTHROCYTOSIS_SEARCH.keywords] },
+  { id: SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_SEARCH.id, label: SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_SEARCH.label, path: SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_SEARCH.path, keywords: [...SGLT2_SYNERGISTIC_ERYTHROCYTOSIS_SEARCH.keywords] },
+  { id: EOSINOPHILIA_SEARCH.id, label: EOSINOPHILIA_SEARCH.label, path: EOSINOPHILIA_SEARCH.path, keywords: [...EOSINOPHILIA_SEARCH.keywords] },
+  { id: TMA_SEARCH.id, label: TMA_SEARCH.label, path: TMA_SEARCH.path, keywords: [...TMA_SEARCH.keywords] },
 
   // ── Thyroid ──
   { id: "thyroid", label: "Thyroid Calculator", path: "/thyroid", keywords: ["thyroid", "tsh", "t4", "t3", "thyroid function"] },
@@ -153,6 +188,8 @@ const CLINICAL_TOPICS = [
   { id: "obesity", label: "Obesity Management", path: "/obesity/bmi-calculator", keywords: ["obesity", "bmi", "weight loss", "overweight"] },
   { id: "bmi-calculator", label: "BMI Calculator", path: "/obesity/bmi-calculator", keywords: ["bmi", "body mass index", "weight"] },
   { id: "waist-height-ratio", label: "Waist-to-Height Ratio", path: "/obesity/waist-height-ratio", keywords: ["waist", "waist height", "waist ratio", "central obesity"] },
+  { id: "visceral-fat-ultrasound", label: "Visceral Fat Ultrasound", path: "/obesity/visceral-fat-ultrasound", keywords: ["visceral fat", "vat", "subcutaneous fat", "ultrasound", "intra-abdominal fat"] },
+  { id: USG_VISCERAL_FAT_SEARCH.id, label: USG_VISCERAL_FAT_SEARCH.label, path: USG_VISCERAL_FAT_SEARCH.path, keywords: [...USG_VISCERAL_FAT_SEARCH.keywords] },
   { id: "glp1-agonists", label: "GLP-1 Agonists (Obesity)", path: "/obesity/glp1-algorithm", keywords: ["glp1", "semaglutide", "tirzepatide", "wegovy", "ozempic", "weight loss"] },
   { id: "glp1-assessment", label: "GLP-1 Assessment Calculator", path: "/obesity/glp1-assessment", keywords: ["glp1", "assessment", "eligibility", "titration", "semaglutide", "tirzepatide", "liraglutide", "india"] },
   { id: "glp1-screener", label: "GLP-1 RA 3-Step Easy Screener", path: "/obesity/glp1-screener", keywords: ["glp1", "screener", "triage", "pre-initiation", "eligibility", "safety", "start plan"] },
@@ -198,10 +235,13 @@ const CLINICAL_TOPICS = [
 
   // ── Adult Vaccinations ──
   { id: "adult-vaccinations", label: "Adult Vaccinations", path: "/adult-vaccinations", keywords: ["vaccination", "vaccine", "immunization", "adult vaccine", "flu", "pneumococcal"] },
+  { id: VACCINES_BEFORE_BIOLOGIC_SEARCH.id, label: VACCINES_BEFORE_BIOLOGIC_SEARCH.label, path: VACCINES_BEFORE_BIOLOGIC_SEARCH.path, keywords: [...VACCINES_BEFORE_BIOLOGIC_SEARCH.keywords] },
 
   // ── Electrolytes ──
   { id: "electrolytes", label: "Electrolyte Disturbances", path: "/electrolytes", keywords: ["electrolyte", "electrolyte disturbance", "sodium", "potassium", "calcium"] },
   { id: "hyponatremia", label: "Hyponatremia", path: "/hyponatremia", keywords: ["hyponatremia", "low sodium", "sodium", "hypotonic", "siadh"] },
+  { id: HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.id, label: HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.label, path: HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.path, keywords: [...HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.keywords] },
+  { id: HYPONATREMIA_ADH_DEPENDENT_SEARCH.id, label: HYPONATREMIA_ADH_DEPENDENT_SEARCH.label, path: HYPONATREMIA_ADH_DEPENDENT_SEARCH.path, keywords: [...HYPONATREMIA_ADH_DEPENDENT_SEARCH.keywords] },
   { id: "hypernatremia", label: "Hypernatremia", path: "/hypernatremia", keywords: ["hypernatremia", "high sodium", "sodium", "hypertonic", "diabetes insipidus"] },
   { id: "hyperkalemia", label: "Hyperkalemia", path: "/hyperkalemia", keywords: ["hyperkalemia", "high potassium", "potassium", "ecg changes"] },
   { id: "hypokalemia", label: "Hypokalemia", path: "/hypokalemia", keywords: ["hypokalemia", "low potassium", "potassium"] },
@@ -212,6 +252,9 @@ const CLINICAL_TOPICS = [
   { id: "hypophosphatemia", label: "Hypophosphatemia", path: "/hypophosphatemia", keywords: ["hypophosphatemia", "low phosphate", "phosphate", "phosphorus"] },
   { id: "hyperphosphatemia", label: "Hyperphosphatemia", path: "/hyperphosphatemia", keywords: ["hyperphosphatemia", "high phosphate", "phosphate", "phosphorus"] },
 
+  // ── Bladder & Urology ──
+  { id: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.id, label: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.label, path: BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.path, keywords: [...BLADDER_PHARMACOLOGY_REFERENCE_SEARCH.keywords] },
+
   // ── Diet Plan ──
   { id: "diet-plan", label: "Diet Plan", path: "/diet-plan", keywords: ["diet plan", "meal plan", "nutrition", "dietary"] },
 
@@ -221,6 +264,30 @@ const CLINICAL_TOPICS = [
   { id: "disclaimer", label: "Medical Disclaimer", path: "/disclaimer", keywords: ["disclaimer", "medical disclaimer", "legal"] },
   { id: "delete-account", label: "Delete Account & Data", path: "/delete-account", keywords: ["delete", "account", "erase", "wipe", "remove data", "clear data", "reset app", "privacy"] },
 ];
+
+export type ClinicalTopic = { id: string; label: string; path: string; keywords: string[] };
+
+/** Same ranking the topic search uses, so tests can assert a search hit. */
+export function rankClinicalTopics(term: string, topics: ClinicalTopic[] = CLINICAL_TOPICS) {
+  const query = term.trim().toLowerCase();
+  if (!query) return [];
+  return topics
+    .map((topic) => ({
+      ...topic,
+      score:
+        topic.label.toLowerCase() === query
+          ? 100
+          : topic.label.toLowerCase().startsWith(query)
+            ? 75
+            : topic.label.toLowerCase().includes(query)
+              ? 50
+              : topic.keywords.some((keyword) => keyword.toLowerCase().includes(query))
+                ? 25
+                : 0,
+    }))
+    .filter((topic) => topic.score > 0)
+    .sort((a, b) => b.score - a.score);
+}
 
 export function GlobalMedSearch() {
   const [q, setQ] = useState("");
@@ -251,20 +318,19 @@ export function GlobalMedSearch() {
       .slice(0, 8)
       .map(m => ({ type: 'medication' as const, ...m }));
 
-    const topicResults = CLINICAL_TOPICS
-      .map((t) => ({
-        ...t,
-        score: t.label.toLowerCase() === term ? 100 : t.label.toLowerCase().startsWith(term) ? 75 : t.label.toLowerCase().includes(term) ? 50 : t.keywords?.some(k => k.toLowerCase().includes(term)) ? 25 : 0,
-      }))
-      .filter((t) => t.score > 0)
-      .sort((a, b) => b.score - a.score)
+    const topicResults = rankClinicalTopics(term)
       .slice(0, 5)
       .map(t => ({ type: 'topic' as const, ...t }));
 
     const glossaryResults = Object.values(GLOSSARY)
       .map((entry) => {
         const haystack = [entry.term, entry.full, entry.description ?? "", ...(entry.synonyms ?? [])].join(" ").toLowerCase();
-        return { type: "glossary" as const, ...entry, score: entry.term.toLowerCase() === term ? 100 : haystack.includes(term) ? 40 : 0 };
+        return {
+          type: "glossary" as const,
+          ...entry,
+          path: `/glossary#${encodeURIComponent(entry.term)}`,
+          score: entry.term.toLowerCase() === term ? 100 : haystack.includes(term) ? 40 : 0,
+        };
       })
       .filter((entry) => entry.score > 0)
       .sort((a, b) => b.score - a.score)
@@ -337,12 +403,23 @@ export function GlobalMedSearch() {
     }
   }
 
+  function openResult(item: (typeof results)[number]) {
+    if (item.type === "medication") {
+      goToDrug(item.drug, "_target" in item && item._target === "htn" ? "htn" : undefined);
+      return;
+    }
+    setOpen(false);
+    setQ("");
+    navigate(item.path);
+  }
+
   return (
     <div
       ref={wrapRef}
-      className="fixed top-0 left-0 right-0 z-[60] h-12 border-b border-border bg-card/95 backdrop-blur-md shadow-sm overflow-hidden"
+      data-testid="global-med-search"
+      className="fixed top-0 left-0 right-0 z-[60] h-12 border-b border-border bg-card/95 backdrop-blur-md shadow-sm overflow-visible"
     >
-      <div className="flex items-center h-full max-w-7xl mx-auto px-4 gap-3 min-w-0">
+      <div className="relative z-20 flex items-center h-full max-w-7xl mx-auto px-4 gap-3 min-w-0">
         <Search className="h-4 w-4 text-primary shrink-0" />
         <input
           type="text"
@@ -355,9 +432,16 @@ export function GlobalMedSearch() {
           placeholder="Search any topic — reninoma, hypothyroidism, medications…"
           className="min-w-0 flex-1 bg-transparent py-1.5 text-sm placeholder:text-muted-foreground focus:outline-none"
           aria-label="Search medications"
+          aria-controls="global-search-results"
+          aria-expanded={open && Boolean(q.trim())}
           onKeyDown={(e) => {
             if (e.key === "Enter" && q.trim()) {
-              goToDrug(q.trim());
+              e.preventDefault();
+              const exactGlossary = results.find(
+                (item) => item.type === "glossary" && item.term.toLowerCase() === q.trim().toLowerCase(),
+              );
+              const firstResult = exactGlossary ?? results[0];
+              if (firstResult) openResult(firstResult);
             }
           }}
         />
@@ -384,7 +468,7 @@ export function GlobalMedSearch() {
           className="fixed inset-0 z-0 backdrop-blur-lg bg-background/50"
           onClick={() => { setOpen(false); setQ(""); }}
         />
-        <div className="absolute top-full left-0 right-0 mt-0 max-h-[60vh] overflow-y-auto border-b border-border bg-card/95 backdrop-blur-xl shadow-xl">
+        <div id="global-search-results" className="absolute top-full left-0 right-0 z-10 mt-0 max-h-[60vh] overflow-y-auto border-b border-border bg-card/95 backdrop-blur-xl shadow-xl">
           {results.length === 0 ? (
             <div className="p-4 text-sm text-muted-foreground">
               No medications or topics found for "{q}".
@@ -417,16 +501,16 @@ export function GlobalMedSearch() {
                             Hepatic: {item.hepatic}
                           </div>
                         )}
+                        <div className="mt-0.5 break-all font-mono text-[11px] text-primary/80">
+                          /hypertension/medication-guide?q={encodeURIComponent(item.drug)}
+                        </div>
                       </div>
                     </button>
                   ) : item.type === 'topic' ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpen(false);
-                        setQ("");
-                        navigate(item.path);
-                      }}
+                    <Link
+                      to={item.path}
+                      aria-label={`Open topic ${item.label}`}
+                      onClick={() => { setOpen(false); setQ(""); }}
                       className="w-full flex items-start gap-3 px-3 py-2.5 text-left hover:bg-muted/60 transition-colors"
                     >
                       <FileText className="mt-0.5 h-4 w-4 text-blue-500 shrink-0" />
@@ -440,12 +524,14 @@ export function GlobalMedSearch() {
                           </span>
                         </div>
                         <div className="text-xs text-muted-foreground truncate">{item.keywords?.slice(0, 3).join(", ")}</div>
+                        <div className="mt-0.5 break-all font-mono text-[11px] text-primary/80">{item.path}</div>
                       </div>
-                    </button>
+                    </Link>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => { setOpen(false); setQ(""); navigate(`/glossary#${encodeURIComponent(item.term)}`); }}
+                    <Link
+                      to={item.path}
+                      aria-label={`Open glossary entry ${item.term}`}
+                      onClick={() => { setOpen(false); setQ(""); }}
                       className="w-full flex items-start gap-3 px-3 py-2.5 text-left hover:bg-muted/60 transition-colors"
                     >
                       <FileText className="mt-0.5 h-4 w-4 text-emerald-500 shrink-0" />
@@ -455,15 +541,16 @@ export function GlobalMedSearch() {
                           <span className="text-xs uppercase tracking-wide text-emerald-600 shrink-0">Glossary</span>
                         </div>
                         <div className="text-xs text-muted-foreground truncate"><HighlightedText text={item.full} /></div>
+                        <div className="mt-0.5 break-all font-mono text-[11px] text-primary/80">{item.path}</div>
                       </div>
-                    </button>
+                    </Link>
                   )}
                 </li>
               ))}
             </ul>
           )}
           <div className="border-t border-border px-3 py-2 text-xs text-muted-foreground">
-            <kbd className="rounded bg-muted px-1">↵</kbd> to open • Medications or clinical topics
+            <kbd className="rounded bg-muted px-1">↵</kbd> to open first result • Medications, clinical topics and glossary
           </div>
         </div>
       </>}

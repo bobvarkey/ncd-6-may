@@ -5,8 +5,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";;
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
+import { ExportableTabPanel } from "@/components/ResultExport";
 import {
   Activity,
   Syringe,
@@ -22,8 +25,11 @@ import {
   Monitor,
   Thermometer,
   MessageSquare,
+  Copy,
+  Download,
 } from "lucide-react";
 import { AbbrText } from "@/components/AbbreviationHover";
+import SectionImageLinks from "@/components/SectionImageLinks";
 
 // ─── Algorithm Step Component ───
 
@@ -507,7 +513,7 @@ export default function Type2TreatmentAlgorithm() {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-2 mb-4">
+      <div className={`${headerTabListClass} mb-4`}>
         {[
           { id: "algorithm", label: "Treatment Algorithm", icon: Brain },
           { id: "guide", label: "HbA1c-Based Selection", icon: BookOpen },
@@ -516,12 +522,10 @@ export default function Type2TreatmentAlgorithm() {
         ].map((tab) => (
           <button
             key={tab.id}
+            type="button"
             onClick={() => setActiveTab(tab.id as any)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-              activeTab === tab.id
-                ? "bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md"
-                : "bg-muted text-muted-foreground hover:bg-muted/80"
-            }`}
+            data-active={activeTab === tab.id}
+            className={headerTabClass("px-4 py-2")}
           >
             <tab.icon className="h-4 w-4" />
             {tab.label}
@@ -529,10 +533,20 @@ export default function Type2TreatmentAlgorithm() {
         ))}
       </div>
 
-      {activeTab === "algorithm" && <Type2Algorithm />}
-      {activeTab === "guide" && <TherapySelectionGuide />}
-      {activeTab === "deescalate" && <DeescalationGuide />}
-      {activeTab === "checklist" && <ManagementChecklist />}
+      {activeTab === "algorithm" && (
+        <ExportableTabPanel title="Treatment Algorithm">
+          <div className="space-y-4">
+            <SectionImageLinks
+              heading="Treatment algorithms"
+              images={["diabetes-treatment-algorithm", "diabetes-treatment-algorithm-v2"]}
+            />
+            <Type2Algorithm />
+          </div>
+        </ExportableTabPanel>
+      )}
+      {activeTab === "guide" && <ExportableTabPanel title="HbA1c-Based Selection"><TherapySelectionGuide /></ExportableTabPanel>}
+      {activeTab === "deescalate" && <ExportableTabPanel title="De-escalation"><DeescalationGuide /></ExportableTabPanel>}
+      {activeTab === "checklist" && <ExportableTabPanel title="Checklist"><ManagementChecklist /></ExportableTabPanel>}
     </div>
   );
 }

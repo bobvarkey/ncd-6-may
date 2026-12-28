@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Calculator, RotateCcw, ArrowLeftRight, AlertTriangle, Info, Copy, Download } from "lucide-react";
 import { copyToClipboard, downloadTextFile, parseClinicalValue, roundClinical } from "@/lib/clinical-utils";
 import { BsaAdjustmentFields } from "@/components/calculator/BsaAdjustmentFields";
+import { usePageReset } from "@/components/ResultExport";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import {
   adjustEgfrForBsa,
   calculateMostellerBsa,
@@ -215,6 +217,8 @@ export default function KDIGOStagingCalculator() {
     setErrors({});
   };
 
+  usePageReset(reset);
+
   const gStage = gfr !== null ? getGStage(gfr) : null;
   const uacrMgG = uacr.trim() ? getUacrMgG() : null;
   const aStage = uacrMgG !== null ? getAStage(uacrMgG) : null;
@@ -244,6 +248,7 @@ export default function KDIGOStagingCalculator() {
 
   return (
     <div className="space-y-4">
+      <SectionImageLinks heading="KDIGO chart" images={["kdigo-staging-reference"]} />
       <div className="pb-3">
         <div className="flex items-center justify-between">
           <p className="text-xs text-muted-foreground">

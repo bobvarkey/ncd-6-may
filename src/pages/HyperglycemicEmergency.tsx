@@ -10,6 +10,8 @@ import { AlertTriangle, Activity, Syringe, Droplets, FlaskConical, HeartPulse, C
 import { downloadTextFile } from "@/lib/clinical-utils";
 import { toast } from "sonner";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
+import DkaClinicalReferenceCharts from "@/components/diabetes/DkaClinicalReferenceCharts";
 
 // ─── DKA severity classification ───
 type DKASeverity = "mild" | "moderate" | "severe" | null;
@@ -493,6 +495,19 @@ export default function HyperglycemicEmergency() {
         </CardHeader>
       </Card>
 
+      <SectionImageLinks
+        heading="DKA / HHS charts"
+        images={[
+          "dka-criteria",
+          "dka-algorithm",
+          "hhs-algorithm",
+          "mixed-dka-hhs",
+          { imageId: "dka-clinical-essentials", anchor: "dka-clinical-essentials" },
+          { imageId: "dka-diagnosing-glucose-under-250", anchor: "dka-diagnosing-glucose-under-250" },
+          { imageId: "dka-resolution-check-blood-ketones", anchor: "dka-resolution-check-blood-ketones" },
+        ]}
+      />
+
       <div className="grid gap-4 md:grid-cols-2">
         {/* ─── Labs column ─── */}
         <div className="space-y-4">
@@ -757,16 +772,20 @@ export default function HyperglycemicEmergency() {
           </CollapsibleTrigger>
           <CollapsibleContent>
             <CardContent className="pt-0">
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold text-foreground">DKA Algorithm</p>
-                  <ImageLink imageId="dka-algorithm" label="View DKA Algorithm →" />
+                  <p className="text-xs font-semibold text-foreground">DKA Diagnostic Criteria</p>
+                  <ImageLink imageId="dka-criteria" label="View DKA Criteria →" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold text-foreground">DKA &amp; HHS Management Algorithm</p>
+                  <ImageLink imageId="dka-algorithm" label="View DKA/HHS Algorithm →" />
                 </div>
                 <div className="space-y-1">
                   <p className="text-xs font-semibold text-foreground">HHS Algorithm</p>
                   <ImageLink imageId="hhs-algorithm" label="View HHS Algorithm →" />
                 </div>
-                <div className="space-y-1 sm:col-span-2 lg:col-span-1">
+                <div className="space-y-1">
                   <p className="text-xs font-semibold text-foreground">Mixed DKA + HHS Algorithm</p>
                   <ImageLink imageId="mixed-dka-hhs-algorithm" label="View Mixed DKA/HHS Algorithm →" />
                 </div>
@@ -775,6 +794,8 @@ export default function HyperglycemicEmergency() {
           </CollapsibleContent>
         </Card>
       </Collapsible>
+
+      <DkaClinicalReferenceCharts />
 
       {/* ─── Diagnostic Criteria + Management Pathway ─── */}
       <Card>

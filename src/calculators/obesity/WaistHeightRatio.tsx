@@ -5,6 +5,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Ruler, Calculator, Info, ChevronDown, ChevronUp, Home, RotateCcw, Target, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ExportableTabPanel } from "@/components/ResultExport";
+import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -124,16 +126,14 @@ export default function WaistHeightRatio() {
               </Button>
             </div>
           </div>
-          <div className="flex gap-0.5 pb-2 overflow-x-auto no-print">
+          <div className={`${headerTabListClass} pb-2 overflow-x-auto no-print`}>
             {TABS.map((tab) => (
               <button
                 key={tab.key}
+                type="button"
                 onClick={() => setActiveTab(tab.key)}
-                className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
-                  activeTab === tab.key
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
+                data-active={activeTab === tab.key}
+                className={headerTabClass()}
               >
                 {tab.icon}
                 {tab.label}
@@ -145,6 +145,7 @@ export default function WaistHeightRatio() {
 
       <main className="mx-auto max-w-2xl px-4 py-5">
         {activeTab === "calculator" && (
+        <ExportableTabPanel title="Calculator">
         <Card className="clinical-card">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
@@ -344,10 +345,11 @@ export default function WaistHeightRatio() {
             )}
           </CardContent>
         </Card>
+        </ExportableTabPanel>
         )}
 
         {activeTab === "guidelines" && (
-          <div className="space-y-4">
+          <ExportableTabPanel title="Guidelines" className="space-y-4">
             <Card className="clinical-card border-primary/20">
               <CardHeader>
                 <CardTitle className="text-lg">WHtR Interpretation</CardTitle>
@@ -396,7 +398,7 @@ export default function WaistHeightRatio() {
                 </div>
               </CardContent>
             </Card>
-          </div>
+          </ExportableTabPanel>
         )}
       </main>
     </div>

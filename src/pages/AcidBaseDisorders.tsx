@@ -14,6 +14,8 @@ import {
   Syringe,
   Activity,
   Wind,
+  Copy,
+  Download,
 } from "lucide-react";
 
 // ── Metabolic Alkalosis Component ──

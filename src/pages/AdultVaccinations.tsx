@@ -11,7 +11,11 @@ import {
 } from "lucide-react";
 import { downloadTextFile } from "@/lib/clinical-utils";
 import { toast } from "sonner";
+import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import ZoomableImage from "@/components/ZoomableImage";
+import SectionImageLinks from "@/components/SectionImageLinks";
+import VaccinesBeforeBiologicReference from "@/components/vaccines/VaccinesBeforeBiologicReference";
+import { VACCINES_BEFORE_BIOLOGIC_ID } from "@/components/vaccines/vaccinesBeforeBiologicReference";
 import vaccinesLiveVsInactivatedAsset from "@/assets/vaccines-live-vs-inactivated.png.asset.json";
 
 // ══════════════════════════════════════════════
@@ -761,18 +765,15 @@ function CoAdministrationSchedule() {
           <Syringe className="h-5 w-5 text-primary" />
           <CardTitle className="text-lg">Co-Administration Schedule &amp; Sites</CardTitle>
         </div>
-        <div className="flex flex-wrap items-center gap-1.5 pt-1">
+        <div className={`${headerTabListClass} pt-1`}>
           {COADMIN_SCHEDULES.map((s) => (
             <button
               key={s.key}
               type="button"
               onClick={() => setScheduleKey(s.key)}
               aria-pressed={scheduleKey === s.key}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition-all ${
-                scheduleKey === s.key
-                  ? "border-transparent bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md"
-                  : "border-border/60 bg-background/60 text-muted-foreground hover:bg-background hover:scale-105"
-              }`}
+              data-active={scheduleKey === s.key}
+              className={headerTabClass("rounded-full")}
             >
               {s.label}
             </button>
@@ -1065,6 +1066,11 @@ export default function AdultVaccinations() {
       {/* Co-Administration Schedule — featured content */}
       <CoAdministrationSchedule />
 
+      <SectionImageLinks
+        heading="Vaccination charts"
+        images={[{ imageId: VACCINES_BEFORE_BIOLOGIC_ID, anchor: VACCINES_BEFORE_BIOLOGIC_ID }]}
+      />
+
       {/* Live vs Inactivated Reference Chart */}
       <Card className="border-border/60 overflow-hidden">
         <CardHeader className="pb-3">
@@ -1081,6 +1087,8 @@ export default function AdultVaccinations() {
           />
         </CardContent>
       </Card>
+
+      <VaccinesBeforeBiologicReference />
 
       {/* Action Buttons */}
       <div className="flex justify-end gap-2">
@@ -1145,7 +1153,7 @@ export default function AdultVaccinations() {
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm border transition-colors ${
                     activeCategory === cat.id
                       ? "bg-primary/20 border-primary text-primary"
-                      : "bg-muted/30 border-border/60 text-muted-foreground hover:bg-muted/50"
+                      : "bg-muted/30 border-border/60 text-muted-foreground hover:bg-gradient-to-r hover:from-pink-50 hover:to-rose-50"
                   }`}
                   title={cat.description}
                 >

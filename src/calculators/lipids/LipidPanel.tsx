@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import {
@@ -29,7 +30,9 @@ import {
   ShieldQuestion,
 } from "lucide-react";
 import ImageLink from "@/components/ImageLink";
+import SectionImageLinks from "@/components/SectionImageLinks";
 import ZoomableImage from "@/components/ZoomableImage";
+import { ExportableTabPanel } from "@/components/ResultExport";
 import {
   LabInput,
   UNITS_CHOL, UNITS_APOB, UNITS_LPA, UNITS_HBA1C, UNITS_HSCRP,
@@ -46,7 +49,7 @@ import cprFrameworkImg from "@/assets/cpr-framework.png";
 import {
   ASCVD_ESTABLISHED, HIGH_CAC_ITEMS, CKD_ITEMS,
   FH_ITEMS, FHX_ITEMS, TOD_MICROVASCULAR, TOD_MACROVASCULAR,
-  TOD_ALL, countCheckedItems, type SubItem,
+  TOD_ALL, countCheckedItems, getMetsynCriteria, METSYN_QUALIFYING_COUNT, type SubItem,
   RISK_MODIFIERS_LAI, HIGH_RISK_FEATURES_LAI,
   RISK_ENHANCERS_2019,
   PMOS_DIAGNOSTIC_CRITERIA, PMOS_ADULT_VS_ADOLESCENT, PMOS_METABOLIC_SCREENING,
@@ -69,14 +72,10 @@ const FEATURE_VISUALS: Record<string, { tone: LabTone; icon: React.ReactNode }> 
   feat_cacs:    { tone: "indigo",  icon: <CircleDot className="h-4 w-4" /> },
 };
 
-// ─── Metabolic Syndrome sub-criteria (≥3 of 5 qualifies — NCEP ATP III / IDF) ───
-const METSYN_CRITERIA: SubItem[] = [
-  { id: "lc_ms_waist",   label: "Large waistline — >40 in (102 cm) ♂, >35 in (88 cm) ♀ (Asian: >90 cm ♂, >80 cm ♀)" },
-  { id: "lc_ms_tg",      label: "High triglycerides — ≥150 mg/dL (1.7 mmol/L) or on TG medication" },
-  { id: "lc_ms_hdl",     label: "Low HDL-C — <40 mg/dL ♂, <50 mg/dL ♀ or on HDL medication" },
-  { id: "lc_ms_bp",      label: "Elevated BP — ≥130/85 mmHg or on antihypertensive therapy" },
-  { id: "lc_ms_glucose", label: "Elevated fasting glucose — ≥100 mg/dL (5.6 mmol/L) or on glucose-lowering therapy" },
-];
+// ─── Metabolic Syndrome criteria ───
+// Moved to @/lib/clinicalConstants so this panel and the standalone Metabolic
+// Syndrome tab share one definition. See METSYN_CRITERION_IDS there for the
+// ids this panel's subChecked map is keyed on.
 
 const MODIFIER_VISUALS_LAI: Record<string, { tone: LabTone; icon: React.ReactNode }> = {
   mod_lpa:        { tone: "violet",  icon: <Dna className="h-4 w-4" /> },
@@ -513,11 +512,17 @@ export default function LipidCalculator() {
   const toggleLaiFeat = (id: string) => setLaiFeatChecked(prev => ({ ...prev, [id]: !prev[id] }));
 
   // ─── Metabolic Syndrome auto-qualification (≥3 of 5) ───
-  const metsynCount = useMemo(
-    () => countCheckedItems(METSYN_CRITERIA, subChecked),
-    [subChecked]
+  // Keeps both waist cutoffs on one line here, as this panel showed before the
+  // criteria moved to the shared module.
+  const metsynCriteria = useMemo(
+    () => getMetsynCriteria("ncep", { showAlternate: true }),
+    []
   );
-  const metsynQualified = metsynCount >= 3;
+  const metsynCount = useMemo(
+    () => countCheckedItems(metsynCriteria, subChecked),
+    [metsynCriteria, subChecked]
+  );
+  const metsynQualified = metsynCount >= METSYN_QUALIFYING_COUNT;
 
   useEffect(() => {
     setLaiFeatChecked((prev) =>
@@ -738,16 +743,14 @@ export default function LipidCalculator() {
               </Button>
             </div>
           </div>
-          <div className="flex gap-0.5 pb-2 overflow-x-auto no-print">
+          <div className={`${headerTabListClass} pb-2 overflow-x-auto no-print`}>
             {TABS.map((tab) => (
               <button
                 key={tab.key}
+                type="button"
                 onClick={() => setActiveTab(tab.key)}
-                className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
-                  activeTab === tab.key
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
+                data-active={activeTab === tab.key}
+                className={headerTabClass()}
               >
                 {tab.icon}
                 {tab.label}
@@ -757,18 +760,20 @@ export default function LipidCalculator() {
         </div>
       </div>
 
-      {/* ─── Hero Image ─── */}
       {activeTab === "calculator" && (
-        <div className="w-full overflow-hidden" style={{ maxHeight: "220px" }}>
-          <ZoomableImage src={heroDoctorImg} alt="Cardiovascular care" className="w-full object-cover object-top" style={{ maxHeight: "220px" }} />
-        </div>
-      )}
+        <ExportableTabPanel title="Calculator">
+          {/* ─── Hero Image ─── */}
+          <div className="w-full overflow-hidden" style={{ maxHeight: "220px" }}>
+            <ZoomableImage src={heroDoctorImg} alt="Cardiovascular care" className="w-full object-cover object-top" style={{ maxHeight: "220px" }} />
+          </div>
 
-
-      {/* ─── Content ─── */}
-      <div className="mx-auto max-w-2xl px-4 py-5">
-        {activeTab === "calculator" && (
+          {/* ─── Content ─── */}
+          <div className="mx-auto max-w-2xl px-4 py-5">
           <div className="space-y-3">
+            <SectionImageLinks
+              heading="Lipid panel charts"
+              images={["lipid-panel-decoded", "lipid-target-guide", "pmos-dx-eval"]}
+            />
             {/* ── Primary / Secondary Prevention switch ── */}
             <div className={`no-print rounded-xl border-2 p-1 shadow-sm transition-colors ${
               prevType === "primary"
@@ -1416,7 +1421,7 @@ export default function LipidCalculator() {
                             <p className="text-xs text-muted-foreground leading-snug">
                               ≥3 of 5 criteria qualifies as <strong className="text-foreground">Metabolic Syndrome</strong> (NCEP ATP III / IDF).
                             </p>
-                            {METSYN_CRITERIA.map((crit) => (
+                            {metsynCriteria.map((crit) => (
                               <RiskFactorChip
                                 key={crit.id}
                                 label={crit.label}
@@ -1807,14 +1812,25 @@ export default function LipidCalculator() {
               </div>
             </Section>
           </div>
-        )}
 
-        {activeTab === "education" && <EducationSection />}
+          <p className="mt-8 text-center text-xs text-muted-foreground pb-6">
+            Reference: 2026 ACC/AHA Guideline on Management of Dyslipidemia · LAI 2023 Consensus IV
+          </p>
+          </div>
+        </ExportableTabPanel>
+      )}
 
-        <p className="mt-8 text-center text-xs text-muted-foreground pb-6">
-          Reference: 2026 ACC/AHA Guideline on Management of Dyslipidemia · LAI 2023 Consensus IV
-        </p>
-      </div>
+      {activeTab === "education" && (
+        <ExportableTabPanel title="Education">
+          <div className="mx-auto max-w-2xl px-4 py-5">
+            <EducationSection />
+
+            <p className="mt-8 text-center text-xs text-muted-foreground pb-6">
+              Reference: 2026 ACC/AHA Guideline on Management of Dyslipidemia · LAI 2023 Consensus IV
+            </p>
+          </div>
+        </ExportableTabPanel>
+      )}
     </div>
   );
 }
