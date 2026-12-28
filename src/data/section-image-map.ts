@@ -134,6 +134,7 @@ export const IMAGE_SECTION_MAP: ImageSectionPlacement[] = [
   { id: "sglt2-erythrocytosis", sections: ["Anemia · Erythrocytosis / PV"], access: "linked" },
   { id: "sglt2-synergistic-erythrocytosis", sections: ["Anemia · Erythrocytosis / PV"], access: "linked" },
   { id: "hyperferritinemia-approach", sections: ["Anemia · Iron Calculator"], access: "linked" },
+  { id: "tma-algorithm", sections: ["Anemia · Thrombotic microangiopathy"], access: "linked" },
 ];
 
 export const LINKED_GALLERY_IMAGE_IDS = IMAGE_SECTION_MAP.filter((entry) => entry.access === "linked").map(

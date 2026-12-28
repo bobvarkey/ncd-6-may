@@ -30,6 +30,7 @@ const BLOOD_ICONS: Record<string, Icon> = {
   esr: Timer,
   erythrocytosis: Droplet,
   eosinophilia: Microscope,
+  tma: Droplet,
   anticoagulants: Pill,
 };
 
@@ -46,9 +47,11 @@ function BloodSubNav() {
   const hashId = hash.replace(/^#/, "");
   const current = hashId === "eosinophilia-algorithm"
     ? "eosinophilia"
-    : hashId === "hyperferritinemia-approach"
-      ? "iron"
-      : (searchParams.get("tab") ?? "anemia");
+    : hashId === "tma-algorithm"
+      ? "tma"
+      : hashId === "hyperferritinemia-approach"
+        ? "iron"
+        : (searchParams.get("tab") ?? "anemia");
   return (
     <ul className="mt-1 ml-4 flex flex-col gap-0.5 border-l border-border pl-2">
       {bloodSubItems.map((s) => {
