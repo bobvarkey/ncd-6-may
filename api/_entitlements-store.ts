@@ -54,7 +54,7 @@ function expiryForPlan(planId: string): number {
 function load(): StoreShape {
   try {
     // node:fs is available in the Vercel Node.js runtime.
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const fs = require('node:fs') as typeof import('node:fs');
     const raw = fs.readFileSync(STORE_FILE, 'utf8');
     return JSON.parse(raw) as StoreShape;
@@ -65,6 +65,7 @@ function load(): StoreShape {
 
 function save(store: StoreShape): void {
   try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const fs = require('node:fs') as typeof import('node:fs');
     fs.writeFileSync(STORE_FILE, JSON.stringify(store), 'utf8');
   } catch {
