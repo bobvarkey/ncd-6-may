@@ -29,6 +29,7 @@ export const IMAGE_SECTION_MAP: ImageSectionPlacement[] = [
   { id: "insulin-types-graph", sections: ["Insulin Guide"], access: "linked" },
   { id: "geriatric-syndromes", sections: ["Diabetes Treatment · Care Checklist"], access: "linked" },
   { id: "dm-types-reference", sections: ["Diabetes Overview"], access: "inline" },
+  { id: "type-5-diabetes-update", sections: ["Diabetes Overview"], access: "inline" },
   { id: "obesity-glp1-checklist", sections: ["GLP-1 Administration", "Diabetes Treatment · GLP-1 Guide"], access: "linked" },
   { id: "diabetes-treatment-algorithm", sections: ["Diabetes Treatment · Algorithm"], access: "linked" },
   { id: "diabetes-treatment-algorithm-v2", sections: ["Diabetes Treatment · Algorithm", "T2D Treatment Algorithm"], access: "linked" },

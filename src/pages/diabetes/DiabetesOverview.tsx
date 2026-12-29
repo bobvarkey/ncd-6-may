@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { AbbrText } from "@/components/AbbreviationHover";
+import type5DiabetesUpdate from "@/assets/type-5-diabetes-mellitus-update.png.asset.json";
 
 // DM Types Classification Section
 const DMTypeCard = ({ type, title, subtitle, icon, description, features, badge, badgeColor }: {
@@ -193,6 +194,28 @@ const DMClassificationSection = () => (
         badgeColor="violet"
       />
     </div>
+
+    <Card className="clinical-card mt-4" id="type-5-diabetes-update">
+      <CardHeader className="pb-3">
+        <CardTitle className="text-base flex items-center gap-2">
+          <Info className="h-4 w-4 text-primary" />
+          Type 5 Diabetes Mellitus — Recent Update
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <figure className="space-y-2">
+          <img
+            src={type5DiabetesUpdate.url}
+            alt="Type 5 Diabetes Mellitus recent update: malnutrition-related diabetes terminology, definition, key features and exam pearl"
+            className="mx-auto w-full max-w-xl rounded-lg border border-border bg-white"
+            loading="lazy"
+          />
+          <figcaption className="text-xs text-muted-foreground">
+            Terminology, definition and key features of Type 5 diabetes mellitus.
+          </figcaption>
+        </figure>
+      </CardContent>
+    </Card>
 
     {/* Summary Table — Image */}
     <Card className="clinical-card mt-4">

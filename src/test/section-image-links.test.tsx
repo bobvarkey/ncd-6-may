@@ -8,6 +8,8 @@ import SectionImageLinks from "@/components/SectionImageLinks";
 import { IMAGE_CATALOG, imageGalleryHref, resolveImage } from "@/data/clinical-image-catalog";
 import { IMAGE_SECTION_MAP, LINKED_GALLERY_IMAGE_IDS } from "@/data/section-image-map";
 import DiabetesTreatment from "@/pages/diabetes/DiabetesTreatment";
+import DiabetesOverview from "@/pages/diabetes/DiabetesOverview";
+import type5DiabetesUpdate from "@/assets/type-5-diabetes-mellitus-update.png.asset.json";
 import HypertensionMedicationGuide from "@/pages/hypertension/HypertensionMedicationGuide";
 import InsulinGuide from "@/pages/diabetes/InsulinGuide";
 import Fatigue from "@/pages/Fatigue";
@@ -91,6 +93,16 @@ describe("clinical sections expose image hyperlinks", () => {
       "href",
       "/images?image=diabetes-treatment-algorithm-v2",
     );
+  });
+
+  it("renders the Type 5 diabetes update in DM types", () => {
+    render(<DiabetesOverview />);
+
+    const image = screen.getByRole("img", {
+      name: /Type 5 Diabetes Mellitus recent update: malnutrition-related diabetes terminology/i,
+    });
+    expect(image).toHaveAttribute("src", type5DiabetesUpdate.url);
+    expect(image.closest("#type-5-diabetes-update")).not.toBeNull();
   });
 
   it("renders hypertension medication chart links", () => {

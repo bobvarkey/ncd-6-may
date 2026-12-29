@@ -112,6 +112,7 @@ import lipidTargetGuide from "@/assets/lipid-target-guide.png.asset.json";
 import mallampatiScore from "@/assets/mallampati-score.png.asset.json";
 import dkaDiagnosticCriteria from "@/assets/dka-diagnostic-criteria.jpeg.asset.json";
 import dkaHhsManagementAlgorithm from "@/assets/dka-hhs-management-algorithm.jpg.asset.json";
+import type5DiabetesUpdate from "@/assets/type-5-diabetes-mellitus-update.png.asset.json";
 
 // Images bundled from src/assets rather than hosted on the CDN. Note that
 // diabetes-treatment-algorithm-v2.jpg.asset.json is NOT used here: its url points
@@ -165,6 +166,7 @@ export const IMAGE_CATALOG: ImageEntry[] = [
   { id: "insulin-types-graph", src: "/images/insulin-types-graph.png", label: "Insulin Types Graph", category: "Diabetes", description: "Insulin action profiles graph", sourcePages: [{ label: "Insulin Guide", path: "/diabetes/insulin-guide" }] },
   { id: "geriatric-syndromes", src: "/geriatric-syndromes.jpg", label: "Geriatric Syndromes", category: "Diabetes", description: "Geriatric syndromes in diabetes management", sourcePages: [{ label: "Diabetes Treatment", path: "/diabetes/treatment" }] },
   { id: "dm-types-reference", src: "/dm-types-reference.jpg", label: "Diabetes Mellitus Types Classification", category: "Diabetes", description: "Classification reference table for the types of diabetes mellitus", sourcePages: [{ label: "Diabetes Overview", path: "/diabetes/overview" }] },
+  { id: "type-5-diabetes-update", src: type5DiabetesUpdate.url, label: "Type 5 Diabetes Mellitus — Recent Update", category: "Diabetes", description: "User-supplied ADA 2027 update on Type 5 diabetes mellitus (malnutrition-related diabetes): terminology, definition, key features and exam pearl", sourcePages: [{ label: "Diabetes Overview", path: "/diabetes/overview#type-5-diabetes-update" }] },
   { id: "obesity-glp1-checklist", src: "/obesity-glp1-checklist.jpg", label: "Obesity GLP-1 Treatment Checklist", category: "Diabetes", description: "Checklist for obesity management with GLP-1 receptor agonists", sourcePages: [{ label: "GLP-1 Administration", path: "/db/glp1-administration" }, { label: "GLP-1 Doses", path: "/obesity/glp1-dosing" }] },
   { id: "diabetes-treatment-algorithm", src: diabetesTreatmentAlgorithm.url, label: "Diabetes Treatment Algorithm", category: "Diabetes", description: "Treatment algorithm for type 2 diabetes mellitus", sourcePages: [{ label: "Diabetes Treatment", path: "/diabetes/treatment" }] },
   { id: "diabetes-treatment-algorithm-v2", src: diabetesTreatmentAlgorithmV2Img, label: "Diabetes Treatment Algorithm (with Insulin Icodec)", category: "Diabetes", description: "Algorithm for the treatment of type 2 diabetes including insulin icodec — when to start insulin, basal titration, and where once-weekly icodec fits", sourcePages: [{ label: "Diabetes Treatment", path: "/diabetes/treatment" }, { label: "T2D Treatment Algorithm", path: "/type2-treatment-algorithm" }] },
