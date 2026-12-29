@@ -74,6 +74,14 @@ import {
   TMA_HEADING,
   TMA_SRC,
 } from "@/pages/anemia/components/tmaAlgorithm";
+import {
+  THROMBOCYTOSIS_ALGORITHM_ID,
+  THROMBOCYTOSIS_GALLERY_DESCRIPTION,
+  THROMBOCYTOSIS_GALLERY_LABEL,
+  THROMBOCYTOSIS_HASH_PATH,
+  THROMBOCYTOSIS_HEADING,
+  THROMBOCYTOSIS_SRC,
+} from "@/pages/anemia/components/thrombocytosisAlgorithm";
 
 import kdigoAkiAkd from "@/assets/kdigo-2026-aki-akd-guideline.png.asset.json";
 import antibioticsSpectrum from "@/assets/antibiotics-spectrum.jpeg.asset.json";
@@ -381,6 +389,14 @@ export const IMAGE_CATALOG: ImageEntry[] = [
     category: "Anemia & Coagulation",
     description: TMA_GALLERY_DESCRIPTION,
     sourcePages: [{ label: TMA_HEADING, path: TMA_HASH_PATH }],
+  },
+  {
+    id: THROMBOCYTOSIS_ALGORITHM_ID,
+    src: THROMBOCYTOSIS_SRC,
+    label: THROMBOCYTOSIS_GALLERY_LABEL,
+    category: "Anemia & Coagulation",
+    description: THROMBOCYTOSIS_GALLERY_DESCRIPTION,
+    sourcePages: [{ label: THROMBOCYTOSIS_HEADING, path: THROMBOCYTOSIS_HASH_PATH }],
   },
 ];
 

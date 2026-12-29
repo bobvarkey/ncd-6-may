@@ -24,6 +24,7 @@ type Icon = ComponentType<{ className?: string }>;
 const BLOOD_ICONS: Record<string, Icon> = {
   anemia: Droplet,
   thrombocytopenia: Bandage,
+  thrombocytosis: Bandage,
   "bleeding-clotting": Bandage,
   iron: Syringe,
   ganzoni: Calculator,
@@ -49,9 +50,11 @@ function BloodSubNav() {
     ? "eosinophilia"
     : hashId === "tma-algorithm"
       ? "tma"
-      : hashId === "hyperferritinemia-approach"
-        ? "iron"
-        : (searchParams.get("tab") ?? "anemia");
+      : hashId === "thrombocytosis-algorithm"
+        ? "thrombocytosis"
+        : hashId === "hyperferritinemia-approach"
+          ? "iron"
+          : (searchParams.get("tab") ?? "anemia");
   return (
     <ul className="mt-1 ml-4 flex flex-col gap-0.5 border-l border-border pl-2">
       {bloodSubItems.map((s) => {

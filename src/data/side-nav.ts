@@ -57,6 +57,7 @@ export const MAIN_SIDE_TABS: SideTab[] = [
 export const BLOOD_SIDE_TABS: BloodSideTab[] = [
   { tab: "anemia", label: "Anemia Evaluator", emoji: "🩸" },
   { tab: "thrombocytopenia", label: "Thrombocytopenia", emoji: "🩹" },
+  { tab: "thrombocytosis", label: "Thrombocytosis", emoji: "🩹" },
   { tab: "bleeding-clotting", label: "Bleeding / Clotting", emoji: "🩹" },
   { tab: "iron", label: "Iron Parameters", emoji: "💉" },
   { tab: "ganzoni", label: "Ganzoni Deficit", emoji: "🧮" },
