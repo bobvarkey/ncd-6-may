@@ -108,6 +108,7 @@ import ironIceCreamAnalogy from "@/assets/iron-ice-cream-analogy.jpeg.asset.json
 import ironDeficiencyStages from "@/assets/iron-deficiency-stages.png.asset.json";
 import rlsIronAlgorithm1 from "@/assets/rls-iron-algorithm-1.png.asset.json";
 import rlsIronAlgorithm2 from "@/assets/rls-iron-algorithm-2.png.asset.json";
+import rlsIronTreatmentCombined from "@/assets/rls-iron-treatment-combined.png.asset.json";
 import lipidTargetGuide from "@/assets/lipid-target-guide.png.asset.json";
 import mallampatiScore from "@/assets/mallampati-score.png.asset.json";
 import dkaDiagnosticCriteria from "@/assets/dka-diagnostic-criteria.jpeg.asset.json";
@@ -215,6 +216,7 @@ export const IMAGE_CATALOG: ImageEntry[] = [
   { id: "iron-deficiency-stages", src: ironDeficiencyStages.url, label: "Iron Deficiency Stages", category: "Anemia & Coagulation", description: "MCV, RDW, sTfR, ferritin, TIBC, ZPP and transferrin saturation across normal, iron depletion, iron-deficient erythropoiesis and iron deficiency anaemia", sourcePages: [{ label: "Iron Therapy", path: "/anemia" }] },
   { id: "rls-iron-algorithm-1", src: rlsIronAlgorithm1.url, label: "RLS Iron Therapy Algorithm", category: "Anemia & Coagulation", description: "Restless legs syndrome — diagnosis, iron assessment, TSAT and ferritin thresholds, and the oral iron pathway", sourcePages: [{ label: "Iron Therapy", path: "/anemia" }] },
   { id: "rls-iron-algorithm-2", src: rlsIronAlgorithm2.url, label: "RLS IV Iron Algorithm", category: "Anemia & Coagulation", description: "Indications for IV iron in restless legs syndrome — FCM and LMW iron dextran dosing, follow-up and repeat infusion criteria", sourcePages: [{ label: "Iron Therapy", path: "/anemia" }] },
+  { id: "rls-iron-treatment-combined", src: rlsIronTreatmentCombined.url, label: "RLS Iron Treatment — Combined Algorithm", category: "Anemia & Coagulation", description: "Side-by-side adult RLS and child RLS/PLMD iron treatment algorithm — TSAT and ferritin thresholds, oral versus IV iron, FCM and LMW iron dextran dosing, follow-up and repeat infusion criteria", sourcePages: [{ label: "Iron Therapy", path: "/anemia" }] },
   { id: FCM_HYPOPHOSPHATEMIA_REFERENCE_ID, src: FCM_HYPOPHOSPHATEMIA_REFERENCE_SRC, label: FCM_HYPOPHOSPHATEMIA_REFERENCE_GALLERY_LABEL, category: "Anemia & Coagulation", description: FCM_HYPOPHOSPHATEMIA_REFERENCE_GALLERY_DESCRIPTION, sourcePages: [{ label: "Iron Therapy", path: FCM_HYPOPHOSPHATEMIA_REFERENCE_PATH }, { label: "Iron Calculator", path: FCM_HYPOPHOSPHATEMIA_REFERENCE_IRON_PATH }, { label: "FCM Hypophosphatemia", path: FCM_HYPOPHOSPHATEMIA_REFERENCE_PAGE_PATH }] },
 
   // ─── Thyroid ───

@@ -6,6 +6,7 @@ import ironIceCreamImg from '@/assets/iron-ice-cream-analogy.jpeg.asset.json';
 import ironStagesImg from '@/assets/iron-deficiency-stages.png.asset.json';
 import rlsAlgo1 from '@/assets/rls-iron-algorithm-1.png.asset.json';
 import rlsAlgo2 from '@/assets/rls-iron-algorithm-2.png.asset.json';
+import rlsAlgoCombined from '@/assets/rls-iron-treatment-combined.png.asset.json';
 import FcmHypophosphatemiaReference from './FcmHypophosphatemiaReference';
 import { isFcmHypophosphatemiaReferenceHash } from './fcmHypophosphatemiaReference';
 
@@ -317,7 +318,7 @@ export default function IronTherapy() {
                 <FlaskConical className="w-4 h-4 text-primary" />
                 <span className="text-sm font-semibold text-foreground">Iron Parameters — Visual References</span>
                 <span className="text-[10px] uppercase tracking-wide bg-sky-900/30 text-primary border border-sky-800 px-2 py-0.5 rounded-full">
-                  5 images
+                  6 images
                 </span>
               </div>
               {paramsOpen ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
@@ -478,6 +479,22 @@ export default function IronTherapy() {
                         loading="lazy"
                       />
                     </div>
+                  </div>
+                  <div className="rounded-xl border border-border overflow-hidden bg-white mt-3">
+                    <div className="p-3 border-b border-border">
+                      <h4 className="text-sm font-semibold text-foreground">Combined Iron Treatment Algorithm — Adult RLS and Child RLS / PLMD</h4>
+                      <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                        One side-by-side pathway for both age groups: adults are triaged on TSAT &lt;45% with a ferritin
+                        threshold that favors IV iron, while children with RLS or full PLMD are triaged on ferritin
+                        &lt;50 µg/L with weight-based oral iron and iron sucrose dosing.
+                      </p>
+                    </div>
+                    <img
+                      src={rlsAlgoCombined.url}
+                      alt="Combined iron treatment algorithm for restless legs syndrome: adult RLS branch covering TSAT below 45 percent, oral iron, assessment for IV iron, adult IV iron options with ferric carboxymaltose and low molecular weight iron dextran dosing, after-infusion follow-up and repeat IV criteria; child RLS or PLMD branch covering ferritin below 50 micrograms per litre, pediatric oral ferrous sulfate dosing, consider pediatric IV iron sucrose, oral and IV follow-up, and pediatric cautions"
+                      className="w-full h-auto"
+                      loading="lazy"
+                    />
                   </div>
                   <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
                     Source: Allen RP et al., IRLSSG iron therapy consensus algorithms; Updated RLS Foundation Treatment

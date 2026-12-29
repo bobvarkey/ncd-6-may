@@ -370,6 +370,7 @@ export default function Anemia() {
                 "iron-deficiency-stages",
                 "rls-iron-algorithm-1",
                 "rls-iron-algorithm-2",
+                "rls-iron-treatment-combined",
                 { imageId: "fcm-hypophosphatemia", anchor: "fcm-hypophosphatemia" },
                 { imageId: HYPERFERRITINEMIA_APPROACH_ID, anchor: HYPERFERRITINEMIA_APPROACH_ID, label: HYPERFERRITINEMIA_APPROACH_GALLERY_LABEL },
               ]}
