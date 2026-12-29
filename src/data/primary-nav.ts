@@ -54,6 +54,7 @@ export const PRIMARY_NAV_SECTIONS: PrimaryNavSection[] = [
       { path: "/anemia", label: "Blood", icon: Droplet, tone: "rose", keywords: "anemia iron" },
       { path: "/anemia?tab=anemia", label: "Anemia Evaluator", icon: Droplet, tone: "fuchsia" },
       { path: "/anemia?tab=thrombocytopenia", label: "Thrombocytopenia", icon: Bandage, tone: "violet" },
+      { path: "/anemia?tab=thrombocytosis", label: "Thrombocytosis", icon: Bandage, tone: "amber", keywords: "thrombocythemia high platelets essential thrombocythemia ET MPN JAK2 CALR MPL acquired von Willebrand" },
       { path: "/anemia?tab=bleeding-clotting", label: "Bleeding / Clotting", icon: Bandage, tone: "orange" },
       { path: "/anemia?tab=iron", label: "Iron Calculator", icon: Syringe, tone: "amber", keywords: "ferritin tsat ganzoni" },
       { path: "/anemia?tab=esr", label: "ESR", icon: Timer, tone: "slate" },
