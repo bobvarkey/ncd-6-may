@@ -23,6 +23,7 @@ import {
 import { toast } from "@/hooks/use-toast";
 import ZoomableImage from "@/components/ZoomableImage";
 import hepatitisBSerology from "@/assets/hepatitis-b-serology.webp";
+import hepatitisBSerologyVaccination from "@/assets/hepatitis-b-serology-vaccination-chart.png.asset.json";
 import masldOverviewAsset from "@/assets/masld-assessment-overview.png.asset.json";
 import MasldWorkup from "@/pages/liver/MasldWorkup";
 import HepaticEncephalopathyManagement from "@/pages/liver/HepaticEncephalopathyManagement";
@@ -99,6 +100,11 @@ export const HEPATITIS_B_SEROLOGY_ID = "hepatitis-b-serology";
 export const HEPATITIS_B_SEROLOGY_ALT =
   "Interpreting hepatitis B blood test results: HBsAg, anti-HBs and anti-HBc patterns";
 export const HEPATITIS_B_SEROLOGY_CAPTION = "Interpreting Hepatitis B Blood Test Results";
+export const HEPATITIS_B_VACCINATION_CHART_ID = "hepatitis-b-serology-vaccination";
+export const HEPATITIS_B_VACCINATION_CHART_ALT =
+  "Hepatitis B serology and vaccination chart: eight scenarios with HBsAg, total anti-HBc, IgM anti-HBc, anti-HBs, vaccine eligibility, and practical takeaway";
+export const HEPATITIS_B_VACCINATION_CHART_CAPTION =
+  "Hepatitis B Serology & Vaccination — Scenario Guide";
 
 const riskBadge = (r: "low" | "indeterminate" | "high" | null) => {
   if (r === "low") return <Badge className="bg-emerald-500/15 text-emerald-400 border-emerald-500/30">Low risk</Badge>;
@@ -336,7 +342,7 @@ export default function LiverMiniApp() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const hash = window.location.hash.replace("#", "");
-    if (hash !== "auto-calc" && hash !== HEPATITIS_B_SEROLOGY_ID && hash !== ABNORMAL_LFT_BSG_ID) return;
+    if (hash !== "auto-calc" && hash !== HEPATITIS_B_SEROLOGY_ID && hash !== HEPATITIS_B_VACCINATION_CHART_ID && hash !== ABNORMAL_LFT_BSG_ID) return;
     if (hash === "auto-calc") setShowAutoCalc(true);
     const t = window.setTimeout(() => {
       document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -691,6 +697,16 @@ export default function LiverMiniApp() {
                   src={hepatitisBSerology}
                   alt={HEPATITIS_B_SEROLOGY_ALT}
                   caption={HEPATITIS_B_SEROLOGY_CAPTION}
+                  className="h-auto w-full bg-white object-contain"
+                  wrapperClassName="rounded-lg border border-neutral-200 bg-white p-2 shadow-sm"
+                  loading="lazy"
+                />
+              </div>
+              <div id={HEPATITIS_B_VACCINATION_CHART_ID} className="scroll-mt-24">
+                <ZoomableImage
+                  src={hepatitisBSerologyVaccination.url}
+                  alt={HEPATITIS_B_VACCINATION_CHART_ALT}
+                  caption={HEPATITIS_B_VACCINATION_CHART_CAPTION}
                   className="h-auto w-full bg-white object-contain"
                   wrapperClassName="rounded-lg border border-neutral-200 bg-white p-2 shadow-sm"
                   loading="lazy"
