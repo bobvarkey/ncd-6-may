@@ -20,6 +20,7 @@ import {
   HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH,
 } from "@/pages/hyponatremiaFigures";
 import { PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH } from "@/components/hypertension/primaryAldosteronismReference";
+import { ADA_2027_HTN_DIABETES_SEARCH } from "@/pages/hypertension/ada2027HtnDiabetes";
 import { DKA_CLINICAL_REFERENCE_CHART_SEARCH } from "@/components/diabetes/dkaClinicalReferenceCharts";
 import { BLADDER_PHARMACOLOGY_REFERENCE_SEARCH } from "@/components/bladder/bladderPharmacologyReference";
 import { VACCINES_BEFORE_BIOLOGIC_SEARCH } from "@/components/vaccines/vaccinesBeforeBiologicReference";
@@ -43,6 +44,7 @@ export const SEARCH_ITEMS: SearchItem[] = [
   { id: "sliding-scale", label: "Sliding Scale Insulin", category: "calculator", path: "/sliding-scale", keywords: ["sliding scale", "insulin scale"] },
   { id: "renal-dosing", label: "Renal Dose Adjustment", category: "calculator", path: "/renal-dosing", keywords: ["creatinine", "renal", "kidney dose", "gfr dosing"] },
   { id: "htn", label: "Hypertension Treatment Algorithm", category: "calculator", path: "/hypertension", keywords: ["blood pressure", "bp", "hypertension"] },
+  { id: ADA_2027_HTN_DIABETES_SEARCH.id, label: ADA_2027_HTN_DIABETES_SEARCH.label, category: "page", path: ADA_2027_HTN_DIABETES_SEARCH.path, keywords: [...ADA_2027_HTN_DIABETES_SEARCH.keywords] },
   { id: RESISTANT_HTN_STEPWISE_SEARCH.id, label: RESISTANT_HTN_STEPWISE_SEARCH.label, category: "page", path: RESISTANT_HTN_STEPWISE_SEARCH.path, keywords: [...RESISTANT_HTN_STEPWISE_SEARCH.keywords] },
   { id: RESISTANT_HTN_ADD_ON_SEARCH.id, label: RESISTANT_HTN_ADD_ON_SEARCH.label, category: "page", path: RESISTANT_HTN_ADD_ON_SEARCH.path, keywords: [...RESISTANT_HTN_ADD_ON_SEARCH.keywords] },
   { id: HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.id, label: HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.label, category: "page", path: HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.path, keywords: [...HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH.keywords] },

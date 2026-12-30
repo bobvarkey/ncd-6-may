@@ -27,6 +27,7 @@ import {
   HYPONATREMIA_OSMOLALITY_VOLUME_SEARCH,
 } from "@/pages/hyponatremiaFigures";
 import { PRIMARY_ALDOSTERONISM_REFERENCE_SEARCH } from "@/components/hypertension/primaryAldosteronismReference";
+import { ADA_2027_HTN_DIABETES_SEARCH } from "@/pages/hypertension/ada2027HtnDiabetes";
 import { DKA_CLINICAL_REFERENCE_CHART_SEARCH } from "@/components/diabetes/dkaClinicalReferenceCharts";
 import { BLADDER_PHARMACOLOGY_REFERENCE_SEARCH } from "@/components/bladder/bladderPharmacologyReference";
 import { VACCINES_BEFORE_BIOLOGIC_SEARCH } from "@/components/vaccines/vaccinesBeforeBiologicReference";
@@ -125,6 +126,7 @@ const CLINICAL_TOPICS = [
   { id: "hypertension", label: "Hypertension Overview", path: "/hypertension", keywords: ["hypertension", "blood pressure", "bp", "antihypertensive"] },
   { id: "htn-assessment", label: "Hypertension Assessment", path: "/hypertension/assessment", keywords: ["hypertension assessment", "bp assessment", "cardiovascular risk"] },
   { id: "htn-overview", label: "Hypertension Overview (Detailed)", path: "/hypertension/overview", keywords: ["hypertension overview", "bp overview"] },
+  { id: ADA_2027_HTN_DIABETES_SEARCH.id, label: ADA_2027_HTN_DIABETES_SEARCH.label, path: ADA_2027_HTN_DIABETES_SEARCH.path, keywords: [...ADA_2027_HTN_DIABETES_SEARCH.keywords] },
   { id: "htn-tab", label: "Hypertension Tab View", path: "/hypertension/tab", keywords: ["hypertension tab", "htn sections"] },
   { id: "htn-treatment", label: "Hypertension Treatment", path: "/hypertension/treatment", keywords: ["hypertension treatment", "antihypertensive", "bp medication"] },
   { id: RESISTANT_HTN_STEPWISE_SEARCH.id, label: RESISTANT_HTN_STEPWISE_SEARCH.label, path: RESISTANT_HTN_STEPWISE_SEARCH.path, keywords: [...RESISTANT_HTN_STEPWISE_SEARCH.keywords] },

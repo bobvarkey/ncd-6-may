@@ -114,6 +114,14 @@ import mallampatiScore from "@/assets/mallampati-score.png.asset.json";
 import dkaDiagnosticCriteria from "@/assets/dka-diagnostic-criteria.jpeg.asset.json";
 import dkaHhsManagementAlgorithm from "@/assets/dka-hhs-management-algorithm.jpg.asset.json";
 import type5DiabetesUpdate from "@/assets/type-5-diabetes-mellitus-update.png.asset.json";
+import {
+  ADA_2027_HTN_DIABETES_GALLERY_DESCRIPTION,
+  ADA_2027_HTN_DIABETES_GALLERY_LABEL,
+  ADA_2027_HTN_DIABETES_ID,
+  ADA_2027_HTN_DIABETES_OVERVIEW_PATH,
+  ADA_2027_HTN_DIABETES_SRC,
+  ADA_2027_HTN_DIABETES_TAB_PATH,
+} from "@/pages/hypertension/ada2027HtnDiabetes";
 
 // Images bundled from src/assets rather than hosted on the CDN. Note that
 // diabetes-treatment-algorithm-v2.jpg.asset.json is NOT used here: its url points
@@ -181,6 +189,7 @@ export const IMAGE_CATALOG: ImageEntry[] = [
   { id: PRIMARY_ALDOSTERONISM_REFERENCE_ID, src: PRIMARY_ALDOSTERONISM_REFERENCE_SRC, label: "Primary Aldosteronism — Screening, ARR, Treatment and Monitoring", category: "Hypertension", description: "Primary aldosteronism reference chart — screening investigations, ARR interpretation, medication effects and washout, subtype treatment, and MRA monitoring", sourcePages: [{ label: "Secondary HTN", path: "/hypertension/secondary-htn#primary-aldosteronism-reference" }] },
   { id: "mra-pocket-card", src: "/__l5e/assets-v1/0da12e7b-777a-4554-ba13-192499cd8e22/mra-pocket-card.jpg", label: "MRA Pocket Card", category: "Hypertension", description: "Spironolactone vs Eplerenone vs Finerenone — steroidal & nonsteroidal MRAs: uses, dosing, key cautions", sourcePages: [{ label: "HTN Medication Guide", path: "/hypertension/medication-guide" }] },
   { id: "tamp-dcmi", src: tampDcmi.url, label: "TAMP-DCMI Resistant HTN Guide", category: "Hypertension", description: "TAMP-DCMI framework for resistant hypertension — treatment sequencing and drug-class selection", sourcePages: [{ label: "HTN Treatment", path: "/hypertension/treatment" }] },
+  { id: ADA_2027_HTN_DIABETES_ID, src: ADA_2027_HTN_DIABETES_SRC, label: ADA_2027_HTN_DIABETES_GALLERY_LABEL, category: "Hypertension", description: ADA_2027_HTN_DIABETES_GALLERY_DESCRIPTION, sourcePages: [{ label: "Hypertension Overview", path: ADA_2027_HTN_DIABETES_OVERVIEW_PATH }, { label: "Hypertension", path: ADA_2027_HTN_DIABETES_TAB_PATH }] },
 
   // ─── Lipids ───
   { id: "lipids-infographic", src: "/lipids-infographic.jpg", label: "Lipids Infographic", category: "Lipids", description: "Lipid management overview infographic", sourcePages: [{ label: "Lipids Overview", path: "/lipids/overview" }] },

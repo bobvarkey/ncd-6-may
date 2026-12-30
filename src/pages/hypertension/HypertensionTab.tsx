@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BookOpen, FlaskConical, Heart, Pill, Search, ShieldCheck, Stethoscope } from "lucide-react";
@@ -9,6 +9,7 @@ import HypertensionClinicalCards from "./HypertensionClinicalCards";
 import HypertensionDrugSelection from "./HypertensionDrugSelection";
 import HypertensionElectrolyteRisk from "./HypertensionElectrolyteRisk";
 import MRASelectionAlgorithm from "./MRASelectionAlgorithm";
+import { ADA_2027_HTN_DIABETES_ID } from "./ada2027HtnDiabetes";
 
 const tabs = [
   { id: "overview", label: "Overview", icon: BookOpen },
@@ -28,6 +29,16 @@ export default function HypertensionTab() {
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  useEffect(() => {
+    const openTargetsFigure = () => {
+      if (window.location.hash.replace("#", "") !== ADA_2027_HTN_DIABETES_ID) return;
+      setActiveTab("overview");
+    };
+    openTargetsFigure();
+    window.addEventListener("hashchange", openTargetsFigure);
+    return () => window.removeEventListener("hashchange", openTargetsFigure);
+  }, []);
 
   return (
     <main className="min-h-screen bg-background">

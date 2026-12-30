@@ -42,6 +42,7 @@ export const IMAGE_SECTION_MAP: ImageSectionPlacement[] = [
   { id: "primary-aldosteronism-reference", sections: ["Secondary HTN"], access: "inline" },
   { id: "mra-pocket-card", sections: ["HTN Medication Guide"], access: "linked" },
   { id: "tamp-dcmi", sections: ["Hypertension Treatment · Resistant HTN"], access: "linked" },
+  { id: "ada-2027-htn-diabetes", sections: ["Hypertension Overview · Target Blood Pressure Guidelines"], access: "inline" },
 
   { id: "lipids-infographic", sections: ["Lipids Overview"], access: "linked" },
   { id: "ascvd-risk-stratification", sections: ["Lipids Assessment"], access: "linked" },
