@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { AbbreviationHover } from "@/components/AbbreviationHover";
+import ZoomableImage from "@/components/ZoomableImage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -17,6 +19,12 @@ import {
   CheckCircle,
   Info,
 } from "lucide-react";
+import {
+  ADA_2027_HTN_DIABETES_ALT,
+  ADA_2027_HTN_DIABETES_CAPTION,
+  ADA_2027_HTN_DIABETES_ID,
+  ADA_2027_HTN_DIABETES_SRC,
+} from "./ada2027HtnDiabetes";
 
 // Category colors for hypertension (orange theme)
 const categoryColors = {
@@ -162,6 +170,14 @@ interface OverviewProps {
 }
 
 export default function HypertensionOverview({ onNavigateToEmergencies, onNavigateToAssessment }: OverviewProps) {
+  useEffect(() => {
+    if (window.location.hash.replace("#", "") !== ADA_2027_HTN_DIABETES_ID) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(ADA_2027_HTN_DIABETES_ID)?.scrollIntoView?.({ block: "start" });
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <div className="space-y-3">
       {/* Alert for Emergency */}
@@ -346,6 +362,17 @@ export default function HypertensionOverview({ onNavigateToEmergencies, onNaviga
               SBP &lt; 120 mmHg in high-risk patients, but may not be appropriate for all.
             </AlertDescription>
           </Alert>
+
+          <div id={ADA_2027_HTN_DIABETES_ID} className="mt-4 scroll-mt-24">
+            <ZoomableImage
+              src={ADA_2027_HTN_DIABETES_SRC}
+              alt={ADA_2027_HTN_DIABETES_ALT}
+              caption={ADA_2027_HTN_DIABETES_CAPTION}
+              className="h-auto w-full bg-white object-contain"
+              wrapperClassName="rounded-lg border border-neutral-200 bg-white p-2 shadow-sm"
+              loading="lazy"
+            />
+          </div>
         </CardContent>
       </Card>
 

@@ -11,6 +11,7 @@ import DiabetesTreatment from "@/pages/diabetes/DiabetesTreatment";
 import DiabetesOverview from "@/pages/diabetes/DiabetesOverview";
 import type5DiabetesUpdate from "@/assets/type-5-diabetes-mellitus-update.png.asset.json";
 import HypertensionMedicationGuide from "@/pages/hypertension/HypertensionMedicationGuide";
+import HypertensionOverview from "@/pages/hypertension/HypertensionOverview";
 import InsulinGuide from "@/pages/diabetes/InsulinGuide";
 import Fatigue from "@/pages/Fatigue";
 import Anemia from "@/pages/Anemia";
@@ -103,6 +104,17 @@ describe("clinical sections expose image hyperlinks", () => {
     });
     expect(image).toHaveAttribute("src", type5DiabetesUpdate.url);
     expect(image.closest("#type-5-diabetes-update")).not.toBeNull();
+  });
+
+  it("renders the ADA 2027 hypertension-in-diabetes figure on hypertension targets", () => {
+    render(<HypertensionOverview />);
+
+    const image = screen.getByRole("img", {
+      name: /ADA 2027 update infographic: hypertension management in diabetes/i,
+    });
+    expect(image).toHaveAttribute("src", "/images/ada-2027-htn-diabetes.jpg");
+    expect(image.closest("#ada-2027-htn-diabetes")).not.toBeNull();
+    expect(screen.getByText("Target Blood Pressure Guidelines")).toBeInTheDocument();
   });
 
   it("renders hypertension medication chart links", () => {
