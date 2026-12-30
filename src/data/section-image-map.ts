@@ -130,6 +130,7 @@ export const IMAGE_SECTION_MAP: ImageSectionPlacement[] = [
   { id: "osteoporosis-summary", sections: ["Bone Health · Summary"], access: "inline" },
   { id: "osteoporosis-algorithm", sections: ["Bone Health", "Vitamin D", "Geriatrics · Fractures"], access: "linked" },
   { id: "fragility-fracture-management-guide", sections: ["Vitamin D", "Bone Health", "Geriatrics · Fractures"], access: "linked" },
+  { id: "osteoporosis-algorithm-flowchart-v3", sections: ["Osteoporosis v3", "Vitamin D", "Geriatrics · Fractures"], access: "linked" },
 
   { id: "bladder-pharmacology", sections: ["Bladder & Urology"], access: "linked" },
   { id: "eosinophilia-algorithm", sections: ["Anemia · Eosinophilia"], access: "linked" },

@@ -235,7 +235,7 @@ describe("Thrombotic microangiopathy section", () => {
     expect(link).toHaveAttribute("aria-current", "page");
   });
 
-  it("marks Thrombotic microangiopathy current in the Blood sidebar on the chart hash", () => {
+  it("marks Thrombotic microangiopathy current in the Blood sidebar on the chart hash", { timeout: 15_000 }, () => {
     render(
       <MemoryRouter initialEntries={[`/anemia#${TMA_ALGORITHM_ID}`]}>
         <TabNavigation />

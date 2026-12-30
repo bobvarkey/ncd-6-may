@@ -1,7 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";;
 import { Badge } from "@/components/ui/badge";
-import { Sun, Bone , Copy, Download} from "lucide-react";
+import { Sun, Bone, Copy, Download } from "lucide-react";
+import { Link } from "react-router-dom";
 import ImageLink from "@/components/ImageLink";
 import SectionImageLinks from "@/components/SectionImageLinks";
 import ZoomableImage from "@/components/ZoomableImage";
@@ -43,6 +44,7 @@ export default function VitaminD() {
           "bisphosphonates-criteria",
           "fragility-fracture-first-line-v2",
           "osteoporosis-algorithm",
+          "osteoporosis-algorithm-flowchart-v3",
           "fragility-fracture-management-guide",
         ]}
       />
@@ -95,6 +97,12 @@ export default function VitaminD() {
               </h2>
             </CardHeader>
             <CardContent className="space-y-3">
+              <p className="text-sm text-muted-foreground px-1">
+                Interactive fracture-risk algorithm (JSON v3):{" "}
+                <Link to="/osteoporosis" className="text-primary underline underline-offset-2">
+                  Open Bone health / Osteoporosis tool →
+                </Link>
+              </p>
               <figure className="space-y-3">
                 <ZoomableImage
                   src={osteoporosisTreatment.url}

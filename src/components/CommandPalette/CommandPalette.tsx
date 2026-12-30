@@ -76,6 +76,8 @@ export const SEARCH_ITEMS: SearchItem[] = [
   { id: "thyroid", label: "Thyroid Calculator", category: "calculator", path: "/thyroid", keywords: ["tsh", "thyroid", "t4", "t3"] },
   { id: "steroid-taper", label: "Steroid Taper", category: "calculator", path: "/steroid-taper", keywords: ["steroid", "taper", "glucocorticoid", "prednisolone", "prednisone", "adrenal", "cortisol", "hpa"] },
   { id: "iron", label: "Iron Calculator", category: "calculator", path: "/anemia?tab=iron", keywords: ["ferritin", "iron", "tsat", "iron deficiency", "ganzoni", "iron deficit"] },
+  { id: "osteoporosis", label: "Bone health / Osteoporosis", category: "calculator", path: "/osteoporosis", keywords: ["osteoporosis", "bone", "dxa", "frax", "t-score", "fracture", "denosumab", "bisphosphonate", "seiomm", "nogg"] },
+  { id: "bone-health", label: "Bone Health", category: "page", path: "/bone-health", keywords: ["bone health", "osteoporosis", "fracture", "romosozumab", "teriparatide", "denosumab", "bisphosphonate"] },
   { id: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.id, label: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.label, category: "page", path: FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.path, keywords: [...FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH.keywords] },
   { id: HYPERFERRITINEMIA_APPROACH_SEARCH.id, label: HYPERFERRITINEMIA_APPROACH_SEARCH.label, category: "page", path: HYPERFERRITINEMIA_APPROACH_SEARCH.path, keywords: [...HYPERFERRITINEMIA_APPROACH_SEARCH.keywords] },
   { id: POLYCYTHEMIA_SEARCH.id, label: POLYCYTHEMIA_SEARCH.label, category: "page", path: POLYCYTHEMIA_SEARCH.path, keywords: [...POLYCYTHEMIA_SEARCH.keywords] },

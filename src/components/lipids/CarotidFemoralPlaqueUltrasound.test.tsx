@@ -54,7 +54,7 @@ describe("CarotidFemoralPlaqueUltrasound", () => {
 });
 
 describe("Lipid Management Mini-App placements", () => {
-  it("shows the subsection in both adjacent subclinical groups", () => {
+  it("shows the subsection in both adjacent subclinical groups", { timeout: 20_000 }, () => {
     render(
       <MemoryRouter>
         <LipidMiniApp />

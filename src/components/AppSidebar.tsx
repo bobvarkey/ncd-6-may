@@ -74,6 +74,7 @@ const SECTIONS: Section[] = [
       { title: "Renal Dosing", url: "/renal-dosing", icon: FlaskConical, keywords: "egfr ckd mehran pci cin" },
       { title: "KDIGO eGFR", url: "/gfr-calculator", icon: Calculator, keywords: "ckd-epi bsa kidney function" },
       { title: "CKD Guideline", url: "/ckd-guideline", icon: Bean, keywords: "kdigo" },
+      { title: "Bone health / Osteoporosis", url: "/osteoporosis", icon: Bone, keywords: "dxa frax t-score bone seiomm nogg fracture" },
       { title: "Bone Health", url: "/bone-health", icon: Bone, keywords: "osteoporosis fracture risk assessment romosozumab teriparatide denosumab bisphosphonate" },
     ],
   },

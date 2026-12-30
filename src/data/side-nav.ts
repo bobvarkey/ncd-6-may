@@ -182,6 +182,7 @@ export const EXTRA_SIDE_SECTIONS: SideSection[] = [
       { path: "/gfr-calculator", label: "GFR Calculator", emoji: "🧮" },
       { path: "/ckd-guideline", label: "CKD Guideline", emoji: "🫘" },
       { path: "/acid-base", label: "Acid-Base Disorders", emoji: "⚖️" },
+      { path: "/osteoporosis", label: "Bone health / Osteoporosis", emoji: "🦴" },
       { path: "/bone-health", label: "Bone Health", emoji: "🦴" },
       { path: "/bladder-urology", label: "Bladder & Urology", emoji: "💧" },
       { path: "/fcm-hypophosphatemia", label: "FCM Hypophosphatemia", emoji: "🦴" },

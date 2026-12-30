@@ -63,7 +63,7 @@ export default function MehranScoreCalculator() {
 
   useEffect(() => {
     const a = n(age);
-    let cr = n(creatinine);
+    const cr = n(creatinine);
     if (!isNaN(a) && !isNaN(cr) && cr > 0) {
       // Convert to mg/dL for the formula if it's in umol/L
       const crMgDl = creatinineUnit === "umol" ? cr / 88.4 : cr;

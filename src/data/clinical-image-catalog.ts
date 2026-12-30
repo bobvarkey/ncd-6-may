@@ -350,6 +350,18 @@ export const IMAGE_CATALOG: ImageEntry[] = [
       { label: "Bone Health", path: "/bone-health" }
     ]
   },
+  {
+    id: "osteoporosis-algorithm-flowchart-v3",
+    src: "/images/osteoporosis-algorithm-flowchart-v3.png",
+    label: "Bone health and osteoporosis algorithm flowchart (v3)",
+    category: "Endocrinology & Osteoporosis",
+    description: "Version 3 educational flowchart: prevention, screening, BMD versus fracture risk, initial high/very-high/low classification, special-scenario review, treatment pathways and follow-up. Companion to the interactive JSON-driven osteoporosis tool.",
+    sourcePages: [
+      { label: "Bone health / Osteoporosis", path: "/osteoporosis" },
+      { label: "Vitamin D", path: "/vitamin-d" },
+      { label: "Geriatrics", path: "/geriatrics?tab=fractures" }
+    ]
+  },
 
   // ─── Bladder & Urology ───
   { id: BLADDER_PHARMACOLOGY_REFERENCE_ID, src: BLADDER_PHARMACOLOGY_REFERENCE_SRC, label: BLADDER_PHARMACOLOGY_REFERENCE_GALLERY_LABEL, category: "Bladder & Urology", description: BLADDER_PHARMACOLOGY_REFERENCE_GALLERY_DESCRIPTION, sourcePages: [{ label: "Bladder & Urology", path: `${BLADDER_PHARMACOLOGY_REFERENCE_PATH}#${BLADDER_PHARMACOLOGY_REFERENCE_ID}` }] },

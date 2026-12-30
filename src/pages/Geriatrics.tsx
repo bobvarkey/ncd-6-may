@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -586,11 +587,26 @@ function FragilityFractures() {
             </div>
           </div>
 
+          <div className="flex flex-wrap justify-center gap-3 py-2">
+            <Link
+              to="/osteoporosis"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:text-primary/80 underline decoration-dotted underline-offset-2"
+            >
+              Open interactive v3 algorithm →
+            </Link>
+            <Link
+              to="/bone-health"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:text-primary/80 underline decoration-dotted underline-offset-2"
+            >
+              Open Bone Health page →
+            </Link>
+          </div>
           <SectionImageLinks
             heading="Fracture and bone charts"
             images={[
               "osteoporosis-treatment-approach",
               "osteoporosis-algorithm",
+              "osteoporosis-algorithm-flowchart-v3",
               "fragility-fracture-management-guide",
               "structured-hypercortisolism-screen",
             ]}
