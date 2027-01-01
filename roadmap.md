@@ -1,7 +1,7 @@
 # Roadmap
 
 - [x] Add sourced ARR withdrawal strategies, medication effects and three substitute starting doses; 13 related tests and signed-in desktop/phone checks passed.
-- [ ] Add the fourth ARR substitute only after the owner clarifies whether “monoxide” means moxonidine.
+- [x] Add confirmed moxonidine as the fourth ARR substitute with a sourced 200-microgram daily starting dose, dosing-time distinction and product-label safety cautions; 13 related tests and signed-in desktop/phone checks passed.
 
 - [x] Add PPGL naming (pheochromocytomas PCC / paragangliomas PGL) plus the supplied diagnostic algorithm to secondary hypertension: one shared module and panel rendered by both hypertension surfaces, glossary entries for PPGL/PCC/PGL, and searchable keywords; 13 new tests plus the full 648-test suite passed and a signed-in check confirmed the panel, the glossary popup, and the wording on Workup, Causes and Tips.
 
