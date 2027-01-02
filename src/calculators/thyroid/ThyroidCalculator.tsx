@@ -27,6 +27,8 @@ import { headerTabClass, headerTabListClass } from "@/lib/header-tabs";
 import { AbbreviationHover } from "@/components/AbbreviationHover";
 import SectionImageLinks from "@/components/SectionImageLinks";
 import { ExportableTabPanel, usePageReset } from "@/components/ResultExport";
+import SubclinicalHyperthyroidismFigure from "@/calculators/thyroid/SubclinicalHyperthyroidismFigure";
+import { SUBCLINICAL_HYPERTHYROIDISM_ID } from "@/calculators/thyroid/subclinicalHyperthyroidism";
 
 type TabKey = "calculator" | "reference" | "about";
 
@@ -267,6 +269,16 @@ const PATTERN_TABLE = [
 export default function ThyroidCalculator() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<TabKey>("calculator");
+
+  useEffect(() => {
+    const openFigureTab = () => {
+      if (window.location.hash.replace("#", "") !== SUBCLINICAL_HYPERTHYROIDISM_ID) return;
+      setActiveTab("reference");
+    };
+    openFigureTab();
+    window.addEventListener("hashchange", openFigureTab);
+    return () => window.removeEventListener("hashchange", openFigureTab);
+  }, []);
   const [inputs, setInputs] = useState<PatientInputs>(() => {
     try {
       const saved = localStorage.getItem("ncd_inputs_thyroid");
@@ -696,6 +708,8 @@ export default function ThyroidCalculator() {
                 </p>
               </CardContent>
             </Card>
+
+            <SubclinicalHyperthyroidismFigure />
           </ExportableTabPanel>
         )}
 

@@ -26,6 +26,7 @@ import { BLADDER_PHARMACOLOGY_REFERENCE_SEARCH } from "@/components/bladder/blad
 import { VACCINES_BEFORE_BIOLOGIC_SEARCH } from "@/components/vaccines/vaccinesBeforeBiologicReference";
 import { FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH } from "@/pages/anemia/components/fcmHypophosphatemiaReference";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
+import { SUBCLINICAL_HYPERTHYROIDISM_SEARCH } from "@/calculators/thyroid/subclinicalHyperthyroidism";
 
 interface SearchItem {
   id: string;
@@ -76,6 +77,7 @@ export const SEARCH_ITEMS: SearchItem[] = [
   { id: "copd", label: "COPD/GOLD Assessment", category: "calculator", path: "/respiratory", keywords: ["asthma", "gold", "copd", "lung function"] },
   { id: "anemia", label: "Anemia Workup", category: "calculator", path: "/anemia", keywords: ["hemoglobin", "anemia", "mcv", "iron deficiency"] },
   { id: "thyroid", label: "Thyroid Calculator", category: "calculator", path: "/thyroid", keywords: ["tsh", "thyroid", "t4", "t3"] },
+  { id: SUBCLINICAL_HYPERTHYROIDISM_SEARCH.id, label: SUBCLINICAL_HYPERTHYROIDISM_SEARCH.label, category: "page", path: SUBCLINICAL_HYPERTHYROIDISM_SEARCH.path, keywords: [...SUBCLINICAL_HYPERTHYROIDISM_SEARCH.keywords] },
   { id: "steroid-taper", label: "Steroid Taper", category: "calculator", path: "/steroid-taper", keywords: ["steroid", "taper", "glucocorticoid", "prednisolone", "prednisone", "adrenal", "cortisol", "hpa"] },
   { id: "iron", label: "Iron Calculator", category: "calculator", path: "/anemia?tab=iron", keywords: ["ferritin", "iron", "tsat", "iron deficiency", "ganzoni", "iron deficit"] },
   { id: "osteoporosis", label: "Bone health / Osteoporosis", category: "calculator", path: "/osteoporosis", keywords: ["osteoporosis", "bone", "dxa", "frax", "t-score", "fracture", "denosumab", "bisphosphonate", "seiomm", "nogg"] },

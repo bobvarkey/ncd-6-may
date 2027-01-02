@@ -33,6 +33,7 @@ import { BLADDER_PHARMACOLOGY_REFERENCE_SEARCH } from "@/components/bladder/blad
 import { VACCINES_BEFORE_BIOLOGIC_SEARCH } from "@/components/vaccines/vaccinesBeforeBiologicReference";
 import { FCM_HYPOPHOSPHATEMIA_REFERENCE_SEARCH } from "@/pages/anemia/components/fcmHypophosphatemiaReference";
 import { USG_VISCERAL_FAT_SEARCH } from "@/calculators/obesity/UsgVisceralFat";
+import { SUBCLINICAL_HYPERTHYROIDISM_SEARCH } from "@/calculators/thyroid/subclinicalHyperthyroidism";
 
 // Normalize HTN meds into the same shape used by the search (drug/drugClass/normalDose).
 const HTN_MEDS_NORMALIZED = HTN_MEDS.map((m) => ({
@@ -186,6 +187,7 @@ const CLINICAL_TOPICS = [
   { id: "hypothyroidism", label: "Hypothyroidism", path: "/thyroid", keywords: ["hypothyroidism", "low t4", "high tsh", "thyroid deficiency"] },
   { id: "hyperthyroidism", label: "Hyperthyroidism", path: "/thyroid", keywords: ["hyperthyroidism", "thyrotoxicosis", "high t4", "low tsh", "graves"] },
   { id: "thyroid-nodules", label: "Thyroid Nodules", path: "/thyroid", keywords: ["thyroid nodule", "fna", "thyroid ultrasound", "tirads"] },
+  { id: SUBCLINICAL_HYPERTHYROIDISM_SEARCH.id, label: SUBCLINICAL_HYPERTHYROIDISM_SEARCH.label, path: SUBCLINICAL_HYPERTHYROIDISM_SEARCH.path, keywords: [...SUBCLINICAL_HYPERTHYROIDISM_SEARCH.keywords] },
   { id: "steroid-taper", label: "Steroid Taper / Glucocorticoid Withdrawal", path: "/steroid-taper", keywords: ["steroid taper", "glucocorticoid", "prednisolone", "prednisone", "adrenal insufficiency", "hpa", "cortisol", "acth"] },
 
   // ── Obesity ──
