@@ -122,6 +122,13 @@ import {
   ADA_2027_HTN_DIABETES_SRC,
   ADA_2027_HTN_DIABETES_TAB_PATH,
 } from "@/pages/hypertension/ada2027HtnDiabetes";
+import {
+  SUBCLINICAL_HYPERTHYROIDISM_GALLERY_DESCRIPTION,
+  SUBCLINICAL_HYPERTHYROIDISM_GALLERY_LABEL,
+  SUBCLINICAL_HYPERTHYROIDISM_ID,
+  SUBCLINICAL_HYPERTHYROIDISM_PATH,
+  SUBCLINICAL_HYPERTHYROIDISM_SRC,
+} from "@/calculators/thyroid/subclinicalHyperthyroidism";
 
 // Images bundled from src/assets rather than hosted on the CDN. Note that
 // diabetes-treatment-algorithm-v2.jpg.asset.json is NOT used here: its url points
@@ -230,6 +237,7 @@ export const IMAGE_CATALOG: ImageEntry[] = [
 
   // ─── Thyroid ───
   { id: "hyperthyroidism-algorithm", src: "/images/hyperthyroidism-algorithm.jpg", label: "Hyperthyroidism Algorithm", category: "Thyroid", description: "Hyperthyroidism management algorithm", sourcePages: [{ label: "Thyroid Calculator", path: "/thyroid" }] },
+  { id: SUBCLINICAL_HYPERTHYROIDISM_ID, src: SUBCLINICAL_HYPERTHYROIDISM_SRC, label: SUBCLINICAL_HYPERTHYROIDISM_GALLERY_LABEL, category: "Thyroid", description: SUBCLINICAL_HYPERTHYROIDISM_GALLERY_DESCRIPTION, sourcePages: [{ label: "Thyroid Calculator", path: SUBCLINICAL_HYPERTHYROIDISM_PATH }] },
 
   // ─── Women's Health ───
   { id: "pmos-dx-eval", src: "/images/pmos-dx-eval.png", label: "PMOS Diagnosis & Evaluation", category: "Women's Health", description: "PCOS/PMOS diagnosis and evaluation algorithm", sourcePages: [{ label: "PCOS", path: "/pcos" }, { label: "Women Health", path: "/women-health" }, { label: "Lipid Panel", path: "/lipid-panel" }] },

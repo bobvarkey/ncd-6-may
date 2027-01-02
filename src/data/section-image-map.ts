@@ -79,6 +79,7 @@ export const IMAGE_SECTION_MAP: ImageSectionPlacement[] = [
   { id: "fcm-hypophosphatemia", sections: ["Anemia · Iron Therapy", "FCM Hypophosphatemia"], access: "linked" },
 
   { id: "hyperthyroidism-algorithm", sections: ["Thyroid Calculator"], access: "linked" },
+  { id: "subclinical-hyperthyroidism", sections: ["Thyroid Calculator"], access: "inline" },
   { id: "pmos-dx-eval", sections: ["Women's Health", "PCOS", "Lipid Panel"], access: "linked" },
   { id: "hrt-algorithm", sections: ["Women's Health"], access: "linked" },
 
